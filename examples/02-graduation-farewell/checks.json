@@ -1,0 +1,10 @@
+{
+  "duration_seconds": 173.34857142857143,
+  "sample_rate": 44100,
+  "channels": 2,
+  "peak": 0.926116943359375,
+  "near_full_scale_sample_ratio": 0.0,
+  "quiet_intervals_below_minus60db_longer_than_2s": [],
+  "stem_frame_counts_match": true,
+  "note": "Signal checks do not establish perceptual quality; full-scale samples are an indicator, not proof of clipping."
+}

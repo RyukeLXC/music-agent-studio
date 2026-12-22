@@ -1,0 +1,6327 @@
+{
+  "model": "small",
+  "input": "mix",
+  "source_lyrics": "桌上还剩着几瓶没开的酒\n谁也没有先说要走\n椅子拖过地面的声音\n比平时都轻\n窗外的灯一盏一盏亮起来\n照着我们谁也没动的杯\n干杯吧这一夜\n把话都说成一声干杯\n干杯吧别问明天\n明天太远今晚我们还在\n干杯吧\n有人笑得很响有人没说话\n墙上那件旧外套还挂着\n我们都知道这是最后一次\n这样围坐在一起\n钟表的指针走过去又回来\n却走不回刚才那杯里\n干杯吧这一夜\n把话都说成一声干杯\n干杯吧别问明天\n明天太远今晚我们还在\n干杯吧\n不用说不舍不用说再见\n举起杯就是全部的语言\n唱吧唱吧声音大一点\n让这一夜再长一点点\n干杯吧这一夜\n把话都说成一声干杯\n干杯吧别问明天\n明天太远今晚我们还在\n干杯吧",
+  "elapsed_seconds": 21.56,
+  "lines": [
+    {
+      "start": 12.64,
+      "end": 18.44,
+      "text": "桌上还剩着几瓶没开的酒"
+    },
+    {
+      "start": 18.9,
+      "end": 24.76,
+      "text": "谁也没有先说要走"
+    },
+    {
+      "start": 27.5,
+      "end": 30.32,
+      "text": "椅子拖过地面的声音"
+    },
+    {
+      "start": 30.4,
+      "end": 31.9,
+      "text": "比平时都轻"
+    },
+    {
+      "start": 33.82,
+      "end": 36.8,
+      "text": "窗外的灯一盏一盏亮起来"
+    },
+    {
+      "start": 37.28,
+      "end": 39.94,
+      "text": "照着我们谁也没动的杯"
+    },
+    {
+      "start": 40.66,
+      "end": 43.32,
+      "text": "干杯吧这一夜"
+    },
+    {
+      "start": 43.82,
+      "end": 46.78,
+      "text": "把话都说成一声干杯"
+    },
+    {
+      "start": 47.26,
+      "end": 49.96,
+      "text": "干杯吧别问明天"
+    },
+    {
+      "start": 50.32,
+      "end": 53.46,
+      "text": "明天太远今晚我们还在"
+    },
+    {
+      "start": 54.04,
+      "end": 55.6,
+      "text": "干杯吧"
+    },
+    {
+      "start": 56.68,
+      "end": 61.9,
+      "text": "有人笑得很响有人没说话"
+    },
+    {
+      "start": 63.7,
+      "end": 66.98,
+      "text": "墙上那件旧外套还挂着"
+    },
+    {
+      "start": 67.42,
+      "end": 69.82,
+      "text": "我们都知道这是最后一次"
+    },
+    {
+      "start": 71.14,
+      "end": 73.36,
+      "text": "这样围坐在一起"
+    },
+    {
+      "start": 74.04,
+      "end": 79.58,
+      "text": "钟表的指针走过去又回来"
+    },
+    {
+      "start": 80.74,
+      "end": 85.1,
+      "text": "却走不回刚才那杯里"
+    },
+    {
+      "start": 87.38,
+      "end": 90.24,
+      "text": "干杯吧这一夜"
+    },
+    {
+      "start": 90.74,
+      "end": 93.62,
+      "text": "把话都说成一声干杯"
+    },
+    {
+      "start": 94.18,
+      "end": 96.76,
+      "text": "干杯吧别问明天"
+    },
+    {
+      "start": 97.12,
+      "end": 100.26,
+      "text": "明天太远今晚我们还在"
+    },
+    {
+      "start": 100.76,
+      "end": 119.0,
+      "text": "干杯吧"
+    },
+    {
+      "start": 119.0,
+      "end": 121.66,
+      "text": "不用说不舍不用说再见"
+    },
+    {
+      "start": 123.18,
+      "end": 128.46,
+      "text": "举起杯就是全部的语言"
+    },
+    {
+      "start": 128.66,
+      "end": 131.68,
+      "text": "唱吧唱吧声音大一点"
+    },
+    {
+      "start": 133.02,
+      "end": 135.26,
+      "text": "让这一夜再长一点点"
+    },
+    {
+      "start": 137.5,
+      "end": 140.32,
+      "text": "干杯吧这一夜"
+    },
+    {
+      "start": 140.78,
+      "end": 143.72,
+      "text": "把话都说成一声干杯"
+    },
+    {
+      "start": 144.28,
+      "end": 146.82,
+      "text": "干杯吧别问明天"
+    },
+    {
+      "start": 147.22,
+      "end": 150.78,
+      "text": "明天太远今晚我们还在"
+    },
+    {
+      "start": 150.8,
+      "end": 152.46,
+      "text": "干杯吧"
+    }
+  ],
+  "raw": {
+    "text": " 桌上还剩着几瓶没开的酒 谁也没有先说要走 椅子拖过地面的声音 比平时都轻 窗外的灯一盏一盏亮起来 照着我们谁也没动的杯 干杯吧这一夜 把话都说成一声干杯 干杯吧别问明天 明天太远今晚我们还在 干杯吧 有人笑得很响有人没说话 墙上那件旧外套还挂着 我们都知道这是最后一次 这样围坐在一起 钟表的指针走过去又回来 却走不回刚才那杯里 干杯吧这一夜 把话都说成一声干杯 干杯吧别问明天 明天太远今晚我们还在 干杯吧 不用说不舍不用说再见 举起杯就是全部的语言 唱吧唱吧声音大一点 让这一夜再长一点点 干杯吧这一夜 把话都说成一声干杯 干杯吧别问明天 明天太远今晚我们还在 干杯吧",
+    "segments": [
+      {
+        "start": 12.64,
+        "end": 18.44,
+        "text": " 桌上还剩着几瓶没开的酒",
+        "seek": null,
+        "tokens": [
+          220,
+          162,
+          5475,
+          5708,
+          14852,
+          5935,
+          102,
+          20708,
+          6336,
+          254,
+          163,
+          241,
+          114,
+          10062,
+          18937,
+          1546,
+          37486
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 桌",
+            "start": 12.64,
+            "end": 15.28,
+            "probability": 0.388023113210996,
+            "tokens": [
+              220,
+              162,
+              5475
+            ]
+          },
+          {
+            "word": "上",
+            "start": 15.28,
+            "end": 15.52,
+            "probability": 0.9951893091201782,
+            "tokens": [
+              5708
+            ]
+          },
+          {
+            "word": "还",
+            "start": 15.52,
+            "end": 15.84,
+            "probability": 0.369051992893219,
+            "tokens": [
+              14852
+            ]
+          },
+          {
+            "word": "剩",
+            "start": 15.84,
+            "end": 16.12,
+            "probability": 0.976956695318222,
+            "tokens": [
+              5935,
+              102
+            ]
+          },
+          {
+            "word": "着",
+            "start": 16.12,
+            "end": 16.36,
+            "probability": 0.7724936604499817,
+            "tokens": [
+              20708
+            ]
+          },
+          {
+            "word": "几",
+            "start": 16.36,
+            "end": 16.62,
+            "probability": 0.9602401852607727,
+            "tokens": [
+              6336,
+              254
+            ]
+          },
+          {
+            "word": "瓶",
+            "start": 16.62,
+            "end": 16.84,
+            "probability": 0.9971211353937784,
+            "tokens": [
+              163,
+              241,
+              114
+            ]
+          },
+          {
+            "word": "没",
+            "start": 16.84,
+            "end": 17.5,
+            "probability": 0.6064542531967163,
+            "tokens": [
+              10062
+            ]
+          },
+          {
+            "word": "开",
+            "start": 17.5,
+            "end": 17.88,
+            "probability": 0.9855755567550659,
+            "tokens": [
+              18937
+            ]
+          },
+          {
+            "word": "的",
+            "start": 17.88,
+            "end": 18.06,
+            "probability": 0.9026566743850708,
+            "tokens": [
+              1546
+            ]
+          },
+          {
+            "word": "酒",
+            "start": 18.06,
+            "end": 18.44,
+            "probability": 0.9830179214477539,
+            "tokens": [
+              37486
+            ]
+          }
+        ]
+      },
+      {
+        "start": 18.9,
+        "end": 24.76,
+        "text": " 谁也没有先说要走",
+        "seek": null,
+        "tokens": [
+          220,
+          33556,
+          6404,
+          17944,
+          10108,
+          8090,
+          4275,
+          9575
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 谁",
+            "start": 18.9,
+            "end": 20.76,
+            "probability": 0.5238345507532358,
+            "tokens": [
+              220,
+              33556
+            ]
+          },
+          {
+            "word": "也",
+            "start": 20.76,
+            "end": 20.96,
+            "probability": 0.9875631332397461,
+            "tokens": [
+              6404
+            ]
+          },
+          {
+            "word": "没有",
+            "start": 20.96,
+            "end": 21.28,
+            "probability": 0.9965200424194336,
+            "tokens": [
+              17944
+            ]
+          },
+          {
+            "word": "先",
+            "start": 21.28,
+            "end": 21.7,
+            "probability": 0.5699257850646973,
+            "tokens": [
+              10108
+            ]
+          },
+          {
+            "word": "说",
+            "start": 21.7,
+            "end": 22.22,
+            "probability": 0.8305040001869202,
+            "tokens": [
+              8090
+            ]
+          },
+          {
+            "word": "要",
+            "start": 22.22,
+            "end": 24.14,
+            "probability": 0.43061983585357666,
+            "tokens": [
+              4275
+            ]
+          },
+          {
+            "word": "走",
+            "start": 24.14,
+            "end": 24.76,
+            "probability": 0.9963482022285461,
+            "tokens": [
+              9575
+            ]
+          }
+        ]
+      },
+      {
+        "start": 27.5,
+        "end": 30.32,
+        "text": " 椅子拖过地面的声音",
+        "seek": null,
+        "tokens": [
+          220,
+          38739,
+          227,
+          7626,
+          6852,
+          244,
+          16866,
+          10928,
+          8833,
+          1546,
+          32045,
+          18034
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 椅",
+            "start": 27.5,
+            "end": 28.26,
+            "probability": 0.3571717146163185,
+            "tokens": [
+              220,
+              38739,
+              227
+            ]
+          },
+          {
+            "word": "子",
+            "start": 28.26,
+            "end": 28.46,
+            "probability": 0.9997838139533997,
+            "tokens": [
+              7626
+            ]
+          },
+          {
+            "word": "拖",
+            "start": 28.46,
+            "end": 28.68,
+            "probability": 0.48462363705039024,
+            "tokens": [
+              6852,
+              244
+            ]
+          },
+          {
+            "word": "过",
+            "start": 28.68,
+            "end": 28.92,
+            "probability": 0.9829235672950745,
+            "tokens": [
+              16866
+            ]
+          },
+          {
+            "word": "地",
+            "start": 28.92,
+            "end": 29.18,
+            "probability": 0.5253356695175171,
+            "tokens": [
+              10928
+            ]
+          },
+          {
+            "word": "面",
+            "start": 29.18,
+            "end": 29.5,
+            "probability": 0.8379590511322021,
+            "tokens": [
+              8833
+            ]
+          },
+          {
+            "word": "的",
+            "start": 29.5,
+            "end": 29.7,
+            "probability": 0.986993670463562,
+            "tokens": [
+              1546
+            ]
+          },
+          {
+            "word": "声",
+            "start": 29.7,
+            "end": 29.96,
+            "probability": 0.9650514125823975,
+            "tokens": [
+              32045
+            ]
+          },
+          {
+            "word": "音",
+            "start": 29.96,
+            "end": 30.32,
+            "probability": 0.9928209185600281,
+            "tokens": [
+              18034
+            ]
+          }
+        ]
+      },
+      {
+        "start": 30.4,
+        "end": 31.9,
+        "text": " 比平时都轻",
+        "seek": null,
+        "tokens": [
+          220,
+          11706,
+          16716,
+          15729,
+          7182,
+          17819,
+          119
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 比",
+            "start": 30.4,
+            "end": 30.56,
+            "probability": 0.6105351448059082,
+            "tokens": [
+              220,
+              11706
+            ]
+          },
+          {
+            "word": "平",
+            "start": 30.56,
+            "end": 30.92,
+            "probability": 0.9955992698669434,
+            "tokens": [
+              16716
+            ]
+          },
+          {
+            "word": "时",
+            "start": 30.92,
+            "end": 31.22,
+            "probability": 0.9132787585258484,
+            "tokens": [
+              15729
+            ]
+          },
+          {
+            "word": "都",
+            "start": 31.22,
+            "end": 31.48,
+            "probability": 0.8629114627838135,
+            "tokens": [
+              7182
+            ]
+          },
+          {
+            "word": "轻",
+            "start": 31.48,
+            "end": 31.9,
+            "probability": 0.8104224503040314,
+            "tokens": [
+              17819,
+              119
+            ]
+          }
+        ]
+      },
+      {
+        "start": 33.82,
+        "end": 36.8,
+        "text": " 窗外的灯一盏一盏亮起来",
+        "seek": null,
+        "tokens": [
+          220,
+          30771,
+          245,
+          12022,
+          1546,
+          13290,
+          107,
+          2257,
+          5419,
+          237,
+          2257,
+          5419,
+          237,
+          22991,
+          9147,
+          6912
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 窗",
+            "start": 33.82,
+            "end": 34.1,
+            "probability": 0.7164241472880045,
+            "tokens": [
+              220,
+              30771,
+              245
+            ]
+          },
+          {
+            "word": "外",
+            "start": 34.1,
+            "end": 34.36,
+            "probability": 0.9993501305580139,
+            "tokens": [
+              12022
+            ]
+          },
+          {
+            "word": "的",
+            "start": 34.36,
+            "end": 34.56,
+            "probability": 0.9811675548553467,
+            "tokens": [
+              1546
+            ]
+          },
+          {
+            "word": "灯",
+            "start": 34.56,
+            "end": 34.76,
+            "probability": 0.9488056898117065,
+            "tokens": [
+              13290,
+              107
+            ]
+          },
+          {
+            "word": "一",
+            "start": 34.76,
+            "end": 35.04,
+            "probability": 0.1601899117231369,
+            "tokens": [
+              2257
+            ]
+          },
+          {
+            "word": "盏",
+            "start": 35.04,
+            "end": 35.2,
+            "probability": 0.5956413894891739,
+            "tokens": [
+              5419,
+              237
+            ]
+          },
+          {
+            "word": "一",
+            "start": 35.2,
+            "end": 35.46,
+            "probability": 0.9938576817512512,
+            "tokens": [
+              2257
+            ]
+          },
+          {
+            "word": "盏",
+            "start": 35.46,
+            "end": 35.62,
+            "probability": 0.7136662751436234,
+            "tokens": [
+              5419,
+              237
+            ]
+          },
+          {
+            "word": "亮",
+            "start": 35.62,
+            "end": 35.86,
+            "probability": 0.8964492082595825,
+            "tokens": [
+              22991
+            ]
+          },
+          {
+            "word": "起",
+            "start": 35.86,
+            "end": 36.2,
+            "probability": 0.9987336993217468,
+            "tokens": [
+              9147
+            ]
+          },
+          {
+            "word": "来",
+            "start": 36.2,
+            "end": 36.8,
+            "probability": 0.9980437755584717,
+            "tokens": [
+              6912
+            ]
+          }
+        ]
+      },
+      {
+        "start": 37.28,
+        "end": 39.94,
+        "text": " 照着我们谁也没动的杯",
+        "seek": null,
+        "tokens": [
+          220,
+          32150,
+          20708,
+          15003,
+          33556,
+          6404,
+          10062,
+          34961,
+          1546,
+          45458
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 照",
+            "start": 37.28,
+            "end": 37.48,
+            "probability": 0.5221823900938034,
+            "tokens": [
+              220,
+              32150
+            ]
+          },
+          {
+            "word": "着",
+            "start": 37.48,
+            "end": 37.7,
+            "probability": 0.965856671333313,
+            "tokens": [
+              20708
+            ]
+          },
+          {
+            "word": "我们",
+            "start": 37.7,
+            "end": 38.0,
+            "probability": 0.9859878420829773,
+            "tokens": [
+              15003
+            ]
+          },
+          {
+            "word": "谁",
+            "start": 38.0,
+            "end": 38.38,
+            "probability": 0.9449188709259033,
+            "tokens": [
+              33556
+            ]
+          },
+          {
+            "word": "也",
+            "start": 38.38,
+            "end": 38.76,
+            "probability": 0.996351957321167,
+            "tokens": [
+              6404
+            ]
+          },
+          {
+            "word": "没",
+            "start": 38.76,
+            "end": 38.94,
+            "probability": 0.9854654669761658,
+            "tokens": [
+              10062
+            ]
+          },
+          {
+            "word": "动",
+            "start": 38.94,
+            "end": 39.26,
+            "probability": 0.32724371552467346,
+            "tokens": [
+              34961
+            ]
+          },
+          {
+            "word": "的",
+            "start": 39.26,
+            "end": 39.58,
+            "probability": 0.890711784362793,
+            "tokens": [
+              1546
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 39.58,
+            "end": 39.94,
+            "probability": 0.07375042140483856,
+            "tokens": [
+              45458
+            ]
+          }
+        ]
+      },
+      {
+        "start": 40.66,
+        "end": 43.32,
+        "text": " 干杯吧这一夜",
+        "seek": null,
+        "tokens": [
+          220,
+          26111,
+          45458,
+          6062,
+          5562,
+          2257,
+          30124
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 干",
+            "start": 40.66,
+            "end": 40.94,
+            "probability": 0.35151621978729963,
+            "tokens": [
+              220,
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 40.94,
+            "end": 41.36,
+            "probability": 0.8894116878509521,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 41.36,
+            "end": 41.78,
+            "probability": 0.9318952560424805,
+            "tokens": [
+              6062
+            ]
+          },
+          {
+            "word": "这",
+            "start": 42.56,
+            "end": 42.94,
+            "probability": 0.006611967924982309,
+            "tokens": [
+              5562
+            ]
+          },
+          {
+            "word": "一",
+            "start": 42.94,
+            "end": 42.94,
+            "probability": 0.2600065767765045,
+            "tokens": [
+              2257
+            ]
+          },
+          {
+            "word": "夜",
+            "start": 42.94,
+            "end": 43.32,
+            "probability": 0.43560221791267395,
+            "tokens": [
+              30124
+            ]
+          }
+        ]
+      },
+      {
+        "start": 43.82,
+        "end": 46.78,
+        "text": " 把话都说成一声干杯",
+        "seek": null,
+        "tokens": [
+          220,
+          16075,
+          21596,
+          7182,
+          8090,
+          11336,
+          2257,
+          32045,
+          26111,
+          45458
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 把",
+            "start": 43.82,
+            "end": 43.94,
+            "probability": 0.16881705075502396,
+            "tokens": [
+              220,
+              16075
+            ]
+          },
+          {
+            "word": "话",
+            "start": 43.94,
+            "end": 44.2,
+            "probability": 0.8480268120765686,
+            "tokens": [
+              21596
+            ]
+          },
+          {
+            "word": "都",
+            "start": 44.2,
+            "end": 44.34,
+            "probability": 0.9771379232406616,
+            "tokens": [
+              7182
+            ]
+          },
+          {
+            "word": "说",
+            "start": 44.34,
+            "end": 44.56,
+            "probability": 0.9865744709968567,
+            "tokens": [
+              8090
+            ]
+          },
+          {
+            "word": "成",
+            "start": 44.56,
+            "end": 44.8,
+            "probability": 0.9956514239311218,
+            "tokens": [
+              11336
+            ]
+          },
+          {
+            "word": "一",
+            "start": 44.8,
+            "end": 45.14,
+            "probability": 0.9662696123123169,
+            "tokens": [
+              2257
+            ]
+          },
+          {
+            "word": "声",
+            "start": 45.14,
+            "end": 45.64,
+            "probability": 0.864966094493866,
+            "tokens": [
+              32045
+            ]
+          },
+          {
+            "word": "干",
+            "start": 45.64,
+            "end": 46.32,
+            "probability": 0.6154099702835083,
+            "tokens": [
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 46.32,
+            "end": 46.78,
+            "probability": 0.9692543745040894,
+            "tokens": [
+              45458
+            ]
+          }
+        ]
+      },
+      {
+        "start": 47.26,
+        "end": 49.96,
+        "text": " 干杯吧别问明天",
+        "seek": null,
+        "tokens": [
+          220,
+          26111,
+          45458,
+          6062,
+          18453,
+          22064,
+          11100,
+          6135
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 干",
+            "start": 47.26,
+            "end": 47.66,
+            "probability": 0.6569797843694687,
+            "tokens": [
+              220,
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 47.66,
+            "end": 48.0,
+            "probability": 0.9459332823753357,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 48.0,
+            "end": 48.5,
+            "probability": 0.9824622869491577,
+            "tokens": [
+              6062
+            ]
+          },
+          {
+            "word": "别",
+            "start": 48.5,
+            "end": 49.18,
+            "probability": 0.6289425492286682,
+            "tokens": [
+              18453
+            ]
+          },
+          {
+            "word": "问",
+            "start": 49.18,
+            "end": 49.38,
+            "probability": 0.9680730700492859,
+            "tokens": [
+              22064
+            ]
+          },
+          {
+            "word": "明",
+            "start": 49.38,
+            "end": 49.56,
+            "probability": 0.9929596781730652,
+            "tokens": [
+              11100
+            ]
+          },
+          {
+            "word": "天",
+            "start": 49.56,
+            "end": 49.96,
+            "probability": 0.9997276663780212,
+            "tokens": [
+              6135
+            ]
+          }
+        ]
+      },
+      {
+        "start": 50.32,
+        "end": 53.46,
+        "text": " 明天太远今晚我们还在",
+        "seek": null,
+        "tokens": [
+          220,
+          11100,
+          6135,
+          9455,
+          3316,
+          250,
+          6480,
+          27080,
+          15003,
+          14852,
+          3581
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 明",
+            "start": 50.32,
+            "end": 50.44,
+            "probability": 0.790650874376297,
+            "tokens": [
+              220,
+              11100
+            ]
+          },
+          {
+            "word": "天",
+            "start": 50.44,
+            "end": 50.62,
+            "probability": 0.9994939565658569,
+            "tokens": [
+              6135
+            ]
+          },
+          {
+            "word": "太",
+            "start": 50.62,
+            "end": 50.9,
+            "probability": 0.6332293152809143,
+            "tokens": [
+              9455
+            ]
+          },
+          {
+            "word": "远",
+            "start": 50.9,
+            "end": 51.04,
+            "probability": 0.9361513257026672,
+            "tokens": [
+              3316,
+              250
+            ]
+          },
+          {
+            "word": "今",
+            "start": 51.04,
+            "end": 51.26,
+            "probability": 0.6956350207328796,
+            "tokens": [
+              6480
+            ]
+          },
+          {
+            "word": "晚",
+            "start": 51.26,
+            "end": 51.46,
+            "probability": 0.9973787069320679,
+            "tokens": [
+              27080
+            ]
+          },
+          {
+            "word": "我们",
+            "start": 51.46,
+            "end": 52.02,
+            "probability": 0.8713209629058838,
+            "tokens": [
+              15003
+            ]
+          },
+          {
+            "word": "还",
+            "start": 52.02,
+            "end": 53.08,
+            "probability": 0.577463686466217,
+            "tokens": [
+              14852
+            ]
+          },
+          {
+            "word": "在",
+            "start": 53.08,
+            "end": 53.46,
+            "probability": 0.9831883311271667,
+            "tokens": [
+              3581
+            ]
+          }
+        ]
+      },
+      {
+        "start": 54.04,
+        "end": 55.6,
+        "text": " 干杯吧",
+        "seek": null,
+        "tokens": [
+          220,
+          26111,
+          45458,
+          6062
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 干",
+            "start": 54.04,
+            "end": 54.34,
+            "probability": 0.971217542886734,
+            "tokens": [
+              220,
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 54.34,
+            "end": 54.72,
+            "probability": 0.994432270526886,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 54.72,
+            "end": 55.6,
+            "probability": 0.9993072748184204,
+            "tokens": [
+              6062
+            ]
+          }
+        ]
+      },
+      {
+        "start": 56.68,
+        "end": 61.9,
+        "text": " 有人笑得很响有人没说话",
+        "seek": null,
+        "tokens": [
+          21461,
+          4035,
+          11600,
+          5916,
+          4563,
+          3858,
+          235,
+          45820,
+          10062,
+          8090,
+          21596
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 有",
+            "start": 56.68,
+            "end": 58.78,
+            "probability": 0.015986308455467224,
+            "tokens": [
+              21461
+            ]
+          },
+          {
+            "word": "人",
+            "start": 58.78,
+            "end": 58.98,
+            "probability": 0.9957767128944397,
+            "tokens": [
+              4035
+            ]
+          },
+          {
+            "word": "笑",
+            "start": 58.98,
+            "end": 59.24,
+            "probability": 0.9434590935707092,
+            "tokens": [
+              11600
+            ]
+          },
+          {
+            "word": "得",
+            "start": 59.24,
+            "end": 59.4,
+            "probability": 0.47772911190986633,
+            "tokens": [
+              5916
+            ]
+          },
+          {
+            "word": "很",
+            "start": 59.4,
+            "end": 59.62,
+            "probability": 0.996625542640686,
+            "tokens": [
+              4563
+            ]
+          },
+          {
+            "word": "响",
+            "start": 59.62,
+            "end": 59.82,
+            "probability": 0.49211199826095253,
+            "tokens": [
+              3858,
+              235
+            ]
+          },
+          {
+            "word": "有人",
+            "start": 59.82,
+            "end": 60.18,
+            "probability": 0.6484625339508057,
+            "tokens": [
+              45820
+            ]
+          },
+          {
+            "word": "没",
+            "start": 60.18,
+            "end": 60.98,
+            "probability": 0.9789292216300964,
+            "tokens": [
+              10062
+            ]
+          },
+          {
+            "word": "说",
+            "start": 60.98,
+            "end": 61.3,
+            "probability": 0.9963567852973938,
+            "tokens": [
+              8090
+            ]
+          },
+          {
+            "word": "话",
+            "start": 61.3,
+            "end": 61.9,
+            "probability": 0.998651921749115,
+            "tokens": [
+              21596
+            ]
+          }
+        ]
+      },
+      {
+        "start": 63.7,
+        "end": 66.98,
+        "text": " 墙上那件旧外套还挂着",
+        "seek": null,
+        "tokens": [
+          220,
+          24228,
+          247,
+          5708,
+          4184,
+          20485,
+          4479,
+          100,
+          12022,
+          1881,
+          245,
+          14852,
+          8501,
+          224,
+          20708
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 墙",
+            "start": 63.7,
+            "end": 64.22,
+            "probability": 0.46610193761686486,
+            "tokens": [
+              220,
+              24228,
+              247
+            ]
+          },
+          {
+            "word": "上",
+            "start": 64.22,
+            "end": 64.42,
+            "probability": 0.9950119256973267,
+            "tokens": [
+              5708
+            ]
+          },
+          {
+            "word": "那",
+            "start": 64.42,
+            "end": 64.68,
+            "probability": 0.9389587044715881,
+            "tokens": [
+              4184
+            ]
+          },
+          {
+            "word": "件",
+            "start": 64.68,
+            "end": 64.84,
+            "probability": 0.1439259797334671,
+            "tokens": [
+              20485
+            ]
+          },
+          {
+            "word": "旧",
+            "start": 64.84,
+            "end": 65.16,
+            "probability": 0.8433643281459808,
+            "tokens": [
+              4479,
+              100
+            ]
+          },
+          {
+            "word": "外",
+            "start": 65.16,
+            "end": 65.52,
+            "probability": 0.953481912612915,
+            "tokens": [
+              12022
+            ]
+          },
+          {
+            "word": "套",
+            "start": 65.52,
+            "end": 65.82,
+            "probability": 0.996961772441864,
+            "tokens": [
+              1881,
+              245
+            ]
+          },
+          {
+            "word": "还",
+            "start": 65.82,
+            "end": 66.28,
+            "probability": 0.9665603637695312,
+            "tokens": [
+              14852
+            ]
+          },
+          {
+            "word": "挂",
+            "start": 66.28,
+            "end": 66.58,
+            "probability": 0.9262826144695282,
+            "tokens": [
+              8501,
+              224
+            ]
+          },
+          {
+            "word": "着",
+            "start": 66.58,
+            "end": 66.98,
+            "probability": 0.9885385632514954,
+            "tokens": [
+              20708
+            ]
+          }
+        ]
+      },
+      {
+        "start": 67.42,
+        "end": 69.82,
+        "text": " 我们都知道这是最后一次",
+        "seek": null,
+        "tokens": [
+          8624,
+          9497,
+          7182,
+          7758,
+          27455,
+          8661,
+          13547,
+          27505
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 我",
+            "start": 67.42,
+            "end": 67.6,
+            "probability": 0.4928305745124817,
+            "tokens": [
+              8624
+            ]
+          },
+          {
+            "word": "们",
+            "start": 67.6,
+            "end": 67.78,
+            "probability": 0.998784601688385,
+            "tokens": [
+              9497
+            ]
+          },
+          {
+            "word": "都",
+            "start": 67.78,
+            "end": 68.02,
+            "probability": 0.9988952279090881,
+            "tokens": [
+              7182
+            ]
+          },
+          {
+            "word": "知道",
+            "start": 68.02,
+            "end": 68.36,
+            "probability": 0.9954996705055237,
+            "tokens": [
+              7758
+            ]
+          },
+          {
+            "word": "这是",
+            "start": 68.36,
+            "end": 68.88,
+            "probability": 0.905555009841919,
+            "tokens": [
+              27455
+            ]
+          },
+          {
+            "word": "最",
+            "start": 68.88,
+            "end": 69.24,
+            "probability": 0.9707446098327637,
+            "tokens": [
+              8661
+            ]
+          },
+          {
+            "word": "后",
+            "start": 69.24,
+            "end": 69.48,
+            "probability": 0.9996411800384521,
+            "tokens": [
+              13547
+            ]
+          },
+          {
+            "word": "一次",
+            "start": 69.48,
+            "end": 69.82,
+            "probability": 0.9827669858932495,
+            "tokens": [
+              27505
+            ]
+          }
+        ]
+      },
+      {
+        "start": 71.14,
+        "end": 73.36,
+        "text": " 这样围坐在一起",
+        "seek": null,
+        "tokens": [
+          220,
+          21209,
+          3919,
+          112,
+          31123,
+          3581,
+          29567
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 这样",
+            "start": 71.14,
+            "end": 71.44,
+            "probability": 0.8786361813545227,
+            "tokens": [
+              220,
+              21209
+            ]
+          },
+          {
+            "word": "围",
+            "start": 71.44,
+            "end": 71.78,
+            "probability": 0.5005924287252128,
+            "tokens": [
+              3919,
+              112
+            ]
+          },
+          {
+            "word": "坐",
+            "start": 71.78,
+            "end": 72.16,
+            "probability": 0.44105836749076843,
+            "tokens": [
+              31123
+            ]
+          },
+          {
+            "word": "在",
+            "start": 72.16,
+            "end": 72.44,
+            "probability": 0.9487183094024658,
+            "tokens": [
+              3581
+            ]
+          },
+          {
+            "word": "一起",
+            "start": 72.44,
+            "end": 73.36,
+            "probability": 0.9585682153701782,
+            "tokens": [
+              29567
+            ]
+          }
+        ]
+      },
+      {
+        "start": 74.04,
+        "end": 79.58,
+        "text": " 钟表的指针走过去又回来",
+        "seek": null,
+        "tokens": [
+          220,
+          50064,
+          17571,
+          1546,
+          25922,
+          25153,
+          230,
+          9575,
+          16866,
+          6734,
+          17047,
+          8350,
+          6912
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 钟",
+            "start": 74.04,
+            "end": 75.16,
+            "probability": 0.09142537973821163,
+            "tokens": [
+              220,
+              50064
+            ]
+          },
+          {
+            "word": "表",
+            "start": 75.16,
+            "end": 75.54,
+            "probability": 0.2192160189151764,
+            "tokens": [
+              17571
+            ]
+          },
+          {
+            "word": "的",
+            "start": 75.54,
+            "end": 75.8,
+            "probability": 0.901071310043335,
+            "tokens": [
+              1546
+            ]
+          },
+          {
+            "word": "指",
+            "start": 75.8,
+            "end": 76.26,
+            "probability": 0.0751214399933815,
+            "tokens": [
+              25922
+            ]
+          },
+          {
+            "word": "针",
+            "start": 76.26,
+            "end": 76.68,
+            "probability": 0.5962919369339943,
+            "tokens": [
+              25153,
+              230
+            ]
+          },
+          {
+            "word": "走",
+            "start": 76.68,
+            "end": 77.26,
+            "probability": 0.8245391249656677,
+            "tokens": [
+              9575
+            ]
+          },
+          {
+            "word": "过",
+            "start": 77.26,
+            "end": 77.72,
+            "probability": 0.9954317808151245,
+            "tokens": [
+              16866
+            ]
+          },
+          {
+            "word": "去",
+            "start": 77.72,
+            "end": 78.04,
+            "probability": 0.9744380712509155,
+            "tokens": [
+              6734
+            ]
+          },
+          {
+            "word": "又",
+            "start": 78.04,
+            "end": 78.24,
+            "probability": 0.8985528349876404,
+            "tokens": [
+              17047
+            ]
+          },
+          {
+            "word": "回",
+            "start": 78.24,
+            "end": 78.56,
+            "probability": 0.9612382650375366,
+            "tokens": [
+              8350
+            ]
+          },
+          {
+            "word": "来",
+            "start": 78.56,
+            "end": 79.58,
+            "probability": 0.9969814419746399,
+            "tokens": [
+              6912
+            ]
+          }
+        ]
+      },
+      {
+        "start": 80.74,
+        "end": 85.1,
+        "text": " 却走不回刚才那杯里",
+        "seek": null,
+        "tokens": [
+          220,
+          5322,
+          112,
+          9575,
+          1960,
+          8350,
+          49160,
+          18888,
+          4184,
+          45458,
+          15759
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 却",
+            "start": 80.74,
+            "end": 81.34,
+            "probability": 0.7207070291042328,
+            "tokens": [
+              220,
+              5322,
+              112
+            ]
+          },
+          {
+            "word": "走",
+            "start": 81.34,
+            "end": 81.58,
+            "probability": 0.8582163453102112,
+            "tokens": [
+              9575
+            ]
+          },
+          {
+            "word": "不",
+            "start": 81.58,
+            "end": 81.98,
+            "probability": 0.6853269338607788,
+            "tokens": [
+              1960
+            ]
+          },
+          {
+            "word": "回",
+            "start": 81.98,
+            "end": 82.42,
+            "probability": 0.9906530380249023,
+            "tokens": [
+              8350
+            ]
+          },
+          {
+            "word": "刚",
+            "start": 82.42,
+            "end": 83.5,
+            "probability": 0.5906744003295898,
+            "tokens": [
+              49160
+            ]
+          },
+          {
+            "word": "才",
+            "start": 83.5,
+            "end": 83.94,
+            "probability": 0.9774857759475708,
+            "tokens": [
+              18888
+            ]
+          },
+          {
+            "word": "那",
+            "start": 83.94,
+            "end": 84.34,
+            "probability": 0.9656636118888855,
+            "tokens": [
+              4184
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 84.34,
+            "end": 84.62,
+            "probability": 0.7114569544792175,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "里",
+            "start": 84.62,
+            "end": 85.1,
+            "probability": 0.029970796778798103,
+            "tokens": [
+              15759
+            ]
+          }
+        ]
+      },
+      {
+        "start": 87.38,
+        "end": 90.24,
+        "text": " 干杯吧这一夜",
+        "seek": null,
+        "tokens": [
+          220,
+          26111,
+          45458,
+          6062,
+          5562,
+          2257,
+          30124
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 干",
+            "start": 87.38,
+            "end": 87.68,
+            "probability": 0.40744198858737946,
+            "tokens": [
+              220,
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 87.68,
+            "end": 88.14,
+            "probability": 0.8161747455596924,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 88.14,
+            "end": 88.66,
+            "probability": 0.981094479560852,
+            "tokens": [
+              6062
+            ]
+          },
+          {
+            "word": "这",
+            "start": 88.66,
+            "end": 89.4,
+            "probability": 0.3514522314071655,
+            "tokens": [
+              5562
+            ]
+          },
+          {
+            "word": "一",
+            "start": 89.4,
+            "end": 89.78,
+            "probability": 0.9803051948547363,
+            "tokens": [
+              2257
+            ]
+          },
+          {
+            "word": "夜",
+            "start": 89.78,
+            "end": 90.24,
+            "probability": 0.8867748379707336,
+            "tokens": [
+              30124
+            ]
+          }
+        ]
+      },
+      {
+        "start": 90.74,
+        "end": 93.62,
+        "text": " 把话都说成一声干杯",
+        "seek": null,
+        "tokens": [
+          220,
+          16075,
+          21596,
+          7182,
+          8090,
+          11336,
+          2257,
+          32045,
+          26111,
+          45458
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 把",
+            "start": 90.74,
+            "end": 90.74,
+            "probability": 0.5855239778757095,
+            "tokens": [
+              220,
+              16075
+            ]
+          },
+          {
+            "word": "话",
+            "start": 90.74,
+            "end": 91.0,
+            "probability": 0.9594127535820007,
+            "tokens": [
+              21596
+            ]
+          },
+          {
+            "word": "都",
+            "start": 91.0,
+            "end": 91.14,
+            "probability": 0.9532403945922852,
+            "tokens": [
+              7182
+            ]
+          },
+          {
+            "word": "说",
+            "start": 91.14,
+            "end": 91.38,
+            "probability": 0.978094756603241,
+            "tokens": [
+              8090
+            ]
+          },
+          {
+            "word": "成",
+            "start": 91.38,
+            "end": 91.62,
+            "probability": 0.9952622652053833,
+            "tokens": [
+              11336
+            ]
+          },
+          {
+            "word": "一",
+            "start": 91.62,
+            "end": 92.0,
+            "probability": 0.978031575679779,
+            "tokens": [
+              2257
+            ]
+          },
+          {
+            "word": "声",
+            "start": 92.0,
+            "end": 92.4,
+            "probability": 0.9603785276412964,
+            "tokens": [
+              32045
+            ]
+          },
+          {
+            "word": "干",
+            "start": 92.4,
+            "end": 93.18,
+            "probability": 0.2626112699508667,
+            "tokens": [
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 93.18,
+            "end": 93.62,
+            "probability": 0.9989646673202515,
+            "tokens": [
+              45458
+            ]
+          }
+        ]
+      },
+      {
+        "start": 94.18,
+        "end": 96.76,
+        "text": " 干杯吧别问明天",
+        "seek": null,
+        "tokens": [
+          220,
+          26111,
+          45458,
+          6062,
+          18453,
+          22064,
+          11100,
+          6135
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 干",
+            "start": 94.18,
+            "end": 94.48,
+            "probability": 0.8287160396575928,
+            "tokens": [
+              220,
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 94.48,
+            "end": 94.8,
+            "probability": 0.9992818236351013,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 94.8,
+            "end": 95.4,
+            "probability": 0.9988813996315002,
+            "tokens": [
+              6062
+            ]
+          },
+          {
+            "word": "别",
+            "start": 95.4,
+            "end": 96.0,
+            "probability": 0.00031052131089381874,
+            "tokens": [
+              18453
+            ]
+          },
+          {
+            "word": "问",
+            "start": 96.0,
+            "end": 96.2,
+            "probability": 0.973158061504364,
+            "tokens": [
+              22064
+            ]
+          },
+          {
+            "word": "明",
+            "start": 96.2,
+            "end": 96.38,
+            "probability": 0.9925162196159363,
+            "tokens": [
+              11100
+            ]
+          },
+          {
+            "word": "天",
+            "start": 96.38,
+            "end": 96.76,
+            "probability": 0.9987611770629883,
+            "tokens": [
+              6135
+            ]
+          }
+        ]
+      },
+      {
+        "start": 97.12,
+        "end": 100.26,
+        "text": " 明天太远今晚我们还在",
+        "seek": null,
+        "tokens": [
+          220,
+          11100,
+          6135,
+          9455,
+          3316,
+          250,
+          6480,
+          27080,
+          15003,
+          14852,
+          3581
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 明",
+            "start": 97.12,
+            "end": 97.24,
+            "probability": 0.7920463681221008,
+            "tokens": [
+              220,
+              11100
+            ]
+          },
+          {
+            "word": "天",
+            "start": 97.24,
+            "end": 97.44,
+            "probability": 0.998540997505188,
+            "tokens": [
+              6135
+            ]
+          },
+          {
+            "word": "太",
+            "start": 97.44,
+            "end": 97.72,
+            "probability": 0.33616000413894653,
+            "tokens": [
+              9455
+            ]
+          },
+          {
+            "word": "远",
+            "start": 97.72,
+            "end": 97.88,
+            "probability": 0.43038243299815804,
+            "tokens": [
+              3316,
+              250
+            ]
+          },
+          {
+            "word": "今",
+            "start": 97.88,
+            "end": 98.06,
+            "probability": 0.8812317252159119,
+            "tokens": [
+              6480
+            ]
+          },
+          {
+            "word": "晚",
+            "start": 98.06,
+            "end": 98.3,
+            "probability": 0.9986441731452942,
+            "tokens": [
+              27080
+            ]
+          },
+          {
+            "word": "我们",
+            "start": 98.3,
+            "end": 98.82,
+            "probability": 0.8992112874984741,
+            "tokens": [
+              15003
+            ]
+          },
+          {
+            "word": "还",
+            "start": 98.82,
+            "end": 99.88,
+            "probability": 0.5078595280647278,
+            "tokens": [
+              14852
+            ]
+          },
+          {
+            "word": "在",
+            "start": 99.88,
+            "end": 100.26,
+            "probability": 0.9881604909896851,
+            "tokens": [
+              3581
+            ]
+          }
+        ]
+      },
+      {
+        "start": 100.76,
+        "end": 119.0,
+        "text": " 干杯吧",
+        "seek": null,
+        "tokens": [
+          220,
+          26111,
+          45458,
+          6062
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 干",
+            "start": 100.76,
+            "end": 101.14,
+            "probability": 0.9855159521102905,
+            "tokens": [
+              220,
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 101.14,
+            "end": 101.5,
+            "probability": 0.9982799291610718,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 118.02,
+            "end": 119.0,
+            "probability": 0.0002939524420071393,
+            "tokens": [
+              6062
+            ]
+          }
+        ]
+      },
+      {
+        "start": 119.0,
+        "end": 121.66,
+        "text": " 不用说不舍不用说再见",
+        "seek": null,
+        "tokens": [
+          19021,
+          9254,
+          8090,
+          1960,
+          10256,
+          235,
+          24384,
+          8090,
+          44176
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 不",
+            "start": 119.0,
+            "end": 119.0,
+            "probability": 0.00902197603136301,
+            "tokens": [
+              19021
+            ]
+          },
+          {
+            "word": "用",
+            "start": 119.0,
+            "end": 119.16,
+            "probability": 0.6994420886039734,
+            "tokens": [
+              9254
+            ]
+          },
+          {
+            "word": "说",
+            "start": 119.16,
+            "end": 119.4,
+            "probability": 0.7078294157981873,
+            "tokens": [
+              8090
+            ]
+          },
+          {
+            "word": "不",
+            "start": 119.4,
+            "end": 119.68,
+            "probability": 0.8715112805366516,
+            "tokens": [
+              1960
+            ]
+          },
+          {
+            "word": "舍",
+            "start": 119.68,
+            "end": 120.08,
+            "probability": 0.8711366951465607,
+            "tokens": [
+              10256,
+              235
+            ]
+          },
+          {
+            "word": "不用",
+            "start": 120.08,
+            "end": 120.7,
+            "probability": 0.3262757658958435,
+            "tokens": [
+              24384
+            ]
+          },
+          {
+            "word": "说",
+            "start": 120.7,
+            "end": 121.06,
+            "probability": 0.9946032166481018,
+            "tokens": [
+              8090
+            ]
+          },
+          {
+            "word": "再见",
+            "start": 121.06,
+            "end": 121.66,
+            "probability": 0.9943893551826477,
+            "tokens": [
+              44176
+            ]
+          }
+        ]
+      },
+      {
+        "start": 123.18,
+        "end": 128.46,
+        "text": " 举起杯就是全部的语言",
+        "seek": null,
+        "tokens": [
+          220,
+          940,
+          122,
+          9147,
+          45458,
+          5620,
+          38714,
+          1546,
+          5233,
+          255,
+          12009
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 举",
+            "start": 123.18,
+            "end": 125.64,
+            "probability": 0.3571065577367942,
+            "tokens": [
+              220,
+              940,
+              122
+            ]
+          },
+          {
+            "word": "起",
+            "start": 125.64,
+            "end": 125.84,
+            "probability": 0.946355938911438,
+            "tokens": [
+              9147
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 125.84,
+            "end": 126.08,
+            "probability": 0.7918663024902344,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "就是",
+            "start": 126.08,
+            "end": 126.54,
+            "probability": 0.8949342370033264,
+            "tokens": [
+              5620
+            ]
+          },
+          {
+            "word": "全部",
+            "start": 126.54,
+            "end": 127.18,
+            "probability": 0.9928823709487915,
+            "tokens": [
+              38714
+            ]
+          },
+          {
+            "word": "的",
+            "start": 127.18,
+            "end": 127.8,
+            "probability": 0.9857268929481506,
+            "tokens": [
+              1546
+            ]
+          },
+          {
+            "word": "语",
+            "start": 127.8,
+            "end": 128.04,
+            "probability": 0.8527900576591492,
+            "tokens": [
+              5233,
+              255
+            ]
+          },
+          {
+            "word": "言",
+            "start": 128.04,
+            "end": 128.46,
+            "probability": 0.999017596244812,
+            "tokens": [
+              12009
+            ]
+          }
+        ]
+      },
+      {
+        "start": 128.66,
+        "end": 131.68,
+        "text": " 唱吧唱吧声音大一点",
+        "seek": null,
+        "tokens": [
+          220,
+          39861,
+          6062,
+          39861,
+          6062,
+          32045,
+          18034,
+          3582,
+          49042
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 唱",
+            "start": 128.66,
+            "end": 129.48,
+            "probability": 0.47520269453525543,
+            "tokens": [
+              220,
+              39861
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 129.48,
+            "end": 129.8,
+            "probability": 0.9919352531433105,
+            "tokens": [
+              6062
+            ]
+          },
+          {
+            "word": "唱",
+            "start": 129.8,
+            "end": 130.1,
+            "probability": 0.33839505910873413,
+            "tokens": [
+              39861
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 130.1,
+            "end": 130.44,
+            "probability": 0.9880933165550232,
+            "tokens": [
+              6062
+            ]
+          },
+          {
+            "word": "声",
+            "start": 130.44,
+            "end": 130.68,
+            "probability": 0.9701020121574402,
+            "tokens": [
+              32045
+            ]
+          },
+          {
+            "word": "音",
+            "start": 130.68,
+            "end": 130.86,
+            "probability": 0.9931759238243103,
+            "tokens": [
+              18034
+            ]
+          },
+          {
+            "word": "大",
+            "start": 130.86,
+            "end": 131.16,
+            "probability": 0.936918318271637,
+            "tokens": [
+              3582
+            ]
+          },
+          {
+            "word": "一点",
+            "start": 131.16,
+            "end": 131.68,
+            "probability": 0.9963293671607971,
+            "tokens": [
+              49042
+            ]
+          }
+        ]
+      },
+      {
+        "start": 133.02,
+        "end": 135.26,
+        "text": " 让这一夜再长一点点",
+        "seek": null,
+        "tokens": [
+          220,
+          33650,
+          5562,
+          2257,
+          30124,
+          8623,
+          32271,
+          49042,
+          12579
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 让",
+            "start": 133.02,
+            "end": 133.2,
+            "probability": 0.7706418335437775,
+            "tokens": [
+              220,
+              33650
+            ]
+          },
+          {
+            "word": "这",
+            "start": 133.2,
+            "end": 133.42,
+            "probability": 0.970613420009613,
+            "tokens": [
+              5562
+            ]
+          },
+          {
+            "word": "一",
+            "start": 133.42,
+            "end": 133.64,
+            "probability": 0.9419866800308228,
+            "tokens": [
+              2257
+            ]
+          },
+          {
+            "word": "夜",
+            "start": 133.64,
+            "end": 133.76,
+            "probability": 0.9099413156509399,
+            "tokens": [
+              30124
+            ]
+          },
+          {
+            "word": "再",
+            "start": 133.76,
+            "end": 133.98,
+            "probability": 0.9527820944786072,
+            "tokens": [
+              8623
+            ]
+          },
+          {
+            "word": "长",
+            "start": 133.98,
+            "end": 134.22,
+            "probability": 0.6874651908874512,
+            "tokens": [
+              32271
+            ]
+          },
+          {
+            "word": "一点",
+            "start": 134.22,
+            "end": 134.56,
+            "probability": 0.9971911311149597,
+            "tokens": [
+              49042
+            ]
+          },
+          {
+            "word": "点",
+            "start": 134.56,
+            "end": 135.26,
+            "probability": 0.9968480467796326,
+            "tokens": [
+              12579
+            ]
+          }
+        ]
+      },
+      {
+        "start": 137.5,
+        "end": 140.32,
+        "text": " 干杯吧这一夜",
+        "seek": null,
+        "tokens": [
+          220,
+          26111,
+          45458,
+          6062,
+          5562,
+          2257,
+          30124
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 干",
+            "start": 137.5,
+            "end": 137.82,
+            "probability": 0.606775552034378,
+            "tokens": [
+              220,
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 137.82,
+            "end": 138.26,
+            "probability": 0.9235695004463196,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 138.26,
+            "end": 138.78,
+            "probability": 0.995681643486023,
+            "tokens": [
+              6062
+            ]
+          },
+          {
+            "word": "这",
+            "start": 138.78,
+            "end": 139.5,
+            "probability": 0.40678757429122925,
+            "tokens": [
+              5562
+            ]
+          },
+          {
+            "word": "一",
+            "start": 139.5,
+            "end": 139.9,
+            "probability": 0.9932668209075928,
+            "tokens": [
+              2257
+            ]
+          },
+          {
+            "word": "夜",
+            "start": 139.9,
+            "end": 140.32,
+            "probability": 0.9992334842681885,
+            "tokens": [
+              30124
+            ]
+          }
+        ]
+      },
+      {
+        "start": 140.78,
+        "end": 143.72,
+        "text": " 把话都说成一声干杯",
+        "seek": null,
+        "tokens": [
+          220,
+          16075,
+          21596,
+          7182,
+          8090,
+          11336,
+          2257,
+          32045,
+          26111,
+          45458
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 把",
+            "start": 140.78,
+            "end": 140.88,
+            "probability": 0.8447757959365845,
+            "tokens": [
+              220,
+              16075
+            ]
+          },
+          {
+            "word": "话",
+            "start": 140.88,
+            "end": 141.14,
+            "probability": 0.9353015422821045,
+            "tokens": [
+              21596
+            ]
+          },
+          {
+            "word": "都",
+            "start": 141.14,
+            "end": 141.26,
+            "probability": 0.9695918560028076,
+            "tokens": [
+              7182
+            ]
+          },
+          {
+            "word": "说",
+            "start": 141.26,
+            "end": 141.5,
+            "probability": 0.9925466179847717,
+            "tokens": [
+              8090
+            ]
+          },
+          {
+            "word": "成",
+            "start": 141.5,
+            "end": 141.72,
+            "probability": 0.9557596445083618,
+            "tokens": [
+              11336
+            ]
+          },
+          {
+            "word": "一",
+            "start": 141.72,
+            "end": 142.1,
+            "probability": 0.9889417290687561,
+            "tokens": [
+              2257
+            ]
+          },
+          {
+            "word": "声",
+            "start": 142.1,
+            "end": 142.44,
+            "probability": 0.8464195132255554,
+            "tokens": [
+              32045
+            ]
+          },
+          {
+            "word": "干",
+            "start": 142.44,
+            "end": 143.28,
+            "probability": 0.12807007133960724,
+            "tokens": [
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 143.28,
+            "end": 143.72,
+            "probability": 0.9984138011932373,
+            "tokens": [
+              45458
+            ]
+          }
+        ]
+      },
+      {
+        "start": 144.28,
+        "end": 146.82,
+        "text": " 干杯吧别问明天",
+        "seek": null,
+        "tokens": [
+          220,
+          26111,
+          45458,
+          6062,
+          18453,
+          22064,
+          11100,
+          6135
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 干",
+            "start": 144.28,
+            "end": 144.54,
+            "probability": 0.9187100529670715,
+            "tokens": [
+              220,
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 144.54,
+            "end": 144.94,
+            "probability": 0.9973414540290833,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 144.94,
+            "end": 145.64,
+            "probability": 0.9991336464881897,
+            "tokens": [
+              6062
+            ]
+          },
+          {
+            "word": "别",
+            "start": 145.64,
+            "end": 146.08,
+            "probability": 0.4179977476596832,
+            "tokens": [
+              18453
+            ]
+          },
+          {
+            "word": "问",
+            "start": 146.08,
+            "end": 146.3,
+            "probability": 0.9272260069847107,
+            "tokens": [
+              22064
+            ]
+          },
+          {
+            "word": "明",
+            "start": 146.3,
+            "end": 146.52,
+            "probability": 0.9961826205253601,
+            "tokens": [
+              11100
+            ]
+          },
+          {
+            "word": "天",
+            "start": 146.52,
+            "end": 146.82,
+            "probability": 0.9995738863945007,
+            "tokens": [
+              6135
+            ]
+          }
+        ]
+      },
+      {
+        "start": 147.22,
+        "end": 150.78,
+        "text": " 明天太远今晚我们还在",
+        "seek": null,
+        "tokens": [
+          220,
+          11100,
+          6135,
+          9455,
+          3316,
+          250,
+          6480,
+          27080,
+          15003,
+          14852,
+          3581
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 明",
+            "start": 147.22,
+            "end": 147.36,
+            "probability": 0.8689086437225342,
+            "tokens": [
+              220,
+              11100
+            ]
+          },
+          {
+            "word": "天",
+            "start": 147.36,
+            "end": 147.54,
+            "probability": 0.9987978935241699,
+            "tokens": [
+              6135
+            ]
+          },
+          {
+            "word": "太",
+            "start": 147.54,
+            "end": 147.8,
+            "probability": 0.028346527367830276,
+            "tokens": [
+              9455
+            ]
+          },
+          {
+            "word": "远",
+            "start": 147.8,
+            "end": 148.0,
+            "probability": 0.9855713546276093,
+            "tokens": [
+              3316,
+              250
+            ]
+          },
+          {
+            "word": "今",
+            "start": 148.0,
+            "end": 148.18,
+            "probability": 0.1354355812072754,
+            "tokens": [
+              6480
+            ]
+          },
+          {
+            "word": "晚",
+            "start": 148.18,
+            "end": 148.4,
+            "probability": 0.8697178959846497,
+            "tokens": [
+              27080
+            ]
+          },
+          {
+            "word": "我们",
+            "start": 148.4,
+            "end": 148.96,
+            "probability": 0.9838563203811646,
+            "tokens": [
+              15003
+            ]
+          },
+          {
+            "word": "还",
+            "start": 148.96,
+            "end": 150.0,
+            "probability": 0.9431571960449219,
+            "tokens": [
+              14852
+            ]
+          },
+          {
+            "word": "在",
+            "start": 150.0,
+            "end": 150.78,
+            "probability": 0.9934237003326416,
+            "tokens": [
+              3581
+            ]
+          }
+        ]
+      },
+      {
+        "start": 150.8,
+        "end": 152.46,
+        "text": " 干杯吧",
+        "seek": null,
+        "tokens": [
+          220,
+          26111,
+          45458,
+          6062
+        ],
+        "temperature": null,
+        "avg_logprob": null,
+        "compression_ratio": null,
+        "no_speech_prob": null,
+        "words": [
+          {
+            "word": " 干",
+            "start": 150.8,
+            "end": 151.2,
+            "probability": 0.29228679835796356,
+            "tokens": [
+              220,
+              26111
+            ]
+          },
+          {
+            "word": "杯",
+            "start": 151.2,
+            "end": 151.64,
+            "probability": 0.6978117227554321,
+            "tokens": [
+              45458
+            ]
+          },
+          {
+            "word": "吧",
+            "start": 151.64,
+            "end": 152.46,
+            "probability": 0.9851019382476807,
+            "tokens": [
+              6062
+            ]
+          }
+        ]
+      }
+    ],
+    "language": "zh",
+    "ori_dict": {
+      "text": " 桌上还剩着几瓶没开的酒 谁也没有先说要走 椅子拖过地面的声音 比平时都轻 窗外的灯一盏一盏亮起来 照着我们谁也没动的杯 干杯吧这一夜 把话都说成一声干杯 干杯吧别问明天 明天太远今晚我们还在 干杯吧 有人笑得很响有人没说话 墙上那件旧外套还挂着 我们都知道这是最后一次 这样围坐在一起 钟表的指针走过去又回来 却走不回刚才那杯里 干杯吧这一夜 把话都说成一声干杯 干杯吧别问明天 明天太远今晚我们还在 干杯吧 不用说不舍不用说再见 举起杯就是全部的语言 唱吧唱吧声音大一点 让这一夜再长一点点 干杯吧这一夜 把话都说成一声干杯 干杯吧别问明天 明天太远今晚我们还在 干杯吧",
+      "segments": [
+        {
+          "start": 12.64,
+          "end": 18.44,
+          "text": " 桌上还剩着几瓶没开的酒",
+          "seek": null,
+          "tokens": [
+            220,
+            162,
+            5475,
+            5708,
+            14852,
+            5935,
+            102,
+            20708,
+            6336,
+            254,
+            163,
+            241,
+            114,
+            10062,
+            18937,
+            1546,
+            37486
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 桌",
+              "start": 12.64,
+              "end": 15.28,
+              "probability": 0.388023113210996,
+              "tokens": [
+                220,
+                162,
+                5475
+              ]
+            },
+            {
+              "word": "上",
+              "start": 15.28,
+              "end": 15.52,
+              "probability": 0.9951893091201782,
+              "tokens": [
+                5708
+              ]
+            },
+            {
+              "word": "还",
+              "start": 15.52,
+              "end": 15.84,
+              "probability": 0.369051992893219,
+              "tokens": [
+                14852
+              ]
+            },
+            {
+              "word": "剩",
+              "start": 15.84,
+              "end": 16.12,
+              "probability": 0.976956695318222,
+              "tokens": [
+                5935,
+                102
+              ]
+            },
+            {
+              "word": "着",
+              "start": 16.12,
+              "end": 16.36,
+              "probability": 0.7724936604499817,
+              "tokens": [
+                20708
+              ]
+            },
+            {
+              "word": "几",
+              "start": 16.36,
+              "end": 16.62,
+              "probability": 0.9602401852607727,
+              "tokens": [
+                6336,
+                254
+              ]
+            },
+            {
+              "word": "瓶",
+              "start": 16.62,
+              "end": 16.84,
+              "probability": 0.9971211353937784,
+              "tokens": [
+                163,
+                241,
+                114
+              ]
+            },
+            {
+              "word": "没",
+              "start": 16.84,
+              "end": 17.5,
+              "probability": 0.6064542531967163,
+              "tokens": [
+                10062
+              ]
+            },
+            {
+              "word": "开",
+              "start": 17.5,
+              "end": 17.88,
+              "probability": 0.9855755567550659,
+              "tokens": [
+                18937
+              ]
+            },
+            {
+              "word": "的",
+              "start": 17.88,
+              "end": 18.06,
+              "probability": 0.9026566743850708,
+              "tokens": [
+                1546
+              ]
+            },
+            {
+              "word": "酒",
+              "start": 18.06,
+              "end": 18.44,
+              "probability": 0.9830179214477539,
+              "tokens": [
+                37486
+              ]
+            }
+          ]
+        },
+        {
+          "start": 18.9,
+          "end": 24.76,
+          "text": " 谁也没有先说要走",
+          "seek": null,
+          "tokens": [
+            220,
+            33556,
+            6404,
+            17944,
+            10108,
+            8090,
+            4275,
+            9575
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 谁",
+              "start": 18.9,
+              "end": 20.76,
+              "probability": 0.5238345507532358,
+              "tokens": [
+                220,
+                33556
+              ]
+            },
+            {
+              "word": "也",
+              "start": 20.76,
+              "end": 20.96,
+              "probability": 0.9875631332397461,
+              "tokens": [
+                6404
+              ]
+            },
+            {
+              "word": "没有",
+              "start": 20.96,
+              "end": 21.28,
+              "probability": 0.9965200424194336,
+              "tokens": [
+                17944
+              ]
+            },
+            {
+              "word": "先",
+              "start": 21.28,
+              "end": 21.7,
+              "probability": 0.5699257850646973,
+              "tokens": [
+                10108
+              ]
+            },
+            {
+              "word": "说",
+              "start": 21.7,
+              "end": 22.22,
+              "probability": 0.8305040001869202,
+              "tokens": [
+                8090
+              ]
+            },
+            {
+              "word": "要",
+              "start": 22.22,
+              "end": 24.14,
+              "probability": 0.43061983585357666,
+              "tokens": [
+                4275
+              ]
+            },
+            {
+              "word": "走",
+              "start": 24.14,
+              "end": 24.76,
+              "probability": 0.9963482022285461,
+              "tokens": [
+                9575
+              ]
+            }
+          ]
+        },
+        {
+          "start": 27.5,
+          "end": 30.32,
+          "text": " 椅子拖过地面的声音",
+          "seek": null,
+          "tokens": [
+            220,
+            38739,
+            227,
+            7626,
+            6852,
+            244,
+            16866,
+            10928,
+            8833,
+            1546,
+            32045,
+            18034
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 椅",
+              "start": 27.5,
+              "end": 28.26,
+              "probability": 0.3571717146163185,
+              "tokens": [
+                220,
+                38739,
+                227
+              ]
+            },
+            {
+              "word": "子",
+              "start": 28.26,
+              "end": 28.46,
+              "probability": 0.9997838139533997,
+              "tokens": [
+                7626
+              ]
+            },
+            {
+              "word": "拖",
+              "start": 28.46,
+              "end": 28.68,
+              "probability": 0.48462363705039024,
+              "tokens": [
+                6852,
+                244
+              ]
+            },
+            {
+              "word": "过",
+              "start": 28.68,
+              "end": 28.92,
+              "probability": 0.9829235672950745,
+              "tokens": [
+                16866
+              ]
+            },
+            {
+              "word": "地",
+              "start": 28.92,
+              "end": 29.18,
+              "probability": 0.5253356695175171,
+              "tokens": [
+                10928
+              ]
+            },
+            {
+              "word": "面",
+              "start": 29.18,
+              "end": 29.5,
+              "probability": 0.8379590511322021,
+              "tokens": [
+                8833
+              ]
+            },
+            {
+              "word": "的",
+              "start": 29.5,
+              "end": 29.7,
+              "probability": 0.986993670463562,
+              "tokens": [
+                1546
+              ]
+            },
+            {
+              "word": "声",
+              "start": 29.7,
+              "end": 29.96,
+              "probability": 0.9650514125823975,
+              "tokens": [
+                32045
+              ]
+            },
+            {
+              "word": "音",
+              "start": 29.96,
+              "end": 30.32,
+              "probability": 0.9928209185600281,
+              "tokens": [
+                18034
+              ]
+            }
+          ]
+        },
+        {
+          "start": 30.4,
+          "end": 31.9,
+          "text": " 比平时都轻",
+          "seek": null,
+          "tokens": [
+            220,
+            11706,
+            16716,
+            15729,
+            7182,
+            17819,
+            119
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 比",
+              "start": 30.4,
+              "end": 30.56,
+              "probability": 0.6105351448059082,
+              "tokens": [
+                220,
+                11706
+              ]
+            },
+            {
+              "word": "平",
+              "start": 30.56,
+              "end": 30.92,
+              "probability": 0.9955992698669434,
+              "tokens": [
+                16716
+              ]
+            },
+            {
+              "word": "时",
+              "start": 30.92,
+              "end": 31.22,
+              "probability": 0.9132787585258484,
+              "tokens": [
+                15729
+              ]
+            },
+            {
+              "word": "都",
+              "start": 31.22,
+              "end": 31.48,
+              "probability": 0.8629114627838135,
+              "tokens": [
+                7182
+              ]
+            },
+            {
+              "word": "轻",
+              "start": 31.48,
+              "end": 31.9,
+              "probability": 0.8104224503040314,
+              "tokens": [
+                17819,
+                119
+              ]
+            }
+          ]
+        },
+        {
+          "start": 33.82,
+          "end": 36.8,
+          "text": " 窗外的灯一盏一盏亮起来",
+          "seek": null,
+          "tokens": [
+            220,
+            30771,
+            245,
+            12022,
+            1546,
+            13290,
+            107,
+            2257,
+            5419,
+            237,
+            2257,
+            5419,
+            237,
+            22991,
+            9147,
+            6912
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 窗",
+              "start": 33.82,
+              "end": 34.1,
+              "probability": 0.7164241472880045,
+              "tokens": [
+                220,
+                30771,
+                245
+              ]
+            },
+            {
+              "word": "外",
+              "start": 34.1,
+              "end": 34.36,
+              "probability": 0.9993501305580139,
+              "tokens": [
+                12022
+              ]
+            },
+            {
+              "word": "的",
+              "start": 34.36,
+              "end": 34.56,
+              "probability": 0.9811675548553467,
+              "tokens": [
+                1546
+              ]
+            },
+            {
+              "word": "灯",
+              "start": 34.56,
+              "end": 34.76,
+              "probability": 0.9488056898117065,
+              "tokens": [
+                13290,
+                107
+              ]
+            },
+            {
+              "word": "一",
+              "start": 34.76,
+              "end": 35.04,
+              "probability": 0.1601899117231369,
+              "tokens": [
+                2257
+              ]
+            },
+            {
+              "word": "盏",
+              "start": 35.04,
+              "end": 35.2,
+              "probability": 0.5956413894891739,
+              "tokens": [
+                5419,
+                237
+              ]
+            },
+            {
+              "word": "一",
+              "start": 35.2,
+              "end": 35.46,
+              "probability": 0.9938576817512512,
+              "tokens": [
+                2257
+              ]
+            },
+            {
+              "word": "盏",
+              "start": 35.46,
+              "end": 35.62,
+              "probability": 0.7136662751436234,
+              "tokens": [
+                5419,
+                237
+              ]
+            },
+            {
+              "word": "亮",
+              "start": 35.62,
+              "end": 35.86,
+              "probability": 0.8964492082595825,
+              "tokens": [
+                22991
+              ]
+            },
+            {
+              "word": "起",
+              "start": 35.86,
+              "end": 36.2,
+              "probability": 0.9987336993217468,
+              "tokens": [
+                9147
+              ]
+            },
+            {
+              "word": "来",
+              "start": 36.2,
+              "end": 36.8,
+              "probability": 0.9980437755584717,
+              "tokens": [
+                6912
+              ]
+            }
+          ]
+        },
+        {
+          "start": 37.28,
+          "end": 39.94,
+          "text": " 照着我们谁也没动的杯",
+          "seek": null,
+          "tokens": [
+            220,
+            32150,
+            20708,
+            15003,
+            33556,
+            6404,
+            10062,
+            34961,
+            1546,
+            45458
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 照",
+              "start": 37.28,
+              "end": 37.48,
+              "probability": 0.5221823900938034,
+              "tokens": [
+                220,
+                32150
+              ]
+            },
+            {
+              "word": "着",
+              "start": 37.48,
+              "end": 37.7,
+              "probability": 0.965856671333313,
+              "tokens": [
+                20708
+              ]
+            },
+            {
+              "word": "我们",
+              "start": 37.7,
+              "end": 38.0,
+              "probability": 0.9859878420829773,
+              "tokens": [
+                15003
+              ]
+            },
+            {
+              "word": "谁",
+              "start": 38.0,
+              "end": 38.38,
+              "probability": 0.9449188709259033,
+              "tokens": [
+                33556
+              ]
+            },
+            {
+              "word": "也",
+              "start": 38.38,
+              "end": 38.76,
+              "probability": 0.996351957321167,
+              "tokens": [
+                6404
+              ]
+            },
+            {
+              "word": "没",
+              "start": 38.76,
+              "end": 38.94,
+              "probability": 0.9854654669761658,
+              "tokens": [
+                10062
+              ]
+            },
+            {
+              "word": "动",
+              "start": 38.94,
+              "end": 39.26,
+              "probability": 0.32724371552467346,
+              "tokens": [
+                34961
+              ]
+            },
+            {
+              "word": "的",
+              "start": 39.26,
+              "end": 39.58,
+              "probability": 0.890711784362793,
+              "tokens": [
+                1546
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 39.58,
+              "end": 39.94,
+              "probability": 0.07375042140483856,
+              "tokens": [
+                45458
+              ]
+            }
+          ]
+        },
+        {
+          "start": 40.66,
+          "end": 43.32,
+          "text": " 干杯吧这一夜",
+          "seek": null,
+          "tokens": [
+            220,
+            26111,
+            45458,
+            6062,
+            5562,
+            2257,
+            30124
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 干",
+              "start": 40.66,
+              "end": 40.94,
+              "probability": 0.35151621978729963,
+              "tokens": [
+                220,
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 40.94,
+              "end": 41.36,
+              "probability": 0.8894116878509521,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 41.36,
+              "end": 41.78,
+              "probability": 0.9318952560424805,
+              "tokens": [
+                6062
+              ]
+            },
+            {
+              "word": "这",
+              "start": 42.56,
+              "end": 42.94,
+              "probability": 0.006611967924982309,
+              "tokens": [
+                5562
+              ]
+            },
+            {
+              "word": "一",
+              "start": 42.94,
+              "end": 42.94,
+              "probability": 0.2600065767765045,
+              "tokens": [
+                2257
+              ]
+            },
+            {
+              "word": "夜",
+              "start": 42.94,
+              "end": 43.32,
+              "probability": 0.43560221791267395,
+              "tokens": [
+                30124
+              ]
+            }
+          ]
+        },
+        {
+          "start": 43.82,
+          "end": 46.78,
+          "text": " 把话都说成一声干杯",
+          "seek": null,
+          "tokens": [
+            220,
+            16075,
+            21596,
+            7182,
+            8090,
+            11336,
+            2257,
+            32045,
+            26111,
+            45458
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 把",
+              "start": 43.82,
+              "end": 43.94,
+              "probability": 0.16881705075502396,
+              "tokens": [
+                220,
+                16075
+              ]
+            },
+            {
+              "word": "话",
+              "start": 43.94,
+              "end": 44.2,
+              "probability": 0.8480268120765686,
+              "tokens": [
+                21596
+              ]
+            },
+            {
+              "word": "都",
+              "start": 44.2,
+              "end": 44.34,
+              "probability": 0.9771379232406616,
+              "tokens": [
+                7182
+              ]
+            },
+            {
+              "word": "说",
+              "start": 44.34,
+              "end": 44.56,
+              "probability": 0.9865744709968567,
+              "tokens": [
+                8090
+              ]
+            },
+            {
+              "word": "成",
+              "start": 44.56,
+              "end": 44.8,
+              "probability": 0.9956514239311218,
+              "tokens": [
+                11336
+              ]
+            },
+            {
+              "word": "一",
+              "start": 44.8,
+              "end": 45.14,
+              "probability": 0.9662696123123169,
+              "tokens": [
+                2257
+              ]
+            },
+            {
+              "word": "声",
+              "start": 45.14,
+              "end": 45.64,
+              "probability": 0.864966094493866,
+              "tokens": [
+                32045
+              ]
+            },
+            {
+              "word": "干",
+              "start": 45.64,
+              "end": 46.32,
+              "probability": 0.6154099702835083,
+              "tokens": [
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 46.32,
+              "end": 46.78,
+              "probability": 0.9692543745040894,
+              "tokens": [
+                45458
+              ]
+            }
+          ]
+        },
+        {
+          "start": 47.26,
+          "end": 49.96,
+          "text": " 干杯吧别问明天",
+          "seek": null,
+          "tokens": [
+            220,
+            26111,
+            45458,
+            6062,
+            18453,
+            22064,
+            11100,
+            6135
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 干",
+              "start": 47.26,
+              "end": 47.66,
+              "probability": 0.6569797843694687,
+              "tokens": [
+                220,
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 47.66,
+              "end": 48.0,
+              "probability": 0.9459332823753357,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 48.0,
+              "end": 48.5,
+              "probability": 0.9824622869491577,
+              "tokens": [
+                6062
+              ]
+            },
+            {
+              "word": "别",
+              "start": 48.5,
+              "end": 49.18,
+              "probability": 0.6289425492286682,
+              "tokens": [
+                18453
+              ]
+            },
+            {
+              "word": "问",
+              "start": 49.18,
+              "end": 49.38,
+              "probability": 0.9680730700492859,
+              "tokens": [
+                22064
+              ]
+            },
+            {
+              "word": "明",
+              "start": 49.38,
+              "end": 49.56,
+              "probability": 0.9929596781730652,
+              "tokens": [
+                11100
+              ]
+            },
+            {
+              "word": "天",
+              "start": 49.56,
+              "end": 49.96,
+              "probability": 0.9997276663780212,
+              "tokens": [
+                6135
+              ]
+            }
+          ]
+        },
+        {
+          "start": 50.32,
+          "end": 53.46,
+          "text": " 明天太远今晚我们还在",
+          "seek": null,
+          "tokens": [
+            220,
+            11100,
+            6135,
+            9455,
+            3316,
+            250,
+            6480,
+            27080,
+            15003,
+            14852,
+            3581
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 明",
+              "start": 50.32,
+              "end": 50.44,
+              "probability": 0.790650874376297,
+              "tokens": [
+                220,
+                11100
+              ]
+            },
+            {
+              "word": "天",
+              "start": 50.44,
+              "end": 50.62,
+              "probability": 0.9994939565658569,
+              "tokens": [
+                6135
+              ]
+            },
+            {
+              "word": "太",
+              "start": 50.62,
+              "end": 50.9,
+              "probability": 0.6332293152809143,
+              "tokens": [
+                9455
+              ]
+            },
+            {
+              "word": "远",
+              "start": 50.9,
+              "end": 51.04,
+              "probability": 0.9361513257026672,
+              "tokens": [
+                3316,
+                250
+              ]
+            },
+            {
+              "word": "今",
+              "start": 51.04,
+              "end": 51.26,
+              "probability": 0.6956350207328796,
+              "tokens": [
+                6480
+              ]
+            },
+            {
+              "word": "晚",
+              "start": 51.26,
+              "end": 51.46,
+              "probability": 0.9973787069320679,
+              "tokens": [
+                27080
+              ]
+            },
+            {
+              "word": "我们",
+              "start": 51.46,
+              "end": 52.02,
+              "probability": 0.8713209629058838,
+              "tokens": [
+                15003
+              ]
+            },
+            {
+              "word": "还",
+              "start": 52.02,
+              "end": 53.08,
+              "probability": 0.577463686466217,
+              "tokens": [
+                14852
+              ]
+            },
+            {
+              "word": "在",
+              "start": 53.08,
+              "end": 53.46,
+              "probability": 0.9831883311271667,
+              "tokens": [
+                3581
+              ]
+            }
+          ]
+        },
+        {
+          "start": 54.04,
+          "end": 55.6,
+          "text": " 干杯吧",
+          "seek": null,
+          "tokens": [
+            220,
+            26111,
+            45458,
+            6062
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 干",
+              "start": 54.04,
+              "end": 54.34,
+              "probability": 0.971217542886734,
+              "tokens": [
+                220,
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 54.34,
+              "end": 54.72,
+              "probability": 0.994432270526886,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 54.72,
+              "end": 55.6,
+              "probability": 0.9993072748184204,
+              "tokens": [
+                6062
+              ]
+            }
+          ]
+        },
+        {
+          "start": 56.68,
+          "end": 61.9,
+          "text": " 有人笑得很响有人没说话",
+          "seek": null,
+          "tokens": [
+            21461,
+            4035,
+            11600,
+            5916,
+            4563,
+            3858,
+            235,
+            45820,
+            10062,
+            8090,
+            21596
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 有",
+              "start": 56.68,
+              "end": 58.78,
+              "probability": 0.015986308455467224,
+              "tokens": [
+                21461
+              ]
+            },
+            {
+              "word": "人",
+              "start": 58.78,
+              "end": 58.98,
+              "probability": 0.9957767128944397,
+              "tokens": [
+                4035
+              ]
+            },
+            {
+              "word": "笑",
+              "start": 58.98,
+              "end": 59.24,
+              "probability": 0.9434590935707092,
+              "tokens": [
+                11600
+              ]
+            },
+            {
+              "word": "得",
+              "start": 59.24,
+              "end": 59.4,
+              "probability": 0.47772911190986633,
+              "tokens": [
+                5916
+              ]
+            },
+            {
+              "word": "很",
+              "start": 59.4,
+              "end": 59.62,
+              "probability": 0.996625542640686,
+              "tokens": [
+                4563
+              ]
+            },
+            {
+              "word": "响",
+              "start": 59.62,
+              "end": 59.82,
+              "probability": 0.49211199826095253,
+              "tokens": [
+                3858,
+                235
+              ]
+            },
+            {
+              "word": "有人",
+              "start": 59.82,
+              "end": 60.18,
+              "probability": 0.6484625339508057,
+              "tokens": [
+                45820
+              ]
+            },
+            {
+              "word": "没",
+              "start": 60.18,
+              "end": 60.98,
+              "probability": 0.9789292216300964,
+              "tokens": [
+                10062
+              ]
+            },
+            {
+              "word": "说",
+              "start": 60.98,
+              "end": 61.3,
+              "probability": 0.9963567852973938,
+              "tokens": [
+                8090
+              ]
+            },
+            {
+              "word": "话",
+              "start": 61.3,
+              "end": 61.9,
+              "probability": 0.998651921749115,
+              "tokens": [
+                21596
+              ]
+            }
+          ]
+        },
+        {
+          "start": 63.7,
+          "end": 66.98,
+          "text": " 墙上那件旧外套还挂着",
+          "seek": null,
+          "tokens": [
+            220,
+            24228,
+            247,
+            5708,
+            4184,
+            20485,
+            4479,
+            100,
+            12022,
+            1881,
+            245,
+            14852,
+            8501,
+            224,
+            20708
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 墙",
+              "start": 63.7,
+              "end": 64.22,
+              "probability": 0.46610193761686486,
+              "tokens": [
+                220,
+                24228,
+                247
+              ]
+            },
+            {
+              "word": "上",
+              "start": 64.22,
+              "end": 64.42,
+              "probability": 0.9950119256973267,
+              "tokens": [
+                5708
+              ]
+            },
+            {
+              "word": "那",
+              "start": 64.42,
+              "end": 64.68,
+              "probability": 0.9389587044715881,
+              "tokens": [
+                4184
+              ]
+            },
+            {
+              "word": "件",
+              "start": 64.68,
+              "end": 64.84,
+              "probability": 0.1439259797334671,
+              "tokens": [
+                20485
+              ]
+            },
+            {
+              "word": "旧",
+              "start": 64.84,
+              "end": 65.16,
+              "probability": 0.8433643281459808,
+              "tokens": [
+                4479,
+                100
+              ]
+            },
+            {
+              "word": "外",
+              "start": 65.16,
+              "end": 65.52,
+              "probability": 0.953481912612915,
+              "tokens": [
+                12022
+              ]
+            },
+            {
+              "word": "套",
+              "start": 65.52,
+              "end": 65.82,
+              "probability": 0.996961772441864,
+              "tokens": [
+                1881,
+                245
+              ]
+            },
+            {
+              "word": "还",
+              "start": 65.82,
+              "end": 66.28,
+              "probability": 0.9665603637695312,
+              "tokens": [
+                14852
+              ]
+            },
+            {
+              "word": "挂",
+              "start": 66.28,
+              "end": 66.58,
+              "probability": 0.9262826144695282,
+              "tokens": [
+                8501,
+                224
+              ]
+            },
+            {
+              "word": "着",
+              "start": 66.58,
+              "end": 66.98,
+              "probability": 0.9885385632514954,
+              "tokens": [
+                20708
+              ]
+            }
+          ]
+        },
+        {
+          "start": 67.42,
+          "end": 69.82,
+          "text": " 我们都知道这是最后一次",
+          "seek": null,
+          "tokens": [
+            8624,
+            9497,
+            7182,
+            7758,
+            27455,
+            8661,
+            13547,
+            27505
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 我",
+              "start": 67.42,
+              "end": 67.6,
+              "probability": 0.4928305745124817,
+              "tokens": [
+                8624
+              ]
+            },
+            {
+              "word": "们",
+              "start": 67.6,
+              "end": 67.78,
+              "probability": 0.998784601688385,
+              "tokens": [
+                9497
+              ]
+            },
+            {
+              "word": "都",
+              "start": 67.78,
+              "end": 68.02,
+              "probability": 0.9988952279090881,
+              "tokens": [
+                7182
+              ]
+            },
+            {
+              "word": "知道",
+              "start": 68.02,
+              "end": 68.36,
+              "probability": 0.9954996705055237,
+              "tokens": [
+                7758
+              ]
+            },
+            {
+              "word": "这是",
+              "start": 68.36,
+              "end": 68.88,
+              "probability": 0.905555009841919,
+              "tokens": [
+                27455
+              ]
+            },
+            {
+              "word": "最",
+              "start": 68.88,
+              "end": 69.24,
+              "probability": 0.9707446098327637,
+              "tokens": [
+                8661
+              ]
+            },
+            {
+              "word": "后",
+              "start": 69.24,
+              "end": 69.48,
+              "probability": 0.9996411800384521,
+              "tokens": [
+                13547
+              ]
+            },
+            {
+              "word": "一次",
+              "start": 69.48,
+              "end": 69.82,
+              "probability": 0.9827669858932495,
+              "tokens": [
+                27505
+              ]
+            }
+          ]
+        },
+        {
+          "start": 71.14,
+          "end": 73.36,
+          "text": " 这样围坐在一起",
+          "seek": null,
+          "tokens": [
+            220,
+            21209,
+            3919,
+            112,
+            31123,
+            3581,
+            29567
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 这样",
+              "start": 71.14,
+              "end": 71.44,
+              "probability": 0.8786361813545227,
+              "tokens": [
+                220,
+                21209
+              ]
+            },
+            {
+              "word": "围",
+              "start": 71.44,
+              "end": 71.78,
+              "probability": 0.5005924287252128,
+              "tokens": [
+                3919,
+                112
+              ]
+            },
+            {
+              "word": "坐",
+              "start": 71.78,
+              "end": 72.16,
+              "probability": 0.44105836749076843,
+              "tokens": [
+                31123
+              ]
+            },
+            {
+              "word": "在",
+              "start": 72.16,
+              "end": 72.44,
+              "probability": 0.9487183094024658,
+              "tokens": [
+                3581
+              ]
+            },
+            {
+              "word": "一起",
+              "start": 72.44,
+              "end": 73.36,
+              "probability": 0.9585682153701782,
+              "tokens": [
+                29567
+              ]
+            }
+          ]
+        },
+        {
+          "start": 74.04,
+          "end": 79.58,
+          "text": " 钟表的指针走过去又回来",
+          "seek": null,
+          "tokens": [
+            220,
+            50064,
+            17571,
+            1546,
+            25922,
+            25153,
+            230,
+            9575,
+            16866,
+            6734,
+            17047,
+            8350,
+            6912
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 钟",
+              "start": 74.04,
+              "end": 75.16,
+              "probability": 0.09142537973821163,
+              "tokens": [
+                220,
+                50064
+              ]
+            },
+            {
+              "word": "表",
+              "start": 75.16,
+              "end": 75.54,
+              "probability": 0.2192160189151764,
+              "tokens": [
+                17571
+              ]
+            },
+            {
+              "word": "的",
+              "start": 75.54,
+              "end": 75.8,
+              "probability": 0.901071310043335,
+              "tokens": [
+                1546
+              ]
+            },
+            {
+              "word": "指",
+              "start": 75.8,
+              "end": 76.26,
+              "probability": 0.0751214399933815,
+              "tokens": [
+                25922
+              ]
+            },
+            {
+              "word": "针",
+              "start": 76.26,
+              "end": 76.68,
+              "probability": 0.5962919369339943,
+              "tokens": [
+                25153,
+                230
+              ]
+            },
+            {
+              "word": "走",
+              "start": 76.68,
+              "end": 77.26,
+              "probability": 0.8245391249656677,
+              "tokens": [
+                9575
+              ]
+            },
+            {
+              "word": "过",
+              "start": 77.26,
+              "end": 77.72,
+              "probability": 0.9954317808151245,
+              "tokens": [
+                16866
+              ]
+            },
+            {
+              "word": "去",
+              "start": 77.72,
+              "end": 78.04,
+              "probability": 0.9744380712509155,
+              "tokens": [
+                6734
+              ]
+            },
+            {
+              "word": "又",
+              "start": 78.04,
+              "end": 78.24,
+              "probability": 0.8985528349876404,
+              "tokens": [
+                17047
+              ]
+            },
+            {
+              "word": "回",
+              "start": 78.24,
+              "end": 78.56,
+              "probability": 0.9612382650375366,
+              "tokens": [
+                8350
+              ]
+            },
+            {
+              "word": "来",
+              "start": 78.56,
+              "end": 79.58,
+              "probability": 0.9969814419746399,
+              "tokens": [
+                6912
+              ]
+            }
+          ]
+        },
+        {
+          "start": 80.74,
+          "end": 85.1,
+          "text": " 却走不回刚才那杯里",
+          "seek": null,
+          "tokens": [
+            220,
+            5322,
+            112,
+            9575,
+            1960,
+            8350,
+            49160,
+            18888,
+            4184,
+            45458,
+            15759
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 却",
+              "start": 80.74,
+              "end": 81.34,
+              "probability": 0.7207070291042328,
+              "tokens": [
+                220,
+                5322,
+                112
+              ]
+            },
+            {
+              "word": "走",
+              "start": 81.34,
+              "end": 81.58,
+              "probability": 0.8582163453102112,
+              "tokens": [
+                9575
+              ]
+            },
+            {
+              "word": "不",
+              "start": 81.58,
+              "end": 81.98,
+              "probability": 0.6853269338607788,
+              "tokens": [
+                1960
+              ]
+            },
+            {
+              "word": "回",
+              "start": 81.98,
+              "end": 82.42,
+              "probability": 0.9906530380249023,
+              "tokens": [
+                8350
+              ]
+            },
+            {
+              "word": "刚",
+              "start": 82.42,
+              "end": 83.5,
+              "probability": 0.5906744003295898,
+              "tokens": [
+                49160
+              ]
+            },
+            {
+              "word": "才",
+              "start": 83.5,
+              "end": 83.94,
+              "probability": 0.9774857759475708,
+              "tokens": [
+                18888
+              ]
+            },
+            {
+              "word": "那",
+              "start": 83.94,
+              "end": 84.34,
+              "probability": 0.9656636118888855,
+              "tokens": [
+                4184
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 84.34,
+              "end": 84.62,
+              "probability": 0.7114569544792175,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "里",
+              "start": 84.62,
+              "end": 85.1,
+              "probability": 0.029970796778798103,
+              "tokens": [
+                15759
+              ]
+            }
+          ]
+        },
+        {
+          "start": 87.38,
+          "end": 90.24,
+          "text": " 干杯吧这一夜",
+          "seek": null,
+          "tokens": [
+            220,
+            26111,
+            45458,
+            6062,
+            5562,
+            2257,
+            30124
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 干",
+              "start": 87.38,
+              "end": 87.68,
+              "probability": 0.40744198858737946,
+              "tokens": [
+                220,
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 87.68,
+              "end": 88.14,
+              "probability": 0.8161747455596924,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 88.14,
+              "end": 88.66,
+              "probability": 0.981094479560852,
+              "tokens": [
+                6062
+              ]
+            },
+            {
+              "word": "这",
+              "start": 88.66,
+              "end": 89.4,
+              "probability": 0.3514522314071655,
+              "tokens": [
+                5562
+              ]
+            },
+            {
+              "word": "一",
+              "start": 89.4,
+              "end": 89.78,
+              "probability": 0.9803051948547363,
+              "tokens": [
+                2257
+              ]
+            },
+            {
+              "word": "夜",
+              "start": 89.78,
+              "end": 90.24,
+              "probability": 0.8867748379707336,
+              "tokens": [
+                30124
+              ]
+            }
+          ]
+        },
+        {
+          "start": 90.74,
+          "end": 93.62,
+          "text": " 把话都说成一声干杯",
+          "seek": null,
+          "tokens": [
+            220,
+            16075,
+            21596,
+            7182,
+            8090,
+            11336,
+            2257,
+            32045,
+            26111,
+            45458
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 把",
+              "start": 90.74,
+              "end": 90.74,
+              "probability": 0.5855239778757095,
+              "tokens": [
+                220,
+                16075
+              ]
+            },
+            {
+              "word": "话",
+              "start": 90.74,
+              "end": 91.0,
+              "probability": 0.9594127535820007,
+              "tokens": [
+                21596
+              ]
+            },
+            {
+              "word": "都",
+              "start": 91.0,
+              "end": 91.14,
+              "probability": 0.9532403945922852,
+              "tokens": [
+                7182
+              ]
+            },
+            {
+              "word": "说",
+              "start": 91.14,
+              "end": 91.38,
+              "probability": 0.978094756603241,
+              "tokens": [
+                8090
+              ]
+            },
+            {
+              "word": "成",
+              "start": 91.38,
+              "end": 91.62,
+              "probability": 0.9952622652053833,
+              "tokens": [
+                11336
+              ]
+            },
+            {
+              "word": "一",
+              "start": 91.62,
+              "end": 92.0,
+              "probability": 0.978031575679779,
+              "tokens": [
+                2257
+              ]
+            },
+            {
+              "word": "声",
+              "start": 92.0,
+              "end": 92.4,
+              "probability": 0.9603785276412964,
+              "tokens": [
+                32045
+              ]
+            },
+            {
+              "word": "干",
+              "start": 92.4,
+              "end": 93.18,
+              "probability": 0.2626112699508667,
+              "tokens": [
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 93.18,
+              "end": 93.62,
+              "probability": 0.9989646673202515,
+              "tokens": [
+                45458
+              ]
+            }
+          ]
+        },
+        {
+          "start": 94.18,
+          "end": 96.76,
+          "text": " 干杯吧别问明天",
+          "seek": null,
+          "tokens": [
+            220,
+            26111,
+            45458,
+            6062,
+            18453,
+            22064,
+            11100,
+            6135
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 干",
+              "start": 94.18,
+              "end": 94.48,
+              "probability": 0.8287160396575928,
+              "tokens": [
+                220,
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 94.48,
+              "end": 94.8,
+              "probability": 0.9992818236351013,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 94.8,
+              "end": 95.4,
+              "probability": 0.9988813996315002,
+              "tokens": [
+                6062
+              ]
+            },
+            {
+              "word": "别",
+              "start": 95.4,
+              "end": 96.0,
+              "probability": 0.00031052131089381874,
+              "tokens": [
+                18453
+              ]
+            },
+            {
+              "word": "问",
+              "start": 96.0,
+              "end": 96.2,
+              "probability": 0.973158061504364,
+              "tokens": [
+                22064
+              ]
+            },
+            {
+              "word": "明",
+              "start": 96.2,
+              "end": 96.38,
+              "probability": 0.9925162196159363,
+              "tokens": [
+                11100
+              ]
+            },
+            {
+              "word": "天",
+              "start": 96.38,
+              "end": 96.76,
+              "probability": 0.9987611770629883,
+              "tokens": [
+                6135
+              ]
+            }
+          ]
+        },
+        {
+          "start": 97.12,
+          "end": 100.26,
+          "text": " 明天太远今晚我们还在",
+          "seek": null,
+          "tokens": [
+            220,
+            11100,
+            6135,
+            9455,
+            3316,
+            250,
+            6480,
+            27080,
+            15003,
+            14852,
+            3581
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 明",
+              "start": 97.12,
+              "end": 97.24,
+              "probability": 0.7920463681221008,
+              "tokens": [
+                220,
+                11100
+              ]
+            },
+            {
+              "word": "天",
+              "start": 97.24,
+              "end": 97.44,
+              "probability": 0.998540997505188,
+              "tokens": [
+                6135
+              ]
+            },
+            {
+              "word": "太",
+              "start": 97.44,
+              "end": 97.72,
+              "probability": 0.33616000413894653,
+              "tokens": [
+                9455
+              ]
+            },
+            {
+              "word": "远",
+              "start": 97.72,
+              "end": 97.88,
+              "probability": 0.43038243299815804,
+              "tokens": [
+                3316,
+                250
+              ]
+            },
+            {
+              "word": "今",
+              "start": 97.88,
+              "end": 98.06,
+              "probability": 0.8812317252159119,
+              "tokens": [
+                6480
+              ]
+            },
+            {
+              "word": "晚",
+              "start": 98.06,
+              "end": 98.3,
+              "probability": 0.9986441731452942,
+              "tokens": [
+                27080
+              ]
+            },
+            {
+              "word": "我们",
+              "start": 98.3,
+              "end": 98.82,
+              "probability": 0.8992112874984741,
+              "tokens": [
+                15003
+              ]
+            },
+            {
+              "word": "还",
+              "start": 98.82,
+              "end": 99.88,
+              "probability": 0.5078595280647278,
+              "tokens": [
+                14852
+              ]
+            },
+            {
+              "word": "在",
+              "start": 99.88,
+              "end": 100.26,
+              "probability": 0.9881604909896851,
+              "tokens": [
+                3581
+              ]
+            }
+          ]
+        },
+        {
+          "start": 100.76,
+          "end": 119.0,
+          "text": " 干杯吧",
+          "seek": null,
+          "tokens": [
+            220,
+            26111,
+            45458,
+            6062
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 干",
+              "start": 100.76,
+              "end": 101.14,
+              "probability": 0.9855159521102905,
+              "tokens": [
+                220,
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 101.14,
+              "end": 101.5,
+              "probability": 0.9982799291610718,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 118.02,
+              "end": 119.0,
+              "probability": 0.0002939524420071393,
+              "tokens": [
+                6062
+              ]
+            }
+          ]
+        },
+        {
+          "start": 119.0,
+          "end": 121.66,
+          "text": " 不用说不舍不用说再见",
+          "seek": null,
+          "tokens": [
+            19021,
+            9254,
+            8090,
+            1960,
+            10256,
+            235,
+            24384,
+            8090,
+            44176
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 不",
+              "start": 119.0,
+              "end": 119.0,
+              "probability": 0.00902197603136301,
+              "tokens": [
+                19021
+              ]
+            },
+            {
+              "word": "用",
+              "start": 119.0,
+              "end": 119.16,
+              "probability": 0.6994420886039734,
+              "tokens": [
+                9254
+              ]
+            },
+            {
+              "word": "说",
+              "start": 119.16,
+              "end": 119.4,
+              "probability": 0.7078294157981873,
+              "tokens": [
+                8090
+              ]
+            },
+            {
+              "word": "不",
+              "start": 119.4,
+              "end": 119.68,
+              "probability": 0.8715112805366516,
+              "tokens": [
+                1960
+              ]
+            },
+            {
+              "word": "舍",
+              "start": 119.68,
+              "end": 120.08,
+              "probability": 0.8711366951465607,
+              "tokens": [
+                10256,
+                235
+              ]
+            },
+            {
+              "word": "不用",
+              "start": 120.08,
+              "end": 120.7,
+              "probability": 0.3262757658958435,
+              "tokens": [
+                24384
+              ]
+            },
+            {
+              "word": "说",
+              "start": 120.7,
+              "end": 121.06,
+              "probability": 0.9946032166481018,
+              "tokens": [
+                8090
+              ]
+            },
+            {
+              "word": "再见",
+              "start": 121.06,
+              "end": 121.66,
+              "probability": 0.9943893551826477,
+              "tokens": [
+                44176
+              ]
+            }
+          ]
+        },
+        {
+          "start": 123.18,
+          "end": 128.46,
+          "text": " 举起杯就是全部的语言",
+          "seek": null,
+          "tokens": [
+            220,
+            940,
+            122,
+            9147,
+            45458,
+            5620,
+            38714,
+            1546,
+            5233,
+            255,
+            12009
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 举",
+              "start": 123.18,
+              "end": 125.64,
+              "probability": 0.3571065577367942,
+              "tokens": [
+                220,
+                940,
+                122
+              ]
+            },
+            {
+              "word": "起",
+              "start": 125.64,
+              "end": 125.84,
+              "probability": 0.946355938911438,
+              "tokens": [
+                9147
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 125.84,
+              "end": 126.08,
+              "probability": 0.7918663024902344,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "就是",
+              "start": 126.08,
+              "end": 126.54,
+              "probability": 0.8949342370033264,
+              "tokens": [
+                5620
+              ]
+            },
+            {
+              "word": "全部",
+              "start": 126.54,
+              "end": 127.18,
+              "probability": 0.9928823709487915,
+              "tokens": [
+                38714
+              ]
+            },
+            {
+              "word": "的",
+              "start": 127.18,
+              "end": 127.8,
+              "probability": 0.9857268929481506,
+              "tokens": [
+                1546
+              ]
+            },
+            {
+              "word": "语",
+              "start": 127.8,
+              "end": 128.04,
+              "probability": 0.8527900576591492,
+              "tokens": [
+                5233,
+                255
+              ]
+            },
+            {
+              "word": "言",
+              "start": 128.04,
+              "end": 128.46,
+              "probability": 0.999017596244812,
+              "tokens": [
+                12009
+              ]
+            }
+          ]
+        },
+        {
+          "start": 128.66,
+          "end": 131.68,
+          "text": " 唱吧唱吧声音大一点",
+          "seek": null,
+          "tokens": [
+            220,
+            39861,
+            6062,
+            39861,
+            6062,
+            32045,
+            18034,
+            3582,
+            49042
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 唱",
+              "start": 128.66,
+              "end": 129.48,
+              "probability": 0.47520269453525543,
+              "tokens": [
+                220,
+                39861
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 129.48,
+              "end": 129.8,
+              "probability": 0.9919352531433105,
+              "tokens": [
+                6062
+              ]
+            },
+            {
+              "word": "唱",
+              "start": 129.8,
+              "end": 130.1,
+              "probability": 0.33839505910873413,
+              "tokens": [
+                39861
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 130.1,
+              "end": 130.44,
+              "probability": 0.9880933165550232,
+              "tokens": [
+                6062
+              ]
+            },
+            {
+              "word": "声",
+              "start": 130.44,
+              "end": 130.68,
+              "probability": 0.9701020121574402,
+              "tokens": [
+                32045
+              ]
+            },
+            {
+              "word": "音",
+              "start": 130.68,
+              "end": 130.86,
+              "probability": 0.9931759238243103,
+              "tokens": [
+                18034
+              ]
+            },
+            {
+              "word": "大",
+              "start": 130.86,
+              "end": 131.16,
+              "probability": 0.936918318271637,
+              "tokens": [
+                3582
+              ]
+            },
+            {
+              "word": "一点",
+              "start": 131.16,
+              "end": 131.68,
+              "probability": 0.9963293671607971,
+              "tokens": [
+                49042
+              ]
+            }
+          ]
+        },
+        {
+          "start": 133.02,
+          "end": 135.26,
+          "text": " 让这一夜再长一点点",
+          "seek": null,
+          "tokens": [
+            220,
+            33650,
+            5562,
+            2257,
+            30124,
+            8623,
+            32271,
+            49042,
+            12579
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 让",
+              "start": 133.02,
+              "end": 133.2,
+              "probability": 0.7706418335437775,
+              "tokens": [
+                220,
+                33650
+              ]
+            },
+            {
+              "word": "这",
+              "start": 133.2,
+              "end": 133.42,
+              "probability": 0.970613420009613,
+              "tokens": [
+                5562
+              ]
+            },
+            {
+              "word": "一",
+              "start": 133.42,
+              "end": 133.64,
+              "probability": 0.9419866800308228,
+              "tokens": [
+                2257
+              ]
+            },
+            {
+              "word": "夜",
+              "start": 133.64,
+              "end": 133.76,
+              "probability": 0.9099413156509399,
+              "tokens": [
+                30124
+              ]
+            },
+            {
+              "word": "再",
+              "start": 133.76,
+              "end": 133.98,
+              "probability": 0.9527820944786072,
+              "tokens": [
+                8623
+              ]
+            },
+            {
+              "word": "长",
+              "start": 133.98,
+              "end": 134.22,
+              "probability": 0.6874651908874512,
+              "tokens": [
+                32271
+              ]
+            },
+            {
+              "word": "一点",
+              "start": 134.22,
+              "end": 134.56,
+              "probability": 0.9971911311149597,
+              "tokens": [
+                49042
+              ]
+            },
+            {
+              "word": "点",
+              "start": 134.56,
+              "end": 135.26,
+              "probability": 0.9968480467796326,
+              "tokens": [
+                12579
+              ]
+            }
+          ]
+        },
+        {
+          "start": 137.5,
+          "end": 140.32,
+          "text": " 干杯吧这一夜",
+          "seek": null,
+          "tokens": [
+            220,
+            26111,
+            45458,
+            6062,
+            5562,
+            2257,
+            30124
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 干",
+              "start": 137.5,
+              "end": 137.82,
+              "probability": 0.606775552034378,
+              "tokens": [
+                220,
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 137.82,
+              "end": 138.26,
+              "probability": 0.9235695004463196,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 138.26,
+              "end": 138.78,
+              "probability": 0.995681643486023,
+              "tokens": [
+                6062
+              ]
+            },
+            {
+              "word": "这",
+              "start": 138.78,
+              "end": 139.5,
+              "probability": 0.40678757429122925,
+              "tokens": [
+                5562
+              ]
+            },
+            {
+              "word": "一",
+              "start": 139.5,
+              "end": 139.9,
+              "probability": 0.9932668209075928,
+              "tokens": [
+                2257
+              ]
+            },
+            {
+              "word": "夜",
+              "start": 139.9,
+              "end": 140.32,
+              "probability": 0.9992334842681885,
+              "tokens": [
+                30124
+              ]
+            }
+          ]
+        },
+        {
+          "start": 140.78,
+          "end": 143.72,
+          "text": " 把话都说成一声干杯",
+          "seek": null,
+          "tokens": [
+            220,
+            16075,
+            21596,
+            7182,
+            8090,
+            11336,
+            2257,
+            32045,
+            26111,
+            45458
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 把",
+              "start": 140.78,
+              "end": 140.88,
+              "probability": 0.8447757959365845,
+              "tokens": [
+                220,
+                16075
+              ]
+            },
+            {
+              "word": "话",
+              "start": 140.88,
+              "end": 141.14,
+              "probability": 0.9353015422821045,
+              "tokens": [
+                21596
+              ]
+            },
+            {
+              "word": "都",
+              "start": 141.14,
+              "end": 141.26,
+              "probability": 0.9695918560028076,
+              "tokens": [
+                7182
+              ]
+            },
+            {
+              "word": "说",
+              "start": 141.26,
+              "end": 141.5,
+              "probability": 0.9925466179847717,
+              "tokens": [
+                8090
+              ]
+            },
+            {
+              "word": "成",
+              "start": 141.5,
+              "end": 141.72,
+              "probability": 0.9557596445083618,
+              "tokens": [
+                11336
+              ]
+            },
+            {
+              "word": "一",
+              "start": 141.72,
+              "end": 142.1,
+              "probability": 0.9889417290687561,
+              "tokens": [
+                2257
+              ]
+            },
+            {
+              "word": "声",
+              "start": 142.1,
+              "end": 142.44,
+              "probability": 0.8464195132255554,
+              "tokens": [
+                32045
+              ]
+            },
+            {
+              "word": "干",
+              "start": 142.44,
+              "end": 143.28,
+              "probability": 0.12807007133960724,
+              "tokens": [
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 143.28,
+              "end": 143.72,
+              "probability": 0.9984138011932373,
+              "tokens": [
+                45458
+              ]
+            }
+          ]
+        },
+        {
+          "start": 144.28,
+          "end": 146.82,
+          "text": " 干杯吧别问明天",
+          "seek": null,
+          "tokens": [
+            220,
+            26111,
+            45458,
+            6062,
+            18453,
+            22064,
+            11100,
+            6135
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 干",
+              "start": 144.28,
+              "end": 144.54,
+              "probability": 0.9187100529670715,
+              "tokens": [
+                220,
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 144.54,
+              "end": 144.94,
+              "probability": 0.9973414540290833,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 144.94,
+              "end": 145.64,
+              "probability": 0.9991336464881897,
+              "tokens": [
+                6062
+              ]
+            },
+            {
+              "word": "别",
+              "start": 145.64,
+              "end": 146.08,
+              "probability": 0.4179977476596832,
+              "tokens": [
+                18453
+              ]
+            },
+            {
+              "word": "问",
+              "start": 146.08,
+              "end": 146.3,
+              "probability": 0.9272260069847107,
+              "tokens": [
+                22064
+              ]
+            },
+            {
+              "word": "明",
+              "start": 146.3,
+              "end": 146.52,
+              "probability": 0.9961826205253601,
+              "tokens": [
+                11100
+              ]
+            },
+            {
+              "word": "天",
+              "start": 146.52,
+              "end": 146.82,
+              "probability": 0.9995738863945007,
+              "tokens": [
+                6135
+              ]
+            }
+          ]
+        },
+        {
+          "start": 147.22,
+          "end": 150.78,
+          "text": " 明天太远今晚我们还在",
+          "seek": null,
+          "tokens": [
+            220,
+            11100,
+            6135,
+            9455,
+            3316,
+            250,
+            6480,
+            27080,
+            15003,
+            14852,
+            3581
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 明",
+              "start": 147.22,
+              "end": 147.36,
+              "probability": 0.8689086437225342,
+              "tokens": [
+                220,
+                11100
+              ]
+            },
+            {
+              "word": "天",
+              "start": 147.36,
+              "end": 147.54,
+              "probability": 0.9987978935241699,
+              "tokens": [
+                6135
+              ]
+            },
+            {
+              "word": "太",
+              "start": 147.54,
+              "end": 147.8,
+              "probability": 0.028346527367830276,
+              "tokens": [
+                9455
+              ]
+            },
+            {
+              "word": "远",
+              "start": 147.8,
+              "end": 148.0,
+              "probability": 0.9855713546276093,
+              "tokens": [
+                3316,
+                250
+              ]
+            },
+            {
+              "word": "今",
+              "start": 148.0,
+              "end": 148.18,
+              "probability": 0.1354355812072754,
+              "tokens": [
+                6480
+              ]
+            },
+            {
+              "word": "晚",
+              "start": 148.18,
+              "end": 148.4,
+              "probability": 0.8697178959846497,
+              "tokens": [
+                27080
+              ]
+            },
+            {
+              "word": "我们",
+              "start": 148.4,
+              "end": 148.96,
+              "probability": 0.9838563203811646,
+              "tokens": [
+                15003
+              ]
+            },
+            {
+              "word": "还",
+              "start": 148.96,
+              "end": 150.0,
+              "probability": 0.9431571960449219,
+              "tokens": [
+                14852
+              ]
+            },
+            {
+              "word": "在",
+              "start": 150.0,
+              "end": 150.78,
+              "probability": 0.9934237003326416,
+              "tokens": [
+                3581
+              ]
+            }
+          ]
+        },
+        {
+          "start": 150.8,
+          "end": 152.46,
+          "text": " 干杯吧",
+          "seek": null,
+          "tokens": [
+            220,
+            26111,
+            45458,
+            6062
+          ],
+          "temperature": null,
+          "avg_logprob": null,
+          "compression_ratio": null,
+          "no_speech_prob": null,
+          "words": [
+            {
+              "word": " 干",
+              "start": 150.8,
+              "end": 151.2,
+              "probability": 0.29228679835796356,
+              "tokens": [
+                220,
+                26111
+              ]
+            },
+            {
+              "word": "杯",
+              "start": 151.2,
+              "end": 151.64,
+              "probability": 0.6978117227554321,
+              "tokens": [
+                45458
+              ]
+            },
+            {
+              "word": "吧",
+              "start": 151.64,
+              "end": 152.46,
+              "probability": 0.9851019382476807,
+              "tokens": [
+                6062
+              ]
+            }
+          ]
+        }
+      ],
+      "language": null,
+      "ori_dict": {},
+      "regroup_history": "",
+      "nonspeech_sections": [
+        {
+          "start": 19.68,
+          "end": 19.76
+        },
+        {
+          "start": 20.14,
+          "end": 20.5
+        },
+        {
+          "start": 22.74,
+          "end": 23.12
+        },
+        {
+          "start": 23.32,
+          "end": 23.94
+        },
+        {
+          "start": 25.36,
+          "end": 25.38
+        },
+        {
+          "start": 25.6,
+          "end": 25.66
+        },
+        {
+          "start": 25.84,
+          "end": 25.86
+        },
+        {
+          "start": 26.0,
+          "end": 26.06
+        },
+        {
+          "start": 26.26,
+          "end": 26.48
+        },
+        {
+          "start": 27.24,
+          "end": 27.34
+        },
+        {
+          "start": 27.8,
+          "end": 28.0
+        },
+        {
+          "start": 28.06,
+          "end": 28.08
+        },
+        {
+          "start": 33.46,
+          "end": 33.56
+        },
+        {
+          "start": 63.54,
+          "end": 63.66
+        },
+        {
+          "start": 86.22,
+          "end": 86.26
+        },
+        {
+          "start": 118.6,
+          "end": 118.74
+        },
+        {
+          "start": 121.14,
+          "end": 121.16
+        },
+        {
+          "start": 122.08,
+          "end": 122.66
+        },
+        {
+          "start": 123.02,
+          "end": 123.18
+        },
+        {
+          "start": 123.24,
+          "end": 123.26
+        },
+        {
+          "start": 123.3,
+          "end": 123.36
+        },
+        {
+          "start": 123.6,
+          "end": 124.22
+        },
+        {
+          "start": 124.28,
+          "end": 124.3
+        },
+        {
+          "start": 124.42,
+          "end": 125.26
+        },
+        {
+          "start": 128.72,
+          "end": 129.22
+        },
+        {
+          "start": 136.42,
+          "end": 136.58
+        },
+        {
+          "start": 137.36,
+          "end": 137.4
+        },
+        {
+          "start": 155.3,
+          "end": 155.96
+        },
+        {
+          "start": 158.74,
+          "end": 158.92
+        },
+        {
+          "start": 159.06,
+          "end": 159.3
+        },
+        {
+          "start": 161.98,
+          "end": 162.28
+        },
+        {
+          "start": 162.46,
+          "end": 162.64
+        },
+        {
+          "start": 165.44,
+          "end": 166.0
+        },
+        {
+          "start": 169.62,
+          "end": 170.18
+        },
+        {
+          "start": 170.48,
+          "end": 173.36
+        }
+      ]
+    },
+    "regroup_history": "",
+    "nonspeech_sections": [
+      {
+        "start": 19.68,
+        "end": 19.76
+      },
+      {
+        "start": 20.14,
+        "end": 20.5
+      },
+      {
+        "start": 22.74,
+        "end": 23.12
+      },
+      {
+        "start": 23.32,
+        "end": 23.94
+      },
+      {
+        "start": 25.36,
+        "end": 25.38
+      },
+      {
+        "start": 25.6,
+        "end": 25.66
+      },
+      {
+        "start": 25.84,
+        "end": 25.86
+      },
+      {
+        "start": 26.0,
+        "end": 26.06
+      },
+      {
+        "start": 26.26,
+        "end": 26.48
+      },
+      {
+        "start": 27.24,
+        "end": 27.34
+      },
+      {
+        "start": 27.8,
+        "end": 28.0
+      },
+      {
+        "start": 28.06,
+        "end": 28.08
+      },
+      {
+        "start": 33.46,
+        "end": 33.56
+      },
+      {
+        "start": 63.54,
+        "end": 63.66
+      },
+      {
+        "start": 86.22,
+        "end": 86.26
+      },
+      {
+        "start": 118.6,
+        "end": 118.74
+      },
+      {
+        "start": 121.14,
+        "end": 121.16
+      },
+      {
+        "start": 122.08,
+        "end": 122.66
+      },
+      {
+        "start": 123.02,
+        "end": 123.18
+      },
+      {
+        "start": 123.24,
+        "end": 123.26
+      },
+      {
+        "start": 123.3,
+        "end": 123.36
+      },
+      {
+        "start": 123.6,
+        "end": 124.22
+      },
+      {
+        "start": 124.28,
+        "end": 124.3
+      },
+      {
+        "start": 124.42,
+        "end": 125.26
+      },
+      {
+        "start": 128.72,
+        "end": 129.22
+      },
+      {
+        "start": 136.42,
+        "end": 136.58
+      },
+      {
+        "start": 137.36,
+        "end": 137.4
+      },
+      {
+        "start": 155.3,
+        "end": 155.96
+      },
+      {
+        "start": 158.74,
+        "end": 158.92
+      },
+      {
+        "start": 159.06,
+        "end": 159.3
+      },
+      {
+        "start": 161.98,
+        "end": 162.28
+      },
+      {
+        "start": 162.46,
+        "end": 162.64
+      },
+      {
+        "start": 165.44,
+        "end": 166.0
+      },
+      {
+        "start": 169.62,
+        "end": 170.18
+      },
+      {
+        "start": 170.48,
+        "end": 173.36
+      }
+    ]
+  },
+  "human_verified": false
+}

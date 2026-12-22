@@ -1,0 +1,8 @@
+# CPU wheels for torch/torchaudio are installed from https://download.pytorch.org/whl/cpu
+torch==2.5.1
+torchaudio==2.5.1
+demucs==4.0.1
+stable-ts>=2.19,<3
+imageio-ffmpeg>=0.5,<1
+numpy>=1.26,<2
+soundfile>=0.12,<1
