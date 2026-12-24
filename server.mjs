@@ -5,10 +5,11 @@ import { readdir, readFile, writeFile, stat, realpath, mkdir, rename } from 'nod
 import { createReadStream } from 'node:fs';
 import { RUNS, initStorage } from './storage.mjs';
 import { handleAppRoute } from './app_backend.mjs';
+import { handleEditRoute } from './edit_backend.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const runsRoot = RUNS;
-const port = Number(process.env.MUSIC_AGENT_PORT || 8790);
+const port = Number(process.env.MUSIC_AGENT_PORT || 8791);
 const host = `http://127.0.0.1:${port}`;
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8',
@@ -69,6 +70,7 @@ await initStorage();
 const server=http.createServer(async(req,res)=>{
   try {
     const url=new URL(req.url,host);
+    if(await handleEditRoute(req,res,url)) return;
     if(await handleAppRoute(req,res,url,sendFile)) return;
     if(url.pathname==='/api/projects' && req.method==='GET') {
       const projects=[];
@@ -126,7 +128,7 @@ const server=http.createServer(async(req,res)=>{
         instruction:data.instruction.trim(),created_at:new Date().toISOString(),status:'recorded_not_executed'});
       json(res,200,{id,status:'recorded_not_executed'});return;
     }
-    const publicFiles={'/':'index.html','/app.js':'app.js','/style.css':'style.css'};
+    const publicFiles={'/':'index.html','/app.js':'app.js','/edit.js':'edit.js','/editor_modes.js':'editor_modes.js','/style.css':'style.css'};
     if(['GET','HEAD'].includes(req.method)&&publicFiles[url.pathname]) {
       await sendFile(req,res,path.join(root,'web',publicFiles[url.pathname]));return;
     }

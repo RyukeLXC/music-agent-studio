@@ -22,7 +22,7 @@
 <section id="progress-view" class="view" hidden><div class="progress-card panel"><div id="progress-spinner" class="spinner"></div><span id="progress-source" class="pill">音频解析</span><h2 id="progress-title">准备处理歌曲</h2><p id="progress-label">正在准备…</p><p id="progress-elapsed" class="hint"></p><ol id="progress-steps" class="progress-steps"></ol><div class="time-notice"><strong>预计解析约3—5分钟 / 3分钟歌曲</strong><p>生成歌曲另需约1—3分钟。上传歌曲若没有歌词，会先自动识词，用时可能更长。</p></div><p id="progress-error" class="form-error"></p><div class="progress-actions"><button id="retry-analysis" hidden>开始解析</button><button id="progress-home" class="secondary">返回项目列表</button></div><p id="progress-background-note" class="hint">可以先打开其他项目，本机任务会继续运行。</p></div></section>
 <div id="workspace-view" class="view" hidden>
 <section class="intro"><div><span class="pill">音潮 v4.5</span><h2 id="title">正在读取作品…</h2><p id="summary">完整音频 · 四轨试听 · 歌词对齐</p></div><a id="download" class="button" download>下载原曲</a></section>
-<div class="workspace-toolbar"><span class="hint">歌词校正与修改意见绑定当前版本保存。</span><button id="export-project" class="secondary">导出项目 / DAW</button></div>
+<div class="workspace-toolbar"><span class="hint">歌词校正与修改意见绑定当前版本保存。</span><button id="export-project" class="secondary" hidden>导出项目 / DAW</button></div>
 <div id="message" role="status" aria-live="polite"></div>
 <section class="panel"><div class="section-head"><h3>试听与时间窗</h3><span id="track-name">原曲</span></div>
 <audio id="player" controls preload="metadata"></audio>
@@ -34,9 +34,9 @@
 <p class="hint">自动对齐待试听校正；起点相差超过1秒、单行超过12秒或时长异常会标记。点击歌词跳转，秒数可编辑。</p>
 <div class="lyric-tools"><label>整体偏移 / 秒<input id="offset" type="number" step="0.1" value="0"></label><button id="apply-offset" class="secondary">应用偏移</button><button id="save-lyrics">保存校正</button><button id="export-lrc" class="secondary">导出 LRC</button><label class="checkbox-label"><input id="follow-lyrics" type="checkbox" checked>跟随播放</label></div>
 <div id="lyrics"></div></section>
-<aside><section class="panel"><h3>修改意见</h3><p class="hint">可选中时间窗，也可直接描述。当前仅保存意见，尚未执行音频编辑。</p><textarea id="instruction" rows="6" placeholder="例如：最后一遍副歌人声更有力量，歌词少一点，前面的部分保持。"></textarea><button id="save-edit">保存修改意见</button><p id="edit-status" class="hint"></p></section>
+<aside><section class="panel"><h3>修改意见</h3><p class="hint">可选中时间窗，也可直接描述。先记录需求，也可交给编辑面板规划。</p><textarea id="instruction" rows="6" placeholder="例如：最后一遍副歌人声更有力量，歌词少一点，前面的部分保持。"></textarea><button id="save-edit">保存修改意见</button><p id="edit-status" class="hint"></p></section>
 <section class="panel"><h3>基础检查</h3><div id="checks"></div><p class="hint">信号检查不代表音质、歌词准确性或情感满足度。</p></section>
-<section class="panel"><h3>当前能力</h3><p>✓ 整首生成、版本保留<br>✓ 四轨分离与独立试听<br>✓ 歌词对齐、手动校正<br>✓ 时间窗与修改意见记录</p><p class="hint">待验证：v4.5续写、任意时间窗重绘、指定音轨生成编辑。</p></section></aside></div>
+<section class="panel"><h3>当前能力</h3><p>✓ 整首生成、版本保留<br>✓ 四轨分离与独立试听<br>✓ 歌词对齐、手动校正<br>✓ 时间窗编辑与工具调用计划</p><p class="hint">已接入代码编辑；局部重生成模型待接入。</p></section></aside></div>
 </div>
 <dialog id="export-dialog"><form method="dialog"><div class="section-head"><h3>导出歌曲项目</h3><button class="text-button" value="cancel">关闭 ×</button></div><p>导出 ZIP：同步分轨 WAV、参考混音、歌词 LRC 和版本信息，另附 REAPER 工程。</p><label>导出范围<select id="export-scope"><option value="current">当前版本</option><option value="all">本项目所有已解析版本</option></select></label><div class="format-note"><strong>通用 WAV + REAPER .rpp</strong><p>44.1kHz / 32bit float，四轨从0秒对齐。其他 DAW 可同时导入 WAV；REAPER 可直接打开附带工程。</p><p>歌词采用已保存的手动校正；未校正时使用自动结果。</p></div><button type="button" id="confirm-export">打包并下载</button><p id="export-status" class="hint" role="status"></p></form></dialog>
 </main><script type="module" src="/app.js"></script></body></html>

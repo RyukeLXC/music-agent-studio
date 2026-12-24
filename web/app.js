@@ -1,10 +1,18 @@
+import { initEditor } from './edit.js';
 const $ = id => document.getElementById(id);
 const names = {mix:'原曲',vocals:'人声',drums:'鼓',bass:'贝斯',other:'其他乐器'};
 const colors = {mix:'#7793bf',vocals:'#4d9b7d',drums:'#c89155',bass:'#a285b6',other:'#62a0b0'};
 const player = $('player');
 let project, runId, lines=[], comparison=[], activeTrack='mix', selectedRange=null, previewEnd=null;
 let dirty=false, requestGeneration=0;
+let selectionScope='all',selectionTrack='mix';
 let songLibrary={projects:[]}, selectedProjectId='', createMode='upload', createRequestId='', pollToken=0;
+const editor=initEditor({api,getContext:()=>({runId,range:selectedRange,selectionTrack:selectionScope==='all'?'all':selectionTrack,projectId:selectedProjectId,canLeave,clearRange:()=> $('clear-range').click()}),openVersion,refreshLibrary,pauseMain:()=>player.pause()});
+const scopeLabel=document.createElement('label');scopeLabel.textContent='选区音轨';
+const scopeSelect=document.createElement('select');scopeSelect.id='selection-scope';
+for(const [id,title] of Object.entries({all:'全部音轨',mix:'整体混音（所有声音）',vocals:'仅人声',drums:'仅鼓',bass:'仅贝斯',other:'仅其他乐器',single:'单轨 · 在对应波形上拖选'}))scopeSelect.add(new Option(title,id));
+scopeLabel.append(scopeSelect);$('range-start').closest('.range-controls').prepend(scopeLabel);
+scopeSelect.onchange=()=>{selectionScope=scopeSelect.value==='all'?'all':'single';if(scopeSelect.value!=='all'&&scopeSelect.value!=='single')selectionTrack=scopeSelect.value;else if(scopeSelect.value==='single')selectionTrack=activeTrack;drawTracks();editor.selectionChanged();};
 const fileUrl = relative => `/api/file?run=${encodeURIComponent(runId)}&path=${encodeURIComponent(relative)}`;
 const clock = seconds => `${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
 const say = text => { $('message').textContent=text; $('global-notice').textContent=$('workspace-view').hidden?text:''; };
@@ -24,6 +32,7 @@ function drawTracks() {
     const rect=canvas.getBoundingClientRect();const ratio=devicePixelRatio||1;
     canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);
     const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
+    canvas.closest('.track').classList.toggle('selection-target',!!selectedRange&&(selectionScope==='all'||track.id===selectionTrack));
     const w=rect.width,h=rect.height;
     const max=Math.max(...track.peaks,.001);
     ctx.strokeStyle=colors[track.id];ctx.lineWidth=1;
@@ -34,7 +43,7 @@ function drawTracks() {
       ctx.moveTo(x,h/2-a);ctx.lineTo(x,h/2+a);
     }
     ctx.stroke();
-    if(selectedRange) {
+    if(selectedRange&&(selectionScope==='all'||track.id===selectionTrack)) {
       const [a,b]=selectedRange.map(t=>t/track.duration*w);
       ctx.fillStyle='#8ad9bd30';ctx.fillRect(a,0,b-a,h);
       ctx.strokeStyle='#a7e9d0';ctx.strokeRect(a,1,b-a,h-2);
@@ -58,13 +67,14 @@ async function selectTrack(id, time=player.currentTime, play=false) {
   document.querySelectorAll('.track').forEach(row=>row.classList.toggle('active',row.dataset.track===id));
   if(play)await player.play();drawTracks();
 }
-function setRange(start,end) {
+function setRange(start,end,writeInputs=true) {
   const duration=project.tracks[0].duration;
   start=Math.max(0,Math.min(duration,start));end=Math.max(start,Math.min(duration,end));
   selectedRange=end-start>.05?[start,end]:null;
-  if(selectedRange){$('range-start').value=start.toFixed(2);$('range-end').value=end.toFixed(2);}
+  if(selectedRange&&writeInputs){$('range-start').value=start.toFixed(2);$('range-end').value=end.toFixed(2);}
   $('range-label').textContent=selectedRange?`${clock(start)} — ${clock(end)} · ${(end-start).toFixed(1)} 秒`:'未选时间窗';
   drawTracks();
+  editor.selectionChanged();
 }
 function renderTracks() {
   $('tracks').replaceChildren();
@@ -76,7 +86,7 @@ function renderTracks() {
     canvas.setAttribute('aria-label',`${names[track.id]}波形，点击跳转，拖动选择时间窗`);
     let startX=null;
     const timeAt=event=>Math.max(0,Math.min(track.duration,(event.clientX-canvas.getBoundingClientRect().left)/canvas.getBoundingClientRect().width*track.duration));
-    canvas.onpointerdown=event=>{canvas.setPointerCapture(event.pointerId);startX=timeAt(event);};
+    canvas.onpointerdown=event=>{canvas.setPointerCapture(event.pointerId);startX=timeAt(event);if(selectionScope==='single'){selectionTrack=track.id;scopeSelect.value=track.id;drawTracks();editor.selectionChanged();}};
     canvas.onpointermove=event=>{if(startX!==null){const time=timeAt(event);if(Math.abs(time-startX)>.5)setRange(Math.min(startX,time),Math.max(startX,time));}};
     canvas.onpointerup=guarded(async event=>{if(startX===null)return;const end=timeAt(event),start=startX;startX=null;
       if(Math.abs(end-start)<.5){previewEnd=null;await selectTrack(track.id,end,false);}
@@ -123,10 +133,11 @@ async function loadProject(id) {
   const data=await api(`/api/project?run=${encodeURIComponent(id)}`);
   if(generation!==requestGeneration)return;
   project=data;runId=id;dirty=false;
-  document.querySelector('.intro .pill').textContent=project.model==='uploaded'?'上传音频':`音潮 ${project.model}`;
+  selectionScope='all';selectionTrack='mix';scopeSelect.value='all';
+  document.querySelector('.intro .pill').textContent=project.model==='edited'?'音频编辑版本':project.model==='uploaded'?'上传音频':`音潮 ${project.model}`;
   $('title').textContent=project.title;
   $('summary').textContent=`${clock(project.tracks[0].duration)} · 原曲 + 四条分离音轨 · 自动歌词待校正`;
-  $('download').href=fileUrl('song-1.mp3');$('range-label').textContent='未选时间窗';
+  $('download').href=fileUrl(project.tracks.find(t=>t.id==='mix').file);$('range-label').textContent='未选时间窗';
   comparison=await api(fileUrl('analysis/alignment-comparison.json')).then(r=>r.lines,()=>[]);
   renderTracks();await selectTrack('mix',0,false);
   $('alignment').value='mix';alignmentName='mix';await loadAlignment('mix',false);
@@ -141,6 +152,7 @@ async function loadProject(id) {
     const val=document.createElement('strong');val.textContent=value;row.append(label,val);$('checks').append(row);
   }
   $('workspace-view').inert=false;$('workspace-view').setAttribute('aria-busy','false');
+  await editor.load({runId:id,project});
 }
 player.addEventListener('timeupdate',()=>{
   if(previewEnd!==null&&player.currentTime>=previewEnd){player.pause();previewEnd=null;}
@@ -149,8 +161,12 @@ player.addEventListener('timeupdate',()=>{
   drawTracks();
 });
 window.addEventListener('resize',drawTracks);
-$('clear-range').onclick=()=>{selectedRange=null;previewEnd=null;$('range-label').textContent='未选时间窗';drawTracks();};
-for(const id of ['range-start','range-end'])$(id).onchange=()=>setRange(Number($('range-start').value),Number($('range-end').value));
+$('clear-range').onclick=()=>{selectedRange=null;previewEnd=null;$('range-label').textContent='未选时间窗';drawTracks();editor.selectionChanged();};
+for(const [index,id] of ['range-start','range-end'].entries()){
+  const input=$(id);
+  input.oninput=()=>setRange(Number($('range-start').value),Number($('range-end').value),false);
+  input.onchange=()=>{setRange(Number($('range-start').value),Number($('range-end').value),false);if(selectedRange)input.value=selectedRange[index].toFixed(2);};
+}
 $('preview-range').onclick=guarded(async()=>{if(!selectedRange)setRange(Number($('range-start').value),Number($('range-end').value));if(!selectedRange)throw new Error('请先选择有效时间窗');previewEnd=selectedRange[1];await selectTrack(activeTrack,selectedRange[0],true);});
 let alignmentName='mix';
 $('alignment').onchange=guarded(async()=>{const name=$('alignment').value;if(await loadAlignment(name))alignmentName=name;else $('alignment').value=alignmentName;});
@@ -166,9 +182,10 @@ $('export-lrc').onclick=()=>{
 };
 $('save-edit').onclick=guarded(async()=>{
   await api('/api/edit-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run_id:runId,range:selectedRange,instruction:$('instruction').value})});
-  $('edit-status').textContent='意见已绑定当前作品版本保存；尚未执行生成或修改，不产生 API 费用。';
+  $('edit-status').textContent='意见已保存，尚未调用 Agent 或修改音频。点击“让 Agent 推荐修改”可继续。';
 });
 function showView(name){
+  editor.pause();
   pollToken++;
   for(const view of ['home','create','progress','workspace'])$(`${view}-view`).hidden=view!==name;
   $('global-notice').textContent='';

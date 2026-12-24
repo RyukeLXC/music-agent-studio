@@ -2,9 +2,11 @@
 
 面向音乐创作 Agent 的本地工作台：提示词生成／上传已有歌曲 → 四轨分离 → 波形与歌词时间轴 → 试听、校正、版本管理与导出。
 
-**当前版本 v0.1.0 已实现生成与解析工作流。自主工具选择、音频编辑和多模态创作引导是后续目标，尚未接入。**
+**当前版本 v0.2.0：新增四类音频编辑工具、Agent 多轮对话与工具规划、音频分析建议、同位置 A/B、撤销和窗外保持检查。默认先给建议，确认后只修改一次。**
 
-## 当前界面
+调用契约、Codex / LLM API 配置及操作说明见 [Agent 编辑与分析接口](docs/agent-editing.md)，版本变化见 [更新记录](CHANGELOG.md)。
+
+## 基础创作界面（v0.1.0 截图）
 
 ![首页：打开项目、上传已有歌曲或提示词生成](docs/images/home.png)
 
@@ -21,8 +23,11 @@
 | 作品浏览与校正 | 波形跳转、选区试听、滚动歌词、手动时间校正和 LRC 导出 |
 | 项目与版本 | 一个歌曲项目保留多个版本；打开未解析版本需点击“开始解析”确认 |
 | DAW 交换导出 | 同步分轨 WAV、参考混音、LRC、版本信息，附 REAPER .rpp；RPP 已检查结构，未在宿主中实际打开 |
-| 自然语言修改意见 | 绑定当前版本和可选时间窗保存；当前不执行音频编辑 |
-| 图片理解、参考音频创作、局部重生成、自动编辑循环 | 后续目标；不能由介绍图推断为已实现 |
+| 音频编辑 | 选区音量、淡入／淡出、裁切与交叉淡化、单频段 EQ；另存新版本、同位置 A/B、撤销与 PCM 窗外保持检查 |
+| Agent 对话与规划 | 本机 Codex 或兼容 LLM API；多轮澄清、工具选择与参数规划，用户确认后只执行一次；独立对话、归档与恢复 |
+| 音频分析建议 | 读取各轨 RMS、峰值和频谱特征给建议；分析不新增编辑版本，数值不替代试听 |
+| 图片理解、参考音频创作、局部重生成 | 后续目标；不能由介绍图推断为已实现 |
+| 自动多轮修改 | 当前已停用；保留旧日志与原型，后台拒绝新的多轮启动请求 |
 
 自动识别与对齐需要试听校正。技术信号检查不等同审美评价，也不证明歌词实际唱对。当前示例是两次独立整首生成，不是基于前一版音频的编辑对照。
 
@@ -34,7 +39,7 @@
 | --- | --- |
 | [![理想完整创作流程](docs/images/ideal-workflow.png)](docs/images/ideal-workflow.png) | [![理想自动创作循环](docs/images/ideal-autonomous-agent.png)](docs/images/ideal-autonomous-agent.png) |
 
-后续方向见 [路线图](docs/roadmap.md)。本次发布保留当前可运行版本，不包含下一版编辑工具实现。
+后续方向见 [路线图](docs/roadmap.md)。本版已接入代码编辑与 Agent 规划；生成模型局部重生成仍未接入。
 
 ## 生成示例
 
@@ -62,10 +67,10 @@ py -3.11 -m venv .venv
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\import_demo.py
-node server.mjs
+./start.ps1
 ```
 
-打开 **http://127.0.0.1:8790**。不导入示例也可直接启动，上传自己的歌曲。FFmpeg 通过 imageio-ffmpeg 提供，无需单独配置系统 PATH。首次实际解析会下载 htdemucs 与 Whisper small 权重；模型、虚拟环境、运行数据和密钥均不在仓库中。
+打开 **http://127.0.0.1:8791**。不导入示例也可直接启动，上传自己的歌曲。FFmpeg 通过 imageio-ffmpeg 提供，无需单独配置系统 PATH。首次实际解析会下载 htdemucs 与 Whisper small 权重；模型、虚拟环境、运行数据和密钥均不在仓库中。
 
 ### 使用音潮生成
 
@@ -75,7 +80,7 @@ node server.mjs
 $musicApiSecret = Read-Host '输入音潮 API Key' -AsSecureString
 $env:YINCHAO_API_KEY = [System.Net.NetworkCredential]::new('', $musicApiSecret).Password
 Remove-Variable musicApiSecret
-node server.mjs
+./start.ps1
 ```
 
 只有点击页面上的“生成一首并解析（消耗 API 余额）”才提交付费生成。CLI 也可使用：
@@ -102,7 +107,7 @@ examples/                原创生成示例与解析预览
 docs/                    介绍图、界面截图、运行与验证说明
 ```
 
-网页与服务使用原生 JavaScript／Node.js，音频处理使用 Python。生成服务、音频工具与项目状态分开，便于后续接入 Agent 规划和工具调用。
+网页与服务使用原生 JavaScript／Node.js，音频处理使用 Python。生成服务、音频工具与项目状态分开，通过统一接口连接 Agent 规划和工具调用。
 
 ## 验证
 
@@ -110,6 +115,9 @@ docs/                    介绍图、界面截图、运行与验证说明
 
 - [本机首次验证](本机首次验证结果.md)：四轨与两路歌词对齐。
 - [项目流程验证](界面与项目流程验证.md)：真实上传解析、模拟生成、版本管理和导出。
+- `node --test verify_tools.mjs`：工具契约、选区优先级、单轨约束及参数校验。
+- `verify_edits.py`：四类 PCM 编辑、幂等执行、浏览器 A/B 与撤销。
+- `verify_chat.py`：多轮对话、会话管理、音频分析不新增版本及停用多轮修改。
 - `verify_confirmation.py`：验证选择／刷新未解析版本不会自动启动，点击确认才提交；不会实际运行模型。
 - `verify_flows.py`：隔离目录中真实解析音频，模拟付费 API，检查导出文件与引用；不消耗生歌额度。
 

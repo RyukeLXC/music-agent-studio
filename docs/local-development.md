@@ -73,10 +73,10 @@ node .\generate.mjs --prompt '.\prompts\01-graduation.txt' --lyric '.\my-lyrics.
 启动本地页面：
 
 ```powershell
-node .\server.mjs
+./start.ps1
 ```
 
-打开 http://127.0.0.1:8790 。页面支持原曲及四轨独立试听、波形跳转和拖动选区、选区试听、切换两份歌词对齐、编辑起止时间、整体偏移、保存手动校正、导出 LRC，以及保存绑定源版本的修改意见。手动校正另存，不覆盖自动对齐；修改意见当前只记录，不调用生成模型。
+打开 http://127.0.0.1:8791 。页面支持原曲及四轨独立试听、波形跳转和拖动选区、选区试听、切换两份歌词对齐、编辑起止时间、整体偏移、保存手动校正、导出 LRC，以及保存绑定源版本的修改意见。手动校正另存，不覆盖自动对齐；Agent 编辑、分析和确认执行流程见 [接口说明](agent-editing.md)。
 
 分析结果保存在作品目录的 `analysis/` 下：`stems/`、`alignment-mix.json`、`alignment-vocals.json`、两份 `.lrc`、`alignment-comparison.json`、`checks.json` 与页面需要的 `project.json`。两路对齐不一致的行是优先检查对象，不代表其中一份必定正确。分离音轨并非原始录音工程，自动对齐也不等于确认实际歌词唱对。
 

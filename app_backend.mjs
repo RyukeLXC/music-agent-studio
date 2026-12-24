@@ -5,8 +5,8 @@ import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { ROOT,RUNS,DATA,exists,readJSON,saveJSON,library,createProject,findVersion,addVersion,runPath } from './storage.mjs';
 
-const python=path.join(ROOT,'.venv/Scripts/python.exe');
-const host=`http://127.0.0.1:${Number(process.env.MUSIC_AGENT_PORT||8790)}`;
+const python=process.env.MUSIC_AGENT_PYTHON||path.join(ROOT,'.venv/Scripts/python.exe');
+const host=`http://127.0.0.1:${Number(process.env.MUSIC_AGENT_PORT||8791)}`;
 const estimates={analysis:'约3—5分钟 / 3分钟歌曲',basis:'本机首次：分离173秒（含下载与启动），两路对齐合计51秒。自动识词可能更久；首次下载模型可能更久。',generation:'约1—3分钟，随后进行音频解析；实际时间取决于服务排队。'};
 const queue=[],jobs=new Map(),writes=new Map(),queueing=new Map();let working=false;
 function json(res,status,value){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));}

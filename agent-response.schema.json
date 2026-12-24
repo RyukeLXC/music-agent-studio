@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {"type": "string", "enum": ["tool", "clarify", "unsupported"]},
+    "tool": {"type": "string", "enum": ["none", "audio_gain", "audio_fade", "audio_cut", "audio_eq", "music_generate", "music_regenerate", "iteration_finish"]},
+    "arguments_json": {"type": "string"},
+    "message": {"type": "string"}
+  },
+  "required": ["status", "tool", "arguments_json", "message"]
+}
