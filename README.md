@@ -6,6 +6,14 @@
 
 调用契约、Codex / LLM API 配置及操作说明见 [Agent 编辑与分析接口](docs/agent-editing.md)，版本变化见 [更新记录](CHANGELOG.md)。
 
+## 演示视频 · 2 分 01 秒
+
+[![点击观看 Music Agent Studio 演示视频](docs/demo/preview.jpg)](docs/demo/music-agent-studio-v0.2.0.mp4)
+
+[观看视频](docs/demo/music-agent-studio-v0.2.0.mp4) · [下载 MP4（1080p，约 4.6 MB）](https://github.com/RyukeLXC/music-agent-studio/raw/refs/heads/main/docs/demo/music-agent-studio-v0.2.0.mp4)
+
+提示词创作入口 → 歌曲分轨与歌词时间轴 → 自然语言修改意见 → 真实 Codex 工具建议 → 确认执行 → 窗外 PCM 检查 → A/B 试听与撤销。视频带中文字幕，试听段保留修改前后的歌曲原声。
+
 ## 基础创作界面（v0.1.0 截图）
 
 ![首页：打开项目、上传已有歌曲或提示词生成](docs/images/home.png)
