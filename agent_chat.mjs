@@ -108,7 +108,7 @@ export async function inheritChat(source,destination,plan){
   if(!plan.session_id)return;
   return transact(path.basename(source),store=>{
     const s=store.sessions.find(s=>s.id===plan.session_id);if(!s||s.status==='deleted')return;
-    if(!s.messages.some(m=>m.execution?.plan_id===plan.id))s.messages.push({id:randomUUID(),role:'assistant',text:'已执行修改并生成当前版本。对话继续保留；旧建议仍绑定原版本。',execution:{plan_id:plan.id,source_version:plan.run_id,result_version:path.basename(destination)},source_version:path.basename(destination),created_at:new Date().toISOString()});
+    if(!s.messages.some(m=>m.execution?.plan_id===plan.id))s.messages.push({id:randomUUID(),role:'assistant',text:plan.call?.tool==='music_generate'?'已确认整首重生成并创建候选版本，等待生成与解析。所有部分均可能变化；旧建议绑定原版本。':'已执行修改并生成当前版本。对话继续保留；旧建议仍绑定原版本。',execution:{plan_id:plan.id,source_version:plan.run_id,result_version:path.basename(destination)},source_version:path.basename(destination),created_at:new Date().toISOString()});
     store.active_id=s.id;s.updated_at=new Date().toISOString();
   });
 }

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const BASE = 'https://open.yinchaoyongxian.com';
+const BASE = process.env.YINCHAO_BASE_URL||'https://open.yinchaoyongxian.com';
 const TERMINAL = new Set(['done', 'fail', 'cancelled']);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 

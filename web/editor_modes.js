@@ -19,10 +19,9 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
       <div class="edit-actions"><button id="manual-apply">应用工具，保存新版本</button></div>
     </div>
     <div id="agent-edit-panel" role="tabpanel" aria-labelledby="mode-agent-edit" hidden>
-      <p id="planner-mode" class="hint"></p>
+      <div class="agent-flow-guide"><strong>先聊需求，再决定是否修改</strong><ol><li>可以先分析音频获取提示，也可以直接说想改什么。</li><li>信息足够后，下方会出现“可执行的修改建议”。</li><li>你确认后只修改一次，保存为新版本；聊天和分析不会修改音频。</li></ol><a href="#agent-suggestion" id="jump-to-suggestion">查看下方建议区域 ↓</a></div>
       <div class="chat-session-toolbar"><label>对话分类<select id="chat-session-filter"><option value="active">进行中</option><option value="archived">已归档</option><option value="deleted">回收站</option></select></label><label class="session-picker">对话窗口<select id="chat-session-select" aria-label="对话窗口"></select></label><button id="new-chat-session" class="secondary">＋ 新建对话</button><button id="archive-chat-session" class="secondary">归档</button><button id="restore-chat-session" class="secondary" hidden>恢复</button><button id="delete-chat-session" class="text-button">删除</button></div>
       <p id="chat-session-notice" class="hint"></p>
-      <div class="agent-flow-guide"><strong>先聊需求，再决定是否修改</strong><ol><li>可以先分析音频获取提示，也可以直接说想改什么。</li><li>信息足够后，下方会出现“可执行的修改建议”。</li><li>你确认后只修改一次，保存为新版本；聊天和分析不会修改音频。</li></ol><a href="#agent-suggestion" id="jump-to-suggestion">查看下方建议区域 ↓</a></div>
       <div id="agent-chat-log" class="agent-chat-log" role="log" aria-label="音乐编辑对话" aria-live="polite" hidden></div>
       <div class="agent-composer"><div class="composer-heading"><span>告诉 Agent 你的需求</span><button type="button" id="analysis-prompt" class="analysis-prompt">先分析音频并给我建议 ↙</button></div><div id="agent-request-slot"></div><div id="agent-range-context" class="agent-range-context"></div>
       <div class="edit-actions"><button id="agent-plan">发送给 Agent</button><button id="save-edit" class="secondary">仅保存意见</button></div>
@@ -104,7 +103,7 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
     $('manual-apply').disabled=value;$('agent-plan').disabled=value||caps?.planner!=='llm'||!writable;
     $('archive-chat-session').disabled=value;$('delete-chat-session').disabled=value;
     $('instruction').disabled=!writable;$('save-edit').disabled=!writable;$('agent-preferred-tool').disabled=!writable;
-    $('execute-edit').disabled=value||!writable||plan?.status!=='ready'||plan?.run_id!==getContext().runId||!!$('instruction').value.trim();
+    $('execute-edit').disabled=value||!writable||plan?.status!=='ready'||plan?.run_id!==getContext().runId||!!$('instruction').value.trim()||plan?.call?.tool==='music_generate'&&!caps?.generation_configured;
   }
   function rangeLabel(range){return `${range[0].toFixed(2)}—${range[1].toFixed(2)} 秒`;}
   function updateRange(){
@@ -158,7 +157,8 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
     const status=chat.session?.status;
     $('archive-chat-session').hidden=status!=='active';$('restore-chat-session').hidden=!status||status==='active';
     $('delete-chat-session').hidden=!status||status==='deleted';
-    $('chat-session-notice').textContent=status==='archived'?'这段对话已归档，可查看历史；点击“恢复”后继续聊天。':status==='deleted'?'这段对话在回收站中，点击“恢复”可重新打开。':status?'新建对话会独立保存；可从“对话窗口”切回旧对话。删除会移入回收站。':'此分类暂无对话，可以切换分类或新建对话。';
+    $('chat-session-notice').textContent=status==='archived'?'这段对话已归档，可查看历史；点击“恢复”后继续聊天。':status==='deleted'?'这段对话在回收站中，点击“恢复”可重新打开。':status?'':'此分类暂无对话，可以切换分类或新建对话。';
+    $('chat-session-notice').hidden=!$('chat-session-notice').textContent;
   }
   function acceptSession(response){
     chat=response;$('instruction').value=drafts.get(chat.session_id)||'';
@@ -219,14 +219,20 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
     if(a?.frequency_hz)parts.push(`${a.frequency_hz} Hz · Q ${a.q}`);
     if(a?.crossfade_ms!==undefined)parts.push(`交叉淡化 ${a.crossfade_ms} ms`);
     $('suggestion-summary').textContent=parts.join(' · ')||(result.status==='analysis_ready'?'分析完成，音频尚未修改':result.status==='needs_clarification'?'还需要补充信息':'暂无可执行的修改方案');$('suggestion-explanation').textContent=result.status==='ready'?'建议尚未执行。点击下方按钮后只修改一次，另存新版本；也可以继续对话调整建议。':result.status==='analysis_ready'?'分析提示已保存在上方对话中。你可以选择感兴趣的方向继续聊，再确认是否修改。':'请在输入框继续回答，前面的回复会保留；信息足够后这里会显示可执行建议。';
+    if(result.call?.tool==='music_generate'){
+      const labels={purpose:'用途与受众',theme:'主题',style:'风格',mood:'情绪',instruments:'配器',vocal:'演唱',song_plan:'歌曲计划',preserve:'保留期望',avoid:'避免'};
+      const card=Object.entries(result.call.arguments.brief||{}).map(([k,v])=>`${labels[k]||k}：${v}`).join('\n');
+      $('suggestion-explanation').textContent=`整首重生成：所有部分均可能变化，不能保证保留原旋律或选区外内容。将使用音潮 API 余额，约1—3分钟，随后解析。\n\n更新后的信息卡：\n${card||'沿用原信息卡，修改目标见提示词'}\n\n更新后的歌曲计划与模型提示词：\n${result.call.arguments.prompt}\n\n歌词：\n${result.call.arguments.lyric||'交给生成模型写词'}`;
+      $('suggestion-explanation').style.whiteSpace='pre-wrap';
+    }else $('suggestion-explanation').style.whiteSpace='';
     $('edit-plan').textContent=JSON.stringify(result,null,2);$('execute-edit').hidden=result.status!=='ready';
     $('execute-edit').textContent=result.call?.tool==='music_generate'?'确认费用并生成整首':'按这个建议修改';
   }
   async function apply(activePlan,c){
     let result;setResult('正在应用修改并检查窗外保持…');
     if(activePlan.call.tool==='music_generate'){
-      if(!confirm('该建议会调用音潮并消耗API余额，生成整首新版本。继续吗？'))return;
-      result=await post('/api/generate',{project_id:c.projectId,request_id:activePlan.id,...activePlan.call.arguments,confirm_cost:true});
+      if(!confirm('确认已检查更新后的计划与歌词？将消耗音潮API余额整首重生成，原曲所有部分均可能变化。结果另存候选版本。'))return;
+      result=await post('/api/generate',{project_id:c.projectId,request_id:activePlan.id,plan_id:activePlan.id,source_run_id:c.runId,confirm_cost:true});
     }else result=await post('/api/agent/execute',{plan_id:activePlan.id,confirm:true});
     await refreshLibrary();if(current(c.runId))await openVersion(result.run_id);
   }
@@ -262,7 +268,7 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
     if(!context?.project.parent_version)return;
     const token=++comparisonToken,c=context,oldSide=side,wasPlaying=!audio.paused;
     let time=audio.currentTime||0;audio.pause();pauseMain();
-    const report=c.project.edit_report;
+    const report=c.project.edit_report||{};
     if(report.removed_seconds){const [a,b]=report.source_range,j=report.crossfade_seconds;
       if(oldSide==='A'&&next==='B')time=time<a-j?time:time>=b+j?time-report.removed_seconds:a-j;
       if(oldSide==='B'&&next==='A')time=time<a-j?time:time>=a?time+report.removed_seconds:a-j;
@@ -286,6 +292,7 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
   document.getElementById('player').addEventListener('play',()=>audio.pause());
 
   return {
+    async connectionsChanged(){caps=await api('/api/tools');setBusy(busy);},
     selectionChanged:updateRange,
     pause(){comparisonToken++;audio.pause();},
     async load(value){
@@ -296,10 +303,9 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
       $('edit-comparison').hidden=!value.project.parent_version;
       setResult(value.project.edit_report?`窗外保持：已通过无损PCM逐样本检查。${value.project.lyrics_need_review?'裁切后的歌词时间需重新校正。':''}`:'');
       const response=await api('/api/tools');if(!current(value.runId))return;caps=response;setBusy(busy);
-      $('planner-mode').textContent=caps.planner==='llm'?(caps.planner_provider==='codex'?'Agent 已连接：本机 Codex。':'Agent 已连接：语言模型 API。')+'每段对话独立保存，可新建、切换、归档或移入回收站。':'Agent 尚未连接。手动工具可以正常使用；此入口连接模型后启用。';
       await refreshChat(value.runId,epoch);
       if(value.project.parent_version){
-        $('compare-note').textContent=value.project.edit_report.removed_seconds?'裁切后按保留内容映射时间；接缝处切回编辑边界。':'切换A/B保持播放秒数。检查通过不代表主观听感已验收。';
+        $('compare-note').textContent=value.project.regenerated?'这是两次整首生成，段落和时长可能不同。A/B保持秒数便于试听，不代表音乐段落对齐。':value.project.edit_report?.removed_seconds?'裁切后按保留内容映射时间；接缝处切回编辑边界。':'切换A/B保持播放秒数。检查通过不代表主观听感已验收。';
         await compare('B');
       }
     }

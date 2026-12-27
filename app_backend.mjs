@@ -3,7 +3,11 @@ import { writeFile, open, rename } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { ROOT,RUNS,DATA,exists,readJSON,saveJSON,library,createProject,findVersion,addVersion,runPath } from './storage.mjs';
+import { ROOT,RUNS,DATA,exists,readJSON,saveJSON,library,createProject,findVersion,addVersion,runPath,editLibrary } from './storage.mjs';
+import { handleBriefRoute,confirmedBrief,versionBrief,normalizeBrief } from './creative_brief.mjs';
+import { validateCall } from './agent_tools.mjs';
+import { inheritChat } from './agent_chat.mjs';
+import { generationConfigured,isPreview } from './runtime_config.mjs';
 
 const python=process.env.MUSIC_AGENT_PYTHON||path.join(ROOT,'.venv/Scripts/python.exe');
 const host=`http://127.0.0.1:${Number(process.env.MUSIC_AGENT_PORT||8791)}`;
@@ -35,7 +39,8 @@ async function pump(){if(working)return;working=true;
       if(kind==='generate'||!await exists(path.join(run,'song-1.mp3'))&&!await exists(path.join(run,'upload.json'))){
         const state=await readJSON(path.join(run,'state.json'),{});
         const args=state.task_id?['--resume',run]:kind==='generate'&&!await exists(path.join(run,'state.json'))?['--prompt',path.join(run,'prompt.txt'),'--out',run,'--submit']:null;
-        if(!args)throw new Error('没有可恢复的任务ID，请先核对音潮控制台，勿重复提交。');if(!process.env.YINCHAO_API_KEY)throw new Error('服务器尚未配置音潮API Key');
+        if(!args)throw new Error('没有可恢复的任务ID，请先核对音潮控制台，勿重复提交。');if(!generationConfigured())throw new Error('请在连接设置中配置音频生成 API');
+        if(!state.task_id)args.push('--model','v4.5');
         if(!state.task_id&&await exists(path.join(run,'provided-lyric.txt')))args.push('--lyric',path.join(run,'provided-lyric.txt'));
         await child(process.execPath,[path.join(ROOT,'generate.mjs'),...args],run);
       }
@@ -47,17 +52,15 @@ async function pump(){if(working)return;working=true;
 }
 
 export async function handleAppRoute(req,res,url,sendFile){
+  if(await handleBriefRoute(req,res,url,body))return true;
   if(url.pathname==='/api/library'&&req.method==='GET'){
     const projects=[];for(const p of (await library()).projects){const versions=[];for(const v of p.versions){const run=await runPath(v.id),task=await readJSON(path.join(run,'task.json'),{});versions.push({...v,title:task.choices?.[0]?.title||v.label,duration:task.choices?.[0]?.duration||0,ready:await exists(path.join(run,'analysis/project.json')),job:await getJob(v.id)});}projects.push({...p,versions});}
-    json(res,200,{projects,estimates,generation_configured:!!process.env.YINCHAO_API_KEY});return true;
+    json(res,200,{projects,estimates,generation_configured:generationConfigured(),preview:isPreview()});return true;
   }
   if(url.pathname==='/api/projects'&&req.method==='POST'){json(res,201,await createProject((await body(req)).title));return true;}
   if(url.pathname==='/api/generate'&&req.method==='POST'){
-    const data=await body(req);if(!process.env.YINCHAO_API_KEY)throw new Error('服务器尚未配置音潮API Key');if(data.confirm_cost!==true)throw new Error('请明确选择消耗API余额生成一首');
-    if(typeof data.prompt!=='string'||!data.prompt.trim()||[...data.prompt].length>3000)throw new Error('提示词需1—3000个字符');if(data.lyric!==undefined&&(typeof data.lyric!=='string'||[...data.lyric].length>5000))throw new Error('歌词最多5000个字符');
-    const v=await addVersion(data.project_id,'generated',data.request_id),run=await runPath(v.id);
-    if(!v.reused){await writeFile(path.join(run,'prompt.txt'),data.prompt.trim(),'utf8');if(data.lyric?.trim())await writeFile(path.join(run,'provided-lyric.txt'),data.lyric.trim(),'utf8');await enqueue(v.id,'generate');}
-    json(res,202,{run_id:v.id,job:await getJob(v.id)});return true;
+    const data=await body(req);if(!generationConfigured())throw new Error('预览或未配置音频 API，无法生成。请打开连接设置。');if(data.confirm_cost!==true)throw new Error('请明确选择消耗API余额生成一首');
+    const result=await submitGeneration(data);json(res,202,result);return true;
   }
   if(url.pathname==='/api/upload-init'&&req.method==='POST'){
     const data=await body(req),ext=path.extname(data.filename||'').toLowerCase();if(!['.mp3','.wav','.flac','.m4a','.ogg'].includes(ext))throw new Error('请选择MP3、WAV、FLAC、M4A或OGG音频');if(typeof data.lyric!=='string'||data.lyric.length>20000)throw new Error('歌词格式或长度异常');
@@ -86,4 +89,53 @@ export async function handleAppRoute(req,res,url,sendFile){
     const id=url.searchParams.get('id');if(!/^[\da-f-]{36}$/.test(id||''))throw new Error('无效导出ID');const config=await readJSON(path.join(DATA,'exports',`${id}.json`));await sendFile(req,res,path.join(DATA,'exports',`${id}.zip`),{'Content-Disposition':`attachment; filename="music-project-DAW.zip"; filename*=UTF-8''${encodeURIComponent(config.project.title+'-DAW.zip')}`});return true;
   }
   return false;
+}
+
+const submissions=new Map();
+export function submitGeneration(data,enqueueJob=enqueue){
+  const key=`${data.project_id}:${data.plan_id||data.request_id}`;
+  if(submissions.has(key))return submissions.get(key);
+  const p=submitOnce(data,enqueueJob);submissions.set(key,p);
+  p.finally(()=>submissions.delete(key)).catch(()=>{});return p;
+}
+async function submitOnce(data,enqueueJob){
+  if(data.confirm_cost!==true)throw new Error('请确认消耗API余额');
+  let snapshot,plan;
+  if(data.plan_id){
+    if(!/^[a-f\d-]{36}$/.test(data.plan_id))throw new Error('无效计划ID');
+    plan=await readJSON(path.join(DATA,'edit-plans',`${data.plan_id}.json`));
+    if(plan.call?.tool!=='music_generate'||!['ready','complete'].includes(plan.status))throw new Error('不是可执行的整首生成计划');
+    if(plan.run_id!==data.source_run_id)throw new Error('源版本已切换，请重新规划');
+    const {project}=await findVersion(plan.run_id);if(project.id!==data.project_id)throw new Error('源版本与项目不匹配');
+    validateCall(plan.call,plan.duration);
+    if(plan.result)return {...plan.result,job:await getJob(plan.result.run_id)};
+    const original=await versionBrief(plan.run_id);
+    const {prompt,lyric,brief}=plan.call.arguments;
+    snapshot={card:normalizeBrief({...original.card,...brief,prompt,lyric}),original_card:original.card,request:{prompt,lyric},parent_version:plan.run_id,feedback:plan.instruction,plan_id:plan.id};
+    data={...data,request_id:plan.id,...plan.call.arguments};
+  }else if(data.brief_id){
+    if(data.confirm_brief!==true)throw new Error('请确认信息卡');
+    snapshot=await confirmedBrief(data.brief_id,data.brief_revision);data={...data,...snapshot.request};
+  }
+  validateCall({tool:'music_generate',arguments:{prompt:data.prompt,lyric:data.lyric||''}},1200);
+  const v=await addVersion(data.project_id,'generated',data.request_id),run=await runPath(v.id);
+  if(v.reused){
+    const previous=await readJSON(path.join(run,'creative-brief.json'),null);
+    if(previous?.request&&(previous.request.prompt!==data.prompt.trim()||(previous.request.lyric||'')!==(data.lyric||'')))throw new Error('请求标识已用于另一份生成内容，请创建新的生成请求');
+  }
+  // Once allocated, an interrupted submission is never automatically re-submitted.
+  if(!v.reused){
+    await writeFile(path.join(run,'prompt.txt'),data.prompt.trim(),'utf8');
+    if(data.lyric?.trim())await writeFile(path.join(run,'provided-lyric.txt'),data.lyric.trim(),'utf8');
+    await saveJSON(path.join(run,'creative-brief.json'),snapshot||{card:normalizeBrief({prompt:data.prompt,lyric:data.lyric}),request:{prompt:data.prompt,lyric:data.lyric||''}});
+    if(plan){
+      await saveJSON(path.join(run,'generation-origin.json'),{parent_version:plan.run_id,plan_id:plan.id,feedback:plan.instruction,whole_song:true});
+      await editLibrary(lib=>{const version=lib.projects.find(p=>p.id===data.project_id).versions.find(x=>x.id===v.id);version.parent_version=plan.run_id;version.label=version.label.replace('提示词生成','整首重生成');});
+      await inheritChat(await runPath(plan.run_id),run,plan);
+    }
+    await enqueueJob(v.id,'generate');
+  }
+  const result={run_id:v.id,...(plan?{parent_version:plan.run_id}: {})};
+  if(plan){plan.result=result;plan.status='complete';await saveJSON(path.join(DATA,'edit-plans',`${plan.id}.json`),plan);}
+  return {...result,job:await getJob(v.id)};
 }

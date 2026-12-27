@@ -1,8 +1,11 @@
 import { initEditor } from './edit.js';
+import { initBrief } from './brief.js';
+import { initConnections } from './connections.js';
 const $ = id => document.getElementById(id);
 const names = {mix:'原曲',vocals:'人声',drums:'鼓',bass:'贝斯',other:'其他乐器'};
 const colors = {mix:'#7793bf',vocals:'#4d9b7d',drums:'#c89155',bass:'#a285b6',other:'#62a0b0'};
 const player = $('player');
+const brief=initBrief({api});
 let project, runId, lines=[], comparison=[], activeTrack='mix', selectedRange=null, previewEnd=null;
 let dirty=false, requestGeneration=0;
 let selectionScope='all',selectionTrack='mix';
@@ -153,6 +156,12 @@ async function loadProject(id) {
   }
   $('workspace-view').inert=false;$('workspace-view').setAttribute('aria-busy','false');
   await editor.load({runId:id,project});
+  let cardView=$('version-brief');
+  if(!cardView){cardView=document.createElement('details');cardView.id='version-brief';cardView.className='panel';$('workspace-view').append(cardView);}
+  const snapshot=await api(`/api/brief/version?run=${encodeURIComponent(id)}`).catch(()=>null);
+  if(generation!==requestGeneration)return;
+  cardView.replaceChildren();const cardTitle=document.createElement('summary');cardTitle.textContent='当前版本的创作信息卡';cardView.append(cardTitle);
+  const content=document.createElement('pre');content.className='brief-snapshot';content.textContent=snapshot?Object.entries(snapshot.card).filter(([,v])=>v).map(([k,v])=>`${({purpose:'用途与受众',theme:'主题',style:'风格',mood:'情绪',instruments:'配器',vocal:'演唱',song_plan:'歌曲计划',preserve:'保留期望',avoid:'避免',prompt:'提示词',lyric:'歌词'})[k]||k}：${v}`).join('\n\n'):'此版本暂无信息卡';cardView.append(content);
 }
 player.addEventListener('timeupdate',()=>{
   if(previewEnd!==null&&player.currentTime>=previewEnd){player.pause();previewEnd=null;}
@@ -228,7 +237,7 @@ async function openVersion(id){
 }
 function openCreator(mode,projectId=''){
   if(!canLeave())return;dirty=false;showView('create');history.replaceState(null,'',location.pathname);
-  createRequestId=crypto.randomUUID();$('create-error').textContent='';$('audio-file').value='';$('prompt').value='';$('input-lyric').value='';$('instrumental').checked=false;
+  createRequestId=crypto.randomUUID();$('create-error').textContent='';$('audio-file').value='';$('instrumental').checked=false;
   const destination=$('destination-project');destination.replaceChildren(new Option('＋ 新建歌曲项目',''));
   for(const p of songLibrary.projects)destination.add(new Option(p.title,p.id));destination.value=projectId;
   $('project-name').value='';updateDestination();setMode(mode);
@@ -239,9 +248,10 @@ function setMode(mode){
   createMode=mode;$('upload-fields').hidden=mode!=='upload';$('generate-fields').hidden=mode!=='generate';
   $('mode-upload').classList.toggle('active',mode==='upload');$('mode-generate').classList.toggle('active',mode==='generate');
   $('start-create').textContent=mode==='upload'?'上传并解析':'生成一首并解析（消耗 API 余额）';
-  $('key-status').textContent=songLibrary.generation_configured?'生成服务已连接，每次仅生成一首。':'尚未连接生成服务，请先在服务器配置音潮密钥。';
+  $('key-status').textContent=songLibrary.generation_configured?'音频 API 已配置，每次仅生成一首。':'当前不能生成歌曲，可在右上角“连接设置”中配置自己的音频 API。';
   $('start-create').disabled=mode==='generate'&&!songLibrary.generation_configured;
   $('input-lyric-label').hidden=mode==='upload'&&$('instrumental').checked;
+  brief.mode(mode);
 }
 function showProgress(mode){
   showView('progress');$('progress-source').textContent=mode==='generate'?'提示词生成 → 音频解析':'上传音频 → 音频解析';
@@ -278,14 +288,15 @@ $('create-form').onsubmit=async event=>{
   let file;
   try{
     if(createMode==='upload'){file=$('audio-file').files[0];if(!file)throw new Error('请先选择音频文件');if(file.size>150*1024*1024)throw new Error('文件需小于150MB');}
-    else if(!$('prompt').value.trim())throw new Error('请填写歌曲提示词');
+    let briefConfirmation;
+    if(createMode==='generate')briefConfirmation=await brief.confirmation();
     if(!$('destination-project').value&&!$('project-name').value.trim())throw new Error('请填写项目名称');
     button.disabled=true;let projectId=$('destination-project').value;
     if(!projectId){const created=await api('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:$('project-name').value.trim()})});projectId=created.id;await refreshLibrary();$('destination-project').add(new Option(created.title,created.id));$('destination-project').value=created.id;updateDestination();}
     selectedProjectId=projectId;
     const payload={project_id:projectId,request_id:createRequestId,lyric:$('input-lyric').value};
     if(createMode==='generate'){
-      const result=await api('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,prompt:$('prompt').value,confirm_cost:true})});runId=result.run_id;await refreshLibrary();showProgress('generate');
+      const result=await api('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,...briefConfirmation,confirm_cost:true})});runId=result.run_id;await refreshLibrary();showProgress('generate');
     }else{
       const result=await api('/api/upload-init',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,filename:file.name,instrumental:$('instrumental').checked,lyric:$('instrumental').checked?'':payload.lyric})});
       runId=result.run_id;await refreshLibrary();showProgress('upload');
@@ -293,7 +304,7 @@ $('create-form').onsubmit=async event=>{
     }
     renderHeader();history.replaceState(null,'',`#run=${encodeURIComponent(runId)}`);beginPolling(runId);
   }catch(error){if(!$('progress-view').hidden){$('progress-error').textContent=error.message;$('progress-spinner').hidden=true;}else $('create-error').textContent=error.message;}
-  finally{button.disabled=false;}
+  finally{button.disabled=createMode==='generate'&&!songLibrary.generation_configured;}
 };
 function home(){if(!canLeave())return;dirty=false;showView('home');history.replaceState(null,'',location.pathname);void refreshLibrary().catch(error=>say(error.message));}
 for(const id of ['home-button','back-home','progress-home'])$(id).onclick=home;
@@ -313,6 +324,8 @@ $('confirm-export').onclick=async()=>{
   const button=$('confirm-export');button.disabled=true;$('export-status').textContent='正在整理分轨并打包，较大项目可能需要一些时间…';
   try{const result=await api('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project_id:selectedProjectId,run_id:runId,scope:$('export-scope').value})});const link=document.createElement('a');link.href=result.url;link.download=result.filename;link.click();$('export-status').textContent=`已打包 ${result.versions} 个版本，开始下载。`;}catch(error){$('export-status').textContent=error.message;}finally{button.disabled=false;}
 };
+const connections=initConnections({api,onChanged:async state=>{brief.connections(state);await refreshLibrary();setMode(createMode);await editor.connectionsChanged();}});
+await connections.ready;
 await guarded(async()=>{
   await refreshLibrary();const hash=new URLSearchParams(location.hash.slice(1));const target=hash.get('run');
   const item=songLibrary.projects.find(p=>p.versions.some(v=>v.id===target));

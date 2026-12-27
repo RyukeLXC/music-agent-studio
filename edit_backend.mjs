@@ -7,6 +7,8 @@ import { registry,interpret,configuredPlanner,validateCall } from './agent_tools
 import { readChat,manageSessions,chatTurn,inheritChat } from './agent_chat.mjs';
 import { createIterationController } from './auto_iteration.mjs';
 import { analyzeAudio } from './audio_analysis.mjs';
+import { versionBrief } from './creative_brief.mjs';
+import { generationConfigured } from './runtime_config.mjs';
 
 const planner=configuredPlanner(),executions=new Map();
 const iterations=createIterationController({planner,execute,savePlan:p=>saveJSON(planFile(p.id),p)});
@@ -46,7 +48,7 @@ async function execute(id){
     if(alignment){await saveJSON(path.join(destination,'analysis',`alignment-${name}.json`),isCut?{...alignment,lines:[],needs_realign:true}:alignment);}
   }
   await saveJSON(path.join(destination,'analysis/alignment-comparison.json'),{lines:[]});
-  for(const name of ['song-1-lyric.txt','provided-lyric.txt']){
+  for(const name of ['song-1-lyric.txt','provided-lyric.txt','creative-brief.json']){
     try{await copyFile(path.join(source,name),path.join(destination,name));}catch(error){if(error.code!=='ENOENT')throw error;}
   }
   const report=await readJSON(path.join(destination,'analysis/edit-report.json'));
@@ -60,6 +62,7 @@ async function execute(id){
   plan.result={run_id:versionId,parent_version:plan.run_id,report};plan.status='complete';await saveJSON(file,plan);return plan.result;
 }
 export async function handleEditRoute(req,res,url){
+  const planner=configuredPlanner();
   if(url.pathname==='/api/iterations'&&req.method==='GET'){
     json(res,200,await iterations.list(url.searchParams.get('run'),url.searchParams.get('session_id')));return true;
   }
@@ -80,7 +83,7 @@ export async function handleEditRoute(req,res,url){
     json(res,200,await manageSessions(await body(req)));return true;
   }
   if(url.pathname==='/api/tools'&&req.method==='GET'){
-    json(res,200,{tools:registry,planner:planner?'llm':'off',planner_provider:planner?(process.env.MUSIC_AGENT_PLANNER==='codex'?'codex':'api'):null,generation_configured:!!process.env.YINCHAO_API_KEY});return true;
+    json(res,200,{tools:registry,planner:planner?'llm':'off',planner_provider:planner?(process.env.MUSIC_AGENT_PLANNER==='codex'?'codex':'api'):null,generation_configured:generationConfigured()});return true;
   }
   if(['/api/agent/plan','/api/agent/chat'].includes(url.pathname)&&req.method==='POST'){
     const data=await body(req);await findVersion(data.run_id);
@@ -94,7 +97,7 @@ export async function handleEditRoute(req,res,url){
     const lyrics=(alignment.lines||[]).slice(0,120).map(l=>({start:l.start,end:l.end,text:String(l.text).slice(0,200)}));
     if(url.pathname==='/api/agent/chat'){
       if(!planner)throw new Error('Agent尚未连接');
-      const result=await chatTurn({...data,duration,title:project.title,lyrics,call:undefined},planner,p=>saveJSON(planFile(p.id),p),()=>analyzeAudio(data.run_id,data.range||[0,project.checks?.duration_seconds||duration]));
+      const result=await chatTurn({...data,duration,title:project.title,lyrics,brief:(await versionBrief(data.run_id)).card,call:undefined},planner,p=>saveJSON(planFile(p.id),p),()=>analyzeAudio(data.run_id,data.range||[0,project.checks?.duration_seconds||duration]));
       json(res,200,result);return true;
     }
     const result=await interpret({...data,duration,title:project.title,lyrics},planner);

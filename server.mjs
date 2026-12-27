@@ -6,6 +6,7 @@ import { createReadStream } from 'node:fs';
 import { RUNS, initStorage } from './storage.mjs';
 import { handleAppRoute } from './app_backend.mjs';
 import { handleEditRoute } from './edit_backend.mjs';
+import { connectionStatus,configureConnections } from './runtime_config.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const runsRoot = RUNS;
@@ -70,6 +71,8 @@ await initStorage();
 const server=http.createServer(async(req,res)=>{
   try {
     const url=new URL(req.url,host);
+    if(url.pathname==='/api/connections'&&req.method==='GET'){json(res,200,connectionStatus());return;}
+    if(url.pathname==='/api/connections'&&req.method==='POST'){json(res,200,configureConnections(await body(req)));return;}
     if(await handleEditRoute(req,res,url)) return;
     if(await handleAppRoute(req,res,url,sendFile)) return;
     if(url.pathname==='/api/projects' && req.method==='GET') {
@@ -89,7 +92,9 @@ const server=http.createServer(async(req,res)=>{
     }
     if(url.pathname==='/api/project' && req.method==='GET') {
       const run=await runPath(url.searchParams.get('run'));
-      json(res,200,JSON.parse(await readFile(path.join(run,'analysis/project.json'),'utf8')));return;
+      const project=JSON.parse(await readFile(path.join(run,'analysis/project.json'),'utf8'));
+      const origin=await readFile(path.join(run,'generation-origin.json'),'utf8').then(JSON.parse,error=>{if(error.code==='ENOENT')return null;throw error;});
+      json(res,200,origin?{...project,parent_version:origin.parent_version,regenerated:true}:project);return;
     }
     if(url.pathname==='/api/file' && ['GET','HEAD'].includes(req.method)) {
       const run=await runPath(url.searchParams.get('run'));
@@ -128,7 +133,7 @@ const server=http.createServer(async(req,res)=>{
         instruction:data.instruction.trim(),created_at:new Date().toISOString(),status:'recorded_not_executed'});
       json(res,200,{id,status:'recorded_not_executed'});return;
     }
-    const publicFiles={'/':'index.html','/app.js':'app.js','/edit.js':'edit.js','/editor_modes.js':'editor_modes.js','/style.css':'style.css'};
+    const publicFiles={'/':'index.html','/app.js':'app.js','/brief.js':'brief.js','/brief_contract.js':'brief_contract.js','/connections.js':'connections.js','/edit.js':'edit.js','/editor_modes.js':'editor_modes.js','/style.css':'style.css'};
     if(['GET','HEAD'].includes(req.method)&&publicFiles[url.pathname]) {
       await sendFile(req,res,path.join(root,'web',publicFiles[url.pathname]));return;
     }
