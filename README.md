@@ -47,11 +47,9 @@
 
 ## 项目设计目标
 
-以下两张图由项目作者提供，是理想流程与能力设想。**它们是项目介绍图，不是本版本完成情况的声明。** 点击图片可查看原图。
+下图展示理想完整创作 Agent 的流程与能力设想，包含混合音频窗口编辑、窗口提问及手动修改。**这是项目设计图，不是本版本完成情况的声明。** 点击图片可查看原图。
 
-| 理想完整创作 Agent | 理想自动 Agent |
-| --- | --- |
-| [![理想完整创作流程](docs/images/ideal-workflow.png)](docs/images/ideal-workflow.png) | [![理想自动创作循环](docs/images/ideal-autonomous-agent.png)](docs/images/ideal-autonomous-agent.png) |
+[![理想完整创作 Agent：窗口编辑与手动修改](docs/images/ideal-workflow.png)](docs/images/ideal-workflow.png)
 
 后续方向见 [路线图](docs/roadmap.md)。本版已接入代码编辑与 Agent 规划；生成模型局部重生成仍未接入。
 
