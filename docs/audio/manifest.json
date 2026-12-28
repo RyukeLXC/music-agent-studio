@@ -1,0 +1,20 @@
+[
+  {
+    "file": "original.mp3",
+    "label": "原始上传版本",
+    "duration_seconds": 180.19201814058957,
+    "sha256": "40ab54175b788734728a01cd6e939373fb8890183f72fdce21c98322cd143c42"
+  },
+  {
+    "file": "first-round.mp3",
+    "label": "第一轮整首重生成",
+    "duration_seconds": 224.592,
+    "sha256": "1ae4696867ee0a51b04e50fc32742c9eb0eeded7fc259a758eec0f389b955e33"
+  },
+  {
+    "file": "second-round.mp3",
+    "label": "第二轮整首重生成",
+    "duration_seconds": 225.504,
+    "sha256": "fb3a62b41d2f9c55c571a609a92c51be8d4b7bad08e7d16ad031f2fb98ef10be"
+  }
+]

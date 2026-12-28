@@ -2,7 +2,9 @@
 
 面向音乐创作 Agent 的本地工作台：提示词生成／上传已有歌曲 → 四轨分离 → 波形与歌词时间轴 → 试听、校正、版本管理与导出。
 
-**当前版本 v0.3.0：新增生成前信息卡，以及结合原卡片和听评意见的整首重生成。先查看计划，确认费用后执行；每次另存候选版本。**
+**[视频与三版音频展示 →](https://RyukeLXC.github.io/music-agent-studio/)**
+
+从多轮对话整理创作信息卡，到试听反馈、提示词迭代与整首重生成。先查看计划，确认费用后执行，每次另存候选版本。
 
 首次打开先配置音频生成 API 和 Agent：音频侧支持音潮 v4.5；Agent 可用本机 Codex CLI，或兼容 OpenAI 的 API／本地部署。也可跳过进入预览，体验已有作品、手动工具和示例创作引导。预览不调用真实 Agent，服务端禁止生成；可随时从右上角“连接设置”切回实际连接。网页输入的密钥只保留在本次服务进程中，不写磁盘，也不返回网页；重启后重新填写，启动环境中的配置仍可沿用。保存配置不代表已完成供应商连通性验证。
 
@@ -12,24 +14,36 @@
 
 调用契约、Codex / LLM API 配置及操作说明见 [Agent 编辑与分析接口](docs/agent-editing.md)，版本变化见 [更新记录](CHANGELOG.md)。
 
-## 演示视频 · 2 分 01 秒
+## 视频与音频展示
 
-[![点击观看 Music Agent Studio 演示视频](docs/demo/preview.jpg)](docs/demo/music-agent-studio-v0.2.0.mp4)
+**[打开项目展示页，观看视频与试听三版音频](https://RyukeLXC.github.io/music-agent-studio/)**
 
-[观看视频](docs/demo/music-agent-studio-v0.2.0.mp4) · [下载 MP4（1080p，约 4.6 MB）](https://github.com/RyukeLXC/music-agent-studio/raw/refs/heads/main/docs/demo/music-agent-studio-v0.2.0.mp4)
+[![点击进入项目展示页观看音乐 Agent 演示](docs/demo/preview.jpg)](https://RyukeLXC.github.io/music-agent-studio/#demo)
 
-提示词创作入口 → 歌曲分轨与歌词时间轴 → 自然语言修改意见 → 真实 Codex 工具建议 → 确认执行 → 窗外 PCM 检查 → A/B 试听与撤销。视频带中文字幕，试听段保留修改前后的歌曲原声。
+演示约 2 分 20 秒，1920 × 1200、30 fps。展示上传歌曲、分轨试听、自然语言听感反馈、多轮 Agent 对话、提示词确认和两轮整首重生成。[下载视频（约 41.6 MB）](https://github.com/RyukeLXC/music-agent-studio/raw/refs/heads/main/docs/demo/music-agent-studio.mp4)。
 
-## 基础创作界面（v0.1.0 截图）
+受当前已接入音乐生成模型的功能限制，涉及旋律、演唱、结构或编曲的生成式修改，通过**迭代提示词并重新生成整首**来尝试满足要求。无法保证保留原旋律或选区外音频，指定音轨、指定时间窗的生成式修改仍是后续目标。音量、淡入淡出、裁切和 EQ 等基础音频工具可在工作台使用。
 
-![首页：打开项目、上传已有歌曲或提示词生成](docs/images/home.png)
+## 基础创作界面
 
-![工作台：四轨试听、时间窗和滚动歌词时间轴](docs/images/workspace.png)
+![创作入口：上传已有歌曲或通过对话开始创作](docs/images/home.png)
+
+![创作对话与信息卡：主题、风格、情绪、配器和保留期望](docs/images/creative-brief.png)
+
+创作信息卡随对话更新，包含用途、主题、风格、情绪发展、配器、演唱、歌曲计划、希望保留和避免内容。未决定的部分可以保留待定，确认方向后再生成。
+
+![工作台：四轨试听、音频时间窗和歌词时间轴](docs/images/workspace.png)
+
+![Agent 对话窗口：结合听感反馈讨论修改方向](docs/images/agent-dialogue.png)
+
+Agent 结合当前版本、已有信息卡与用户反馈讨论修改方向，整理歌词和提示词。用户确认后再执行，保留原版和后续候选，支持返回比较。
 
 ## 能力与边界
 
 | 能力 | 当前状态 |
 | --- | --- |
+| 创作信息卡 | 多轮对话整理和更新，生成前确认，版本保存卡片快照；未决定的字段可留待定 |
+| 提示词迭代与整首重生成 | 根据当前版本、信息卡和反馈整理新计划，确认费用后生成并保留父版本关系；不保证原旋律或其他片段保持 |
 | 音潮 v4.5 提示词生歌 | 已实测；一次一首，异步查询，保存任务ID，不自动重发生成请求 |
 | 上传已有歌曲 | MP3 / WAV / FLAC / M4A / OGG；上传后进行解析 |
 | 四轨分离 | Demucs htdemucs：人声、鼓、贝斯、其他乐器；为估计分离轨，并非原始制作工程 |
@@ -43,24 +57,29 @@
 | 图片理解、参考音频创作、局部重生成 | 后续目标；不能由介绍图推断为已实现 |
 | 自动多轮修改 | 当前已停用；保留旧日志与原型，后台拒绝新的多轮启动请求 |
 
-自动识别与对齐需要试听校正。技术信号检查不等同审美评价，也不证明歌词实际唱对。当前示例是两次独立整首生成，不是基于前一版音频的编辑对照。
+自动识别与对齐需要试听校正。技术信号检查不等同审美评价，也不证明歌词实际唱对。展示页中的三个版本来自同一演示项目，包含上传原版和两轮提示词整首重生成；它们具有创作方案与反馈的继承关系，后两版未以原音频做局部重绘。
 
 ## 项目设计目标
 
-下图展示理想完整创作 Agent 的流程与能力设想，包含混合音频窗口编辑、窗口提问及手动修改。**这是项目设计图，不是本版本完成情况的声明。** 点击图片可查看原图。
+下图展示理想完整创作 Agent 的流程与能力设想，包含混合音频窗口编辑、窗口提问及手动修改。**图中包含尚待接入与验证的能力，当前实现范围见上表。** 点击图片可查看原图。
 
 [![理想完整创作 Agent：窗口编辑与手动修改](docs/images/ideal-workflow.png)](docs/images/ideal-workflow.png)
 
-后续方向见 [路线图](docs/roadmap.md)。本版已接入代码编辑与 Agent 规划；生成模型局部重生成仍未接入。
+后续方向见 [路线图](docs/roadmap.md)。当前已接通创作信息卡、Agent 对话、基础音频工具与提示词整首重生成。图片与参考音频等多模态输入、生成模型的局部修改和自动多轮迭代仍需后续接入与验证。
 
-## 生成示例
+## 《各奔东西》三版音频对照
 
-| 示例 | 文件 |
-| --- | --- |
-| 《今晚大声唱》 | [音频](examples/01-first-generation/song.mp3) · [歌词](examples/01-first-generation/lyrics.txt) · [提示词](examples/01-first-generation/prompt.txt) |
-| 《干杯吧，这一夜》 | [音频](examples/02-graduation-farewell/song.mp3) · [歌词](examples/02-graduation-farewell/lyrics.txt) · [提示词](examples/02-graduation-farewell/prompt.txt) |
+**[在展示页直接试听三个版本](https://RyukeLXC.github.io/music-agent-studio/#listen)**
 
-第二个示例附四轨压缩试听文件和两份自动对齐 LRC，见 [示例说明](examples/README.md)。此处不提供听评分数、编辑效果或主观优劣结论。
+| 创作阶段 | 音频与条件 | 本轮目标 |
+| --- | --- | --- |
+| 原始版本 | [完整音频](docs/audio/original.mp3) | 上传已有歌曲，提出段落感、断句与词曲匹配方面的反馈 |
+| 第一轮重生成 | [完整音频](docs/audio/first-round.mp3) · [提示词](docs/audio/first-round-prompt.txt) · [歌词](docs/audio/first-round-lyrics.txt) | 整理第一人称歌词、起承转合、旋律与编曲氛围 |
+| 第二轮重生成 | [完整音频](docs/audio/second-round.mp3) · [提示词](docs/audio/second-round-prompt.txt) · [歌词](docs/audio/second-round-lyrics.txt) | 针对主歌句尾转音细化演唱约束，保留自然连音、延音与旋律起伏 |
+
+表中列出的是修改目标，是否满足期待请结合试听判断。三个完整 MP3 直接取自视频对应项目，未重新生成或调整音量。后两版为文本条件整首重生成，各版总时长与段落位置可能不同，不能作为选区外保持或原旋律保持的证明。来源说明见[音频说明](docs/audio/README.md)。
+
+`examples/` 中仍保留早期可导入样例，供本地离线浏览与分轨预览，详见[导入说明](examples/README.md)。
 
 ## 本地运行
 

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Music Agent Studio 音乐创作工作台。观看真实交互演示，试听《各奔东西》三版音频，了解创作信息卡、听感反馈与提示词迭代流程。">
+  <meta name="theme-color" content="#17695a">
+  <title>Music Agent Studio · 视频与音频展示</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script src="showcase.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#">Music Agent Studio<span>音乐创作工作台</span></a>
+    <nav aria-label="页面导航"><a href="#demo">视频</a><a href="#listen">三版试听</a><a href="#design">设计目标</a><a href="https://github.com/RyukeLXC/music-agent-studio">GitHub ↗</a></nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div class="eyebrow">从创作想法，到听感反馈</div>
+      <h1>把「听起来还差一点」<br>变成下一轮创作。</h1>
+      <p class="lead">用对话整理歌曲方向和创作信息卡，在工作台里试听、分轨、查看歌词时间轴，再把模糊的听感反馈转成具体的提示词，生成新的候选。</p>
+      <div class="actions"><a class="button" href="#demo">观看交互演示 <span>↓</span></a><a class="button secondary" href="#listen">试听三版歌曲</a></div>
+      <ol class="flow" aria-label="当前创作流程"><li>对话与信息卡</li><li>生成或上传</li><li>分轨与试听</li><li>反馈与提示词迭代</li><li>整首重生成</li></ol>
+    </section>
+
+    <section id="demo" class="section">
+      <div class="section-top"><div><div class="eyebrow">交互演示</div><h2>一首歌，两轮反馈。</h2></div><p>约 2 分 20 秒 · 1920 × 1200 · 30 fps</p></div>
+      <div class="video-frame"><video id="demo-video" controls playsinline preload="metadata" poster="demo/preview.jpg" aria-label="音乐 Agent 编辑与整首重生成演示"><source src="demo/music-agent-studio.mp4" type="video/mp4"><p>浏览器无法播放视频，可<a href="demo/music-agent-studio.mp4">下载 MP4</a>观看。</p></video></div>
+      <div class="caption-row"><p>真实工作台操作，展示分轨试听、听感反馈、多轮对话、提示词确认和两轮整首重生成。</p><a href="demo/music-agent-studio.mp4" download>下载视频 · 约 41.6 MB ↗</a></div>
+      <aside class="boundary"><strong>当前的生成修改方式</strong><p>受已接入音乐生成模型的功能限制，目前通过迭代提示词并重新生成整首歌曲来尝试满足反馈。新版本可能同时改变旋律、演唱和编曲，无法保证保留原旋律或选区外音频。工作台已有音量、淡入淡出、裁切和 EQ 等基础工具，指定音轨、指定时间窗的生成式修改仍是后续目标。</p></aside>
+    </section>
+
+    <section id="listen" class="section">
+      <div class="section-top"><div><div class="eyebrow">与视频对应的音频</div><h2>《各奔东西》三版试听</h2></div><p>上传原版 → 第一轮 → 第二轮</p></div>
+      <p class="section-intro">按视频中的创作顺序排列，提供完整音频。卡片描述的是修改目标，是否符合期待请结合试听判断。</p>
+      <div class="audio-grid">
+        <article class="audio-card"><span class="step">01 / 原始版本</span><h3>从已有歌曲开始</h3><p>上传的原版歌曲。用户提出段落感不明显、断句与词曲匹配需要调整，希望重新梳理结构和表达。</p><audio controls preload="none" aria-label="各奔东西原始版本"><source src="audio/original.mp3" type="audio/mpeg"></audio><a href="audio/original.mp3" download>下载原始版本 ↗</a></article>
+        <article class="audio-card"><span class="step">02 / 第一轮重生成</span><h3>梳理歌词与情绪发展</h3><p>通过多轮对话明确第一人称表达、起承转合和音乐氛围，整理完整歌词与生成提示词，再生成整首歌曲。</p><audio controls preload="none" aria-label="各奔东西第一轮重生成"><source src="audio/first-round.mp3" type="audio/mpeg"></audio><div class="audio-links"><a href="audio/first-round.mp3" download>下载音频 ↗</a><a href="audio/first-round-prompt.txt">提示词</a><a href="audio/first-round-lyrics.txt">歌词</a></div></article>
+        <article class="audio-card"><span class="step">03 / 第二轮重生成</span><h3>细化主歌演唱方式</h3><p>针对主歌句尾转音偏多的反馈，调整提示词，减少习惯性的装饰，同时保留自然连音、延音和旋律起伏。</p><audio controls preload="none" aria-label="各奔东西第二轮重生成"><source src="audio/second-round.mp3" type="audio/mpeg"></audio><div class="audio-links"><a href="audio/second-round.mp3" download>下载音频 ↗</a><a href="audio/second-round-prompt.txt">提示词</a><a href="audio/second-round-lyrics.txt">歌词</a></div></article>
+      </div>
+      <p class="small-note">三版属于同一创作项目。后两版继承创作方案与反馈关系，通过文本条件整首重生成，未使用原版音频进行局部重绘；各版段落时刻和总时长可能不同。</p>
+    </section>
+
+    <section id="workspace" class="section">
+      <div class="section-top"><div><div class="eyebrow">基础创作界面</div><h2>方向聊清楚，作品听明白。</h2></div></div>
+      <div class="screenshots">
+        <figure><a href="images/creative-brief.png"><img src="images/creative-brief.png" alt="真实创作界面中的对话记录与创作信息卡，包含主题、风格、情绪、配器和保留期望" loading="lazy" width="1600"></a><figcaption><strong>创作对话与信息卡</strong>把想法整理成主题、风格、情绪、配器、演唱和保留期望，确认后再生成。</figcaption></figure>
+        <figure><a href="images/workspace.png"><img src="images/workspace.png" alt="当前工作台的原曲与四轨波形、选区试听和歌词时间轴" loading="lazy" width="1600" height="1050"></a><figcaption><strong>分轨试听与时间轴</strong>切换原曲、人声、鼓、贝斯和其他乐器，选择时间窗，查看与校正歌词。</figcaption></figure>
+        <figure class="wide"><a href="images/agent-dialogue.png"><img src="images/agent-dialogue.png" alt="真实 Agent 对话窗口，根据已有歌曲的听感反馈讨论歌词、结构和演唱要求" loading="lazy" width="1600"></a><figcaption><strong>Agent 听评对话</strong>先讨论问题和修改方向，再确认提示词与生成费用，每次结果另存为候选。</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="design" class="section">
+      <div class="section-top"><div><div class="eyebrow">项目设计目标</div><h2>从对话创作，走向可控修改。</h2></div><a href="images/ideal-workflow.png">打开完整设计图 ↗</a></div>
+      <p class="section-intro">下图是最新的完整流程设计，涵盖多模态输入、创作信息卡、自动检查与修正、人工试听和精细编辑。其中包含尚待接入的模型能力。</p>
+      <a class="design-image" href="images/ideal-workflow.png"><img src="images/ideal-workflow.png" alt="音乐创作 Agent 设计目标，包括多模态输入、对话引导、生成与自动迭代、人工试听评价，以及混合音频窗口编辑和手动修改" loading="lazy" width="4400" height="3960"></a>
+      <div class="status-grid"><article><h3>已经接通的流程</h3><p>文本对话与信息卡、整首生成与提示词迭代、四轨分离、歌词对齐、基础音频工具、项目和版本保留、试听比较与导出。</p></article><article><h3>继续推进的目标</h3><p>图片与参考音频等多模态输入、指定音轨和时间窗的生成式修改，以及预算内的自动检查与迭代。实现范围取决于模型接口能力和后续验证。</p></article></div>
+    </section>
+    <section class="closing"><h2>查看实现，或在本机开始创作。</h2><p>这个页面提供演示与试听。本地工作台的安装、模型配置和能力边界见仓库说明。</p><a class="button" href="https://github.com/RyukeLXC/music-agent-studio#本地运行">查看仓库与运行说明 ↗</a></section>
+  </main>
+  <footer class="wrap"><span>Music Agent Studio</span><a href="https://github.com/RyukeLXC/music-agent-studio">源代码与项目文档 ↗</a></footer>
+</body>
+</html>

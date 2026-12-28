@@ -8,3 +8,5 @@ runs/
 __pycache__/
 .data/
 output/
+startup.stdout.log
+startup.stderr.log

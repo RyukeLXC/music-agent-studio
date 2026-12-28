@@ -11,7 +11,7 @@ import { generationConfigured,isPreview } from './runtime_config.mjs';
 
 const python=process.env.MUSIC_AGENT_PYTHON||path.join(ROOT,'.venv/Scripts/python.exe');
 const host=`http://127.0.0.1:${Number(process.env.MUSIC_AGENT_PORT||8791)}`;
-const estimates={analysis:'约3—5分钟 / 3分钟歌曲',basis:'本机首次：分离173秒（含下载与启动），两路对齐合计51秒。自动识词可能更久；首次下载模型可能更久。',generation:'约1—3分钟，随后进行音频解析；实际时间取决于服务排队。'};
+const estimates={analysis:'约5—10分钟 / 3分钟歌曲',basis:'根据近期本机使用反馈，解析一首约3分钟的歌曲预计5—10分钟。自动识词、较长音频及首次下载模型可能增加用时。',generation:'约1—3分钟，随后进行音频解析；实际时间取决于服务排队。'};
 const queue=[],jobs=new Map(),writes=new Map(),queueing=new Map();let working=false;
 function json(res,status,value){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));}
 function checkOrigin(req){if(req.headers.origin&&req.headers.origin!==host)throw new Error('请求来源不匹配');}
