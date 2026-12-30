@@ -2,10 +2,10 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
   const section=document.createElement('section');section.className='panel editor-panel';
   section.innerHTML=`<div class="section-head"><h3>修改歌曲</h3><span class="pill">每次另存新版本</span></div>
     <div class="edit-mode-tabs" role="tablist" aria-label="编辑方式">
-      <button id="mode-manual-edit" role="tab" aria-selected="true" class="secondary active">手动工具编辑</button>
-      <button id="mode-agent-edit" role="tab" aria-selected="false" class="secondary">Agent 按意见修改</button>
+      <button id="mode-agent-edit" role="tab" aria-selected="true" class="secondary active">Agent 按意见修改</button>
+      <button id="mode-manual-edit" role="tab" aria-selected="false" class="secondary">手动工具编辑</button>
     </div>
-    <div id="manual-edit-panel" role="tabpanel" aria-labelledby="mode-manual-edit">
+    <div id="manual-edit-panel" role="tabpanel" aria-labelledby="mode-manual-edit" hidden>
       <p class="hint">你选择工具和参数，直接应用到上方选区。此方式不调用 Agent。</p>
       <label>编辑工具<select id="edit-tool"><option value="audio_gain">音轨音量</option><option value="audio_fade">淡入 / 淡出</option><option value="audio_cut">移除选区与交叉淡化</option><option value="audio_eq">单频段 EQ</option></select></label>
       <p id="tool-description" class="tool-description"></p>
@@ -18,7 +18,7 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
       <label data-field="cut">交叉淡化 / ms<input id="edit-crossfade" type="number" value="20" min="0" max="200"></label></div>
       <div class="edit-actions"><button id="manual-apply">应用工具，保存新版本</button></div>
     </div>
-    <div id="agent-edit-panel" role="tabpanel" aria-labelledby="mode-agent-edit" hidden>
+    <div id="agent-edit-panel" role="tabpanel" aria-labelledby="mode-agent-edit">
       <div class="agent-flow-guide"><strong>先聊需求，再决定是否修改</strong><ol><li>可以先分析音频获取提示，也可以直接说想改什么。</li><li>信息足够后，下方会出现“可执行的修改建议”。</li><li>你确认后只修改一次，保存为新版本；聊天和分析不会修改音频。</li></ol><a href="#agent-suggestion" id="jump-to-suggestion">查看下方建议区域 ↓</a></div>
       <div class="chat-session-toolbar"><label>对话分类<select id="chat-session-filter"><option value="active">进行中</option><option value="archived">已归档</option><option value="deleted">回收站</option></select></label><label class="session-picker">对话窗口<select id="chat-session-select" aria-label="对话窗口"></select></label><button id="new-chat-session" class="secondary">＋ 新建对话</button><button id="archive-chat-session" class="secondary">归档</button><button id="restore-chat-session" class="secondary" hidden>恢复</button><button id="delete-chat-session" class="text-button">删除</button></div>
       <p id="chat-session-notice" class="hint"></p>
@@ -29,8 +29,12 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
       <details class="tool-preference"><summary>指定工具偏好（可选）</summary><label>工具<select id="agent-preferred-tool"><option value="">由 Agent 选择工具</option><option value="audio_gain">优先调整音量</option><option value="audio_fade">优先淡入 / 淡出</option><option value="audio_cut">优先裁切</option><option value="audio_eq">优先 EQ</option></select></label><p class="hint">不选时由 Agent 推荐；手动面板参数不会带入对话。</p></details>
       <p id="edit-status" class="hint"></p></div>
       <div id="agent-suggestion" class="agent-suggestion suggestion-empty" aria-live="polite"><h4 id="suggestion-title">可执行的修改建议</h4><p id="suggestion-summary">暂时还没有建议</p><p id="suggestion-explanation" class="hint">发送需求并补充必要信息后，Agent会在这里给出建议。你可以选择是否执行；聊天和获取建议不会直接修改音频。</p>
+        <label id="suggestion-history-label" hidden>本对话的修改建议<select id="suggestion-history" aria-label="本对话的修改建议"></select></label>
+        <p id="suggestion-provenance" class="hint"></p><button id="suggestion-open-result" type="button" class="secondary" hidden>打开对应版本</button>
         <button id="execute-edit" disabled>按这个建议修改</button>
         <details id="suggestion-data" hidden><summary>查看工具调用数据</summary><pre id="edit-plan" class="edit-plan"></pre></details>
+        <div id="suggestion-copy-actions" class="edit-actions brief-footer" hidden><div class="brief-copy-actions"><button id="suggestion-copy-prompt" type="button" class="secondary">复制完整提示词</button><button id="suggestion-copy-lyric" type="button" class="secondary" hidden>复制歌词</button></div></div>
+        <p id="suggestion-copy-status" class="hint" role="status"></p>
       </div>
     </div>
     <details class="edit-help"><summary>这些工具能修改什么？</summary><ul>
@@ -56,11 +60,33 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
   typing.innerHTML='<div class="replying-heading"><span class="reply-dots" aria-hidden="true"><span></span><span></span><span></span></span><strong>Agent 正在回复…</strong></div><p>正在结合前面的对话整理需求，请稍候。回复后可继续补充，音频尚未修改。</p>';
   let plan=null,context=null,busy=false,side='B',metadata=null,comparisonToken=0,caps=null,conversationEpoch=0;
   let chat={messages:[]},exampleTexts=[];
+  const selectedSuggestions=new Map(),latestSuggestions=new Map();
+  const versionName=id=>chat.versions?.find(v=>v.id===id)?.label||id;
+  function suggestionState(p){
+    const state=p.provenance?.state;
+    return state==='generated'?(p.call?.tool==='music_generate'?'已生成':'已执行'):state==='failed'?'处理失败':state==='interrupted'?'处理中断':p.provenance?.result_version?'候选版本待完成':p.call?.tool==='music_generate'?'未生成':'未执行';
+  }
   const drafts=new Map();
   const draftKey=()=>chat.session_id||context?.runId;
   const setResult=text=>$('edit-result').textContent=text;
   const file=(run,relative)=>`/api/file?run=${encodeURIComponent(run)}&path=${encodeURIComponent(relative)}`;
   const post=(url,data)=>api(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const suggestionText=()=>{
+    const args=plan?.call?.tool==='music_generate'?plan.call.arguments:null;
+    return {prompt:args?.prompt||'',lyric:args?.lyric||''};
+  };
+  async function copySuggestion(kind){
+    const text=suggestionText()[kind];if(!text.trim())return;
+    try{
+      if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');
+      await navigator.clipboard.writeText(text);
+      $('suggestion-copy-status').textContent=kind==='prompt'?'完整提示词已复制':'歌词已复制';
+    }catch{
+      $('suggestion-copy-status').textContent='复制失败，请检查浏览器剪贴板权限，或手动选择内容复制。';
+    }
+  }
+  $('suggestion-copy-prompt').onclick=()=>copySuggestion('prompt');
+  $('suggestion-copy-lyric').onclick=()=>copySuggestion('lyric');
   const current=id=>getContext().runId===id;
   const rangeShortcut=document.createElement('div');rangeShortcut.className='range-agent-shortcut';rangeShortcut.hidden=true;
   const rangeText=document.createElement('span');rangeText.className='hint';
@@ -85,6 +111,8 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
   }
   $('edit-tool').onchange=fields;fields();
   function invalidate(){
+    $('suggestion-history-label').hidden=true;$('suggestion-provenance').textContent='';$('suggestion-open-result').hidden=true;
+    $('suggestion-copy-actions').hidden=true;$('suggestion-copy-status').textContent='';
     plan=null;$('agent-suggestion').hidden=false;$('agent-suggestion').classList.add('suggestion-empty');
     $('suggestion-title').textContent='可执行的修改建议';$('suggestion-summary').textContent='暂时还没有建议';
     $('suggestion-explanation').textContent='发送需求并补充必要信息后，Agent会在这里给出建议。你可以选择是否执行；聊天和获取建议不会直接修改音频。';
@@ -103,7 +131,7 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
     $('manual-apply').disabled=value;$('agent-plan').disabled=value||caps?.planner!=='llm'||!writable;
     $('archive-chat-session').disabled=value;$('delete-chat-session').disabled=value;
     $('instruction').disabled=!writable;$('save-edit').disabled=!writable;$('agent-preferred-tool').disabled=!writable;
-    $('execute-edit').disabled=value||!writable||plan?.status!=='ready'||plan?.run_id!==getContext().runId||!!$('instruction').value.trim()||plan?.call?.tool==='music_generate'&&!caps?.generation_configured;
+    $('execute-edit').disabled=value||!writable||plan?.status!=='ready'||!!plan?.provenance?.result_version||plan?.run_id!==getContext().runId||!!$('instruction').value.trim()||plan?.call?.tool==='music_generate'&&!caps?.generation_configured;
   }
   function rangeLabel(range){return `${range[0].toFixed(2)}—${range[1].toFixed(2)} 秒`;}
   function updateRange(){
@@ -139,13 +167,20 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
       if(message.selection){const tag=document.createElement('span');tag.className='selection-chip';tag.textContent=`附选区 · ${message.selection_track==='all'?'全部音轨':names[message.selection_track]||'时间窗'} · ${rangeLabel(message.selection)}`;article.append(tag);}
       const text=document.createElement('p');text.textContent=message.text;article.append(text);
       if(message.analysis){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='查看本次音频分析依据';const pre=document.createElement('pre');pre.className='edit-plan';pre.textContent=JSON.stringify(message.analysis,null,2);details.append(summary,pre);article.append(details);}
-      if(message.plan?.call){const hint=document.createElement('small');hint.className='hint';hint.textContent=`${titles[message.plan.call.tool]}${message.plan.call.arguments?.range?' · '+rangeLabel(message.plan.call.arguments.range):''}${message.source_version!==getContext().runId?' · 原版本建议':''}`;article.append(hint);}
+      if(message.plan?.call){
+        const p=message.plan,hint=document.createElement('small');hint.className='hint';hint.textContent=`${titles[p.call.tool]} · ${suggestionState(p)} · 基于 ${versionName(p.run_id||message.source_version)}${p.provenance?.result_version?' → '+versionName(p.provenance.result_version):''}`;article.append(hint);
+        const inspect=document.createElement('button');inspect.type='button';inspect.className='text-button';inspect.textContent='查看这条修改建议';
+        inspect.onclick=()=>{selectedSuggestions.set(chat.session_id,p.id);showSuggestion(p);setBusy(busy);$('agent-suggestion').scrollIntoView({behavior:'smooth',block:'start'});};article.append(inspect);
+      }
       holder.append(article);
     }
     holder.append(typing);holder.scrollTop=holder.scrollHeight;
     renderExamples();
-    const latest=chat.messages.filter(m=>m.role==='assistant'&&m.source_version===getContext().runId).at(-1);
-    if(latest?.plan&&chat.session?.status==='active')showSuggestion(latest.plan);else invalidate();
+    const suggestions=chat.messages.filter(m=>m.plan?.call).map(m=>m.plan),latest=suggestions.at(-1);
+    if(latest){
+      if(latestSuggestions.get(chat.session_id)!==latest.id){latestSuggestions.set(chat.session_id,latest.id);selectedSuggestions.set(chat.session_id,latest.id);}
+      showSuggestion(suggestions.find(p=>p.id===selectedSuggestions.get(chat.session_id))||latest);
+    }else{const last=chat.messages.filter(m=>m.role==='assistant').at(-1);if(last?.plan)showSuggestion(last.plan);else invalidate();}
     setBusy(busy);
   }
   function renderSessionToolbar(){
@@ -208,8 +243,20 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
   }
   function showSuggestion(result){
     plan=result;$('agent-suggestion').hidden=false;
+    const suggestions=chat.messages.filter(m=>m.plan?.call).map(m=>m.plan),picker=$('suggestion-history');picker.replaceChildren();
+    for(const [i,p] of suggestions.entries())picker.add(new Option(`建议 ${i+1} · ${titles[p.call.tool]} · ${suggestionState(p)}`,p.id));
+    picker.value=result.id||'';$('suggestion-history-label').hidden=!suggestions.length;
+    const provenance=result.provenance,source=result.run_id||provenance?.source_version;
+    $('suggestion-provenance').textContent=result.call?`基于版本：${versionName(source)}（${source}）\n状态：${suggestionState(result)}${provenance?.result_version?'\n对应版本：'+versionName(provenance.result_version)+'（'+provenance.result_version+'）':''}${source!==getContext().runId?'\n这是其他版本的历史建议，仅供查看和复制；执行需返回来源版本。':''}${chat.session?.status!=='active'?'\n历史对话为只读，恢复后才能执行未完成的建议。':''}`:'';
+    $('suggestion-provenance').style.whiteSpace='pre-wrap';
+    $('suggestion-open-result').hidden=!provenance?.result_version;
+    const copy=suggestionText();
+    $('suggestion-copy-actions').hidden=result.call?.tool!=='music_generate';
+    $('suggestion-copy-prompt').disabled=!copy.prompt;
+    $('suggestion-copy-lyric').hidden=!copy.lyric.trim();
+    $('suggestion-copy-status').textContent='';
     $('agent-suggestion').classList.remove('suggestion-empty');$('suggestion-data').hidden=false;
-    $('suggestion-title').textContent=result.status==='ready'?'可执行的修改建议':result.status==='analysis_ready'?'音频分析提示':result.status==='unsupported'?'当前能力无法完成':'继续补充即可';
+    $('suggestion-title').textContent=provenance?.result_version?'修改建议与执行记录':result.status==='ready'?(source!==getContext().runId||chat.session?.status!=='active'?'历史修改建议':'可执行的修改建议'):result.status==='analysis_ready'?'音频分析提示':result.status==='unsupported'?'当前能力无法完成':'继续补充即可';
     const a=result.call?.arguments,parts=[];
     if(result.call)parts.push(titles[result.call.tool]);
     if(a?.range)parts.push(`${a.range[0]}—${a.range[1]} 秒`);
@@ -220,18 +267,21 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
     if(a?.crossfade_ms!==undefined)parts.push(`交叉淡化 ${a.crossfade_ms} ms`);
     $('suggestion-summary').textContent=parts.join(' · ')||(result.status==='analysis_ready'?'分析完成，音频尚未修改':result.status==='needs_clarification'?'还需要补充信息':'暂无可执行的修改方案');$('suggestion-explanation').textContent=result.status==='ready'?'建议尚未执行。点击下方按钮后只修改一次，另存新版本；也可以继续对话调整建议。':result.status==='analysis_ready'?'分析提示已保存在上方对话中。你可以选择感兴趣的方向继续聊，再确认是否修改。':'请在输入框继续回答，前面的回复会保留；信息足够后这里会显示可执行建议。';
     if(result.call?.tool==='music_generate'){
-      const labels={purpose:'用途与受众',theme:'主题',style:'风格',mood:'情绪',instruments:'配器',vocal:'演唱',song_plan:'歌曲计划',preserve:'保留期望',avoid:'避免'};
-      const card=Object.entries(result.call.arguments.brief||{}).map(([k,v])=>`${labels[k]||k}：${v}`).join('\n');
-      $('suggestion-explanation').textContent=`整首重生成：所有部分均可能变化，不能保证保留原旋律或选区外内容。将使用音潮 API 余额，约1—3分钟，随后解析。\n\n更新后的信息卡：\n${card||'沿用原信息卡，修改目标见提示词'}\n\n更新后的歌曲计划与模型提示词：\n${result.call.arguments.prompt}\n\n歌词：\n${result.call.arguments.lyric||'交给生成模型写词'}`;
+      const text=suggestionText();
+      const note=provenance?.result_version?'这是已用于创建候选版本的历史生成指令。处理状态与对应版本见下方记录。':'整首重生成：所有部分均可能变化，不能保证保留原旋律或选区外内容。将使用音乐生成 API 余额，约1—3分钟，随后解析。';
+      $('suggestion-explanation').textContent=`${note}\n\n完整提示词：\n${text.prompt}\n\n歌词：\n${text.lyric||'交给生成模型写词'}`;
       $('suggestion-explanation').style.whiteSpace='pre-wrap';
     }else $('suggestion-explanation').style.whiteSpace='';
-    $('edit-plan').textContent=JSON.stringify(result,null,2);$('execute-edit').hidden=result.status!=='ready';
+    if(provenance?.result_version&&result.call?.tool!=='music_generate')$('suggestion-explanation').textContent='这条工具指令已有对应版本，执行记录和参数保留在本对话中。';
+    $('edit-plan').textContent=JSON.stringify(result,null,2);$('execute-edit').hidden=result.status!=='ready'||!!provenance?.result_version;
     $('execute-edit').textContent=result.call?.tool==='music_generate'?'确认费用并生成整首':'按这个建议修改';
   }
+  $('suggestion-history').onchange=()=>{const p=chat.messages.find(m=>m.plan?.id===$('suggestion-history').value)?.plan;if(p){selectedSuggestions.set(chat.session_id,p.id);showSuggestion(p);setBusy(busy);}};
+  $('suggestion-open-result').onclick=()=>{if(plan?.provenance?.result_version)openVersion(plan.provenance.result_version).catch(e=>setResult(e.message));};
   async function apply(activePlan,c){
     let result;setResult('正在应用修改并检查窗外保持…');
     if(activePlan.call.tool==='music_generate'){
-      if(!confirm('确认已检查更新后的计划与歌词？将消耗音潮API余额整首重生成，原曲所有部分均可能变化。结果另存候选版本。'))return;
+      if(!confirm('确认已检查更新后的计划与歌词？将消耗音乐生成 API 余额整首重生成，原曲所有部分均可能变化。结果另存候选版本。'))return;
       result=await post('/api/generate',{project_id:c.projectId,request_id:activePlan.id,plan_id:activePlan.id,source_run_id:c.runId,confirm_cost:true});
     }else result=await post('/api/agent/execute',{plan_id:activePlan.id,confirm:true});
     await refreshLibrary();if(current(c.runId))await openVersion(result.run_id);
@@ -297,6 +347,7 @@ export function initEditor({api,getContext,openVersion,refreshLibrary,pauseMain}
     pause(){comparisonToken++;audio.pause();},
     async load(value){
       const epoch=++conversationEpoch;
+      switchMode('agent');
       setReplying(false);
       comparisonToken++;audio.pause();audio.removeAttribute('src');audio.load();context=value;metadata=null;side='B';invalidate();
       chat={messages:[]};$('instruction').value=drafts.get(value.runId)||'';renderChat();updateRange();

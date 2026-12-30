@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import os from 'node:os';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
+
+test('new versions open separate chats and remember explicit history selections per version',async()=>{
+  const temporary=await mkdtemp(path.join(os.tmpdir(),'music-sessions-'));
+  process.env.MUSIC_AGENT_STORAGE_DIR=temporary;
+  const store=await import('./storage.mjs');
+  const {readChat,inheritChat,manageSessions,chatTurn}=await import('./agent_chat.mjs');
+  try{
+    await store.initStorage();const project=await store.createProject('会话隔离测试');
+    const parent=await store.addVersion(project.id,'generated',randomUUID());
+    const parentPath=await store.runPath(parent.id);
+    const original=await readChat(parentPath);
+    const child=await store.addVersion(project.id,'generated',randomUUID());
+    const childPath=await store.runPath(child.id);
+    const plan={id:randomUUID(),run_id:parent.id,session_id:original.session_id,call:{tool:'music_generate'}};
+    await inheritChat(parentPath,childPath,plan);
+    await inheritChat(parentPath,childPath,plan);
+    const fresh=await readChat(childPath);
+    assert.notEqual(fresh.session_id,original.session_id);assert.deepEqual(fresh.messages,[]);
+    assert.equal((await readChat(childPath)).session_id,fresh.session_id);
+    assert.equal(fresh.sessions.length,2);
+    const history=await readChat(parentPath);
+    assert.equal(history.session_id,original.session_id);assert.equal(history.messages.length,1);
+    assert.equal(history.messages[0].execution.result_version,child.id);
+    await manageSessions({run_id:child.id,session_id:original.session_id,action:'select'});
+    assert.equal((await readChat(childPath)).session_id,original.session_id);
+    assert.equal((await readChat(parentPath)).session_id,original.session_id);
+    await manageSessions({run_id:child.id,session_id:fresh.session_id,action:'select'});
+    assert.equal((await readChat(childPath)).session_id,fresh.session_id);
+    assert.equal((await readChat(parentPath)).session_id,original.session_id);
+    await manageSessions({run_id:child.id,session_id:fresh.session_id,action:'archive'});
+    const replacement=await readChat(childPath);
+    assert.notEqual(replacement.session_id,fresh.session_id);assert.notEqual(replacement.session_id,original.session_id);
+    assert.deepEqual(replacement.messages,[]);
+    // A version without an execution plan also starts independently on its first visit.
+    const upload=await store.addVersion(project.id,'uploaded',randomUUID());
+    const uploadedChat=await readChat(await store.runPath(upload.id));
+    assert.deepEqual(uploadedChat.messages,[]);assert.notEqual(uploadedChat.session_id,replacement.session_id);
+    const savePlan=p=>store.saveJSON(path.join(store.DATA,'edit-plans',`${p.id}.json`),p);
+    const planned=await chatTurn({run_id:upload.id,session_id:uploadedChat.session_id,request_id:randomUUID(),instruction:'接受整首重生成',duration:180},async()=>({call:{tool:'music_generate',arguments:{prompt:'测试用提示词',lyric:'测试歌词'}},message:'已整理生成方案'}),savePlan);
+    const firstPlan=planned.chat.messages.find(m=>m.plan?.call).plan;
+    assert.equal(firstPlan.provenance.state,'not_executed');assert.equal(firstPlan.provenance.result_version,null);
+    const output=await store.addVersion(project.id,'generated',randomUUID());
+    await savePlan({...firstPlan,status:'complete',result:{run_id:output.id}});
+    await chatTurn({run_id:upload.id,session_id:uploadedChat.session_id,request_id:randomUUID(),instruction:'再解释一下',duration:180},async()=>({message:'继续讨论，没有新增工具调用'}),savePlan);
+    await manageSessions({run_id:upload.id,session_id:uploadedChat.session_id,action:'archive'});
+    const historical=await readChat(childPath,uploadedChat.session_id);
+    const historicalPlan=historical.messages.find(m=>m.plan?.call).plan;
+    assert.equal(historical.session.status,'archived');assert.equal(historicalPlan.status,'complete');
+    assert.equal(historicalPlan.call.arguments.prompt,'测试用提示词');
+    assert.equal(historicalPlan.provenance.source_version,upload.id);
+    assert.equal(historicalPlan.provenance.result_version,output.id);
+    assert.equal(historicalPlan.provenance.state,'version_created');
+    await store.saveJSON(path.join(await store.runPath(output.id),'job.json'),{status:'failed'});
+    assert.equal((await readChat(childPath,uploadedChat.session_id)).messages.find(m=>m.plan?.call).plan.provenance.state,'failed');
+    await store.saveJSON(path.join(await store.runPath(output.id),'analysis/project.json'),{fixture:true});
+    const finished=await readChat(childPath,uploadedChat.session_id);
+    assert.equal(finished.messages.find(m=>m.plan?.call).plan.provenance.state,'generated');
+    assert.ok(finished.versions.some(v=>v.id===output.id));
+  }finally{await rm(temporary,{recursive:true,force:true});}
+});

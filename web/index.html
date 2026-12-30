@@ -6,7 +6,7 @@
 <div id="global-notice" role="status" aria-live="polite"></div>
 <section id="home-view" class="view">
 <div class="home-hero"><div class="eyebrow">从一个想法，到一首属于你的歌</div><h1>今天，从哪里开始？</h1><p>上传已有音频，或描述想要的歌曲。完成生成与解析后，进入同一个创作工作台。</p></div>
-<div class="entry-grid"><button id="entry-upload" class="entry-card"><span class="entry-icon">↥</span><strong>上传已有歌曲</strong><span>上传完整歌曲，直接分离四轨、生成波形与歌词时间轴。</span><b>选择歌曲 →</b></button><button id="entry-generate" class="entry-card"><span class="entry-icon">♫</span><strong>从一个想法开始</strong><span>先聊灵感，再一起完善歌曲方向，确认信息卡后生成。</span><b>开始聊聊 →</b></button></div>
+<div class="entry-grid"><button id="entry-upload" class="entry-card"><span class="entry-icon">↥</span><strong>上传已有歌曲</strong><span>上传完整歌曲，直接分离四轨、生成波形与歌词时间轴。</span><b>选择歌曲 →</b></button><button id="entry-generate" class="entry-card"><span class="entry-icon">♫</span><strong>从一个想法开始</strong><span>先聊灵感，再一起完善歌曲方向，迭代提示词与歌词，确认后生成。</span><b>开始聊聊 →</b></button></div>
 <div class="section-head library-heading"><h2>已有项目</h2><span class="hint">一个歌曲项目，保留多个创作版本</span></div><div id="project-cards" class="project-grid"></div>
 </section>
 <section id="create-view" class="view" hidden>
@@ -14,14 +14,14 @@
 <div class="create-layout"><form id="create-form" class="panel"><div class="mode-tabs"><button type="button" id="mode-upload" class="secondary">上传已有歌曲</button><button type="button" id="mode-generate" class="secondary">提示词生成</button></div>
 <label>保存到歌曲项目<select id="destination-project" aria-label="保存到歌曲项目"></select></label><label id="project-name-label">新项目名称<input id="project-name" type="text" maxlength="80" placeholder="例如：毕业告别、夏日散步"></label>
 <div id="upload-fields"><label class="file-zone">选择音频文件<input id="audio-file" type="file" accept=".mp3,.wav,.flac,.m4a,.ogg,audio/*"><span>MP3 / WAV / FLAC / M4A / OGG · 最多150MB、20分钟</span></label><label class="checkbox-label"><input id="instrumental" type="checkbox">这是纯音乐，跳过歌词识别</label></div>
-<div id="generate-fields" hidden><label>歌曲提示词<textarea id="prompt" rows="9" maxlength="3000" placeholder="描述音乐风格、情绪、主题与演唱方式…"></textarea></label><p class="hint">音潮 v4.5 · 每次生成一首 · 使用账户 API 余额</p><p id="key-status" class="hint"></p></div>
+<div id="generate-fields" hidden><label>歌曲提示词<textarea id="prompt" rows="9" maxlength="3000" placeholder="描述音乐风格、情绪、主题与演唱方式…"></textarea></label><p class="hint">每次生成一首 · 使用账户 API 余额</p><p id="key-status" class="hint"></p></div>
 <label id="input-lyric-label">歌词（可选，逐行填写）<textarea id="input-lyric" rows="5" maxlength="5000" placeholder="上传歌曲可粘贴已有歌词，通常比自动识别更可靠；生成时留空则由模型写词。"></textarea></label>
 <button type="submit" id="start-create">上传并解析</button><p id="create-error" class="form-error" role="alert"></p></form>
 <aside class="panel estimate-card"><span class="pill">本机处理</span><h3>接下来会发生什么</h3><ol><li>上传已有歌曲，或等待歌曲生成</li><li>分离人声、鼓、贝斯与其他乐器</li><li>识别或对齐歌词，生成 LRC</li><li>生成波形并完成基础检查</li></ol><div class="estimate-number">约5—10分钟<span>解析一首约3分钟的歌曲</span></div><p class="hint">提示词生成另需约1—3分钟，实际用时取决于服务排队。</p></aside></div>
 </section>
 <section id="progress-view" class="view" hidden><div class="progress-card panel"><div id="progress-spinner" class="spinner"></div><span id="progress-source" class="pill">音频解析</span><h2 id="progress-title">准备处理歌曲</h2><p id="progress-label">正在准备…</p><p id="progress-elapsed" class="hint"></p><ol id="progress-steps" class="progress-steps"></ol><div class="time-notice"><strong>预计解析约5—10分钟 / 3分钟歌曲</strong><p>生成歌曲另需约1—3分钟。上传歌曲若没有歌词，会先自动识词，用时可能更长。</p></div><p id="progress-error" class="form-error"></p><div class="progress-actions"><button id="retry-analysis" hidden>开始解析</button><button id="progress-home" class="secondary">返回项目列表</button></div><p id="progress-background-note" class="hint">可以先打开其他项目，本机任务会继续运行。</p></div></section>
 <div id="workspace-view" class="view" hidden>
-<section class="intro"><div><span class="pill">音潮 v4.5</span><h2 id="title">正在读取作品…</h2><p id="summary">完整音频 · 四轨试听 · 歌词对齐</p></div><a id="download" class="button" download>下载原曲</a></section>
+<section class="intro"><div><span class="pill">音乐生成版本</span><h2 id="title">正在读取作品…</h2><p id="summary">完整音频 · 四轨试听 · 歌词对齐</p></div><a id="download" class="button" download>下载原曲</a></section>
 <div class="workspace-toolbar"><button id="export-project" class="secondary" hidden>导出项目 / DAW</button></div>
 <div id="message" role="status" aria-live="polite"></div>
 <section class="panel"><div class="section-head"><h3>试听与时间窗</h3><span id="track-name">原曲</span></div>

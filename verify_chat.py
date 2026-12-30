@@ -143,9 +143,11 @@ def run():
                 assert '已通过' in page.locator('#edit-result').inner_text()
                 child_id=page.url.split('#run=')[-1]
                 inherited=request('/api/agent/chat?run='+child_id)
-                assert len(inherited['messages'])==7
-                assert inherited['messages'][-1]['execution']['result_version']==child_id
-                original_session=inherited['session_id']
+                assert inherited['messages']==[]
+                history=request('/api/agent/chat?run=fixture')
+                assert len(history['messages'])==7
+                assert history['messages'][-1]['execution']['result_version']==child_id
+                original_session=history['session_id']
                 page.locator('#mode-agent-edit').click()
                 page.locator('#new-chat-session').click()
                 page.wait_for_function("document.querySelectorAll('.chat-message').length===0")

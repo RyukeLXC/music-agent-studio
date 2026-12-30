@@ -39,7 +39,7 @@ async function pump(){if(working)return;working=true;
       if(kind==='generate'||!await exists(path.join(run,'song-1.mp3'))&&!await exists(path.join(run,'upload.json'))){
         const state=await readJSON(path.join(run,'state.json'),{});
         const args=state.task_id?['--resume',run]:kind==='generate'&&!await exists(path.join(run,'state.json'))?['--prompt',path.join(run,'prompt.txt'),'--out',run,'--submit']:null;
-        if(!args)throw new Error('没有可恢复的任务ID，请先核对音潮控制台，勿重复提交。');if(!generationConfigured())throw new Error('请在连接设置中配置音频生成 API');
+        if(!args)throw new Error('没有可恢复的任务ID，请先核对生成服务控制台，勿重复提交。');if(!generationConfigured())throw new Error('请在连接设置中配置音频生成 API');
         if(!state.task_id)args.push('--model','v4.5');
         if(!state.task_id&&await exists(path.join(run,'provided-lyric.txt')))args.push('--lyric',path.join(run,'provided-lyric.txt'));
         await child(process.execPath,[path.join(ROOT,'generate.mjs'),...args],run);
@@ -76,7 +76,7 @@ export async function handleAppRoute(req,res,url,sendFile){
   }
   if(url.pathname==='/api/analyze'&&req.method==='POST'){
     const data=await body(req);await findVersion(data.run_id);const run=await runPath(data.run_id),current=await getJob(data.run_id);if(['awaiting_upload','uploading'].includes(current.status))throw new Error('请先完成音频上传');
-    if(!await exists(path.join(run,'song-1.mp3'))&&!await exists(path.join(run,'upload.json'))){if(!(await readJSON(path.join(run,'state.json'),{})).task_id)throw new Error('没有任务ID，无法自动重提。请核对音潮控制台。');}
+    if(!await exists(path.join(run,'song-1.mp3'))&&!await exists(path.join(run,'upload.json'))){if(!(await readJSON(path.join(run,'state.json'),{})).task_id)throw new Error('没有任务ID，无法自动重提。请核对生成服务控制台。');}
     json(res,202,await enqueue(data.run_id));return true;
   }
   if(url.pathname==='/api/job'&&req.method==='GET'){json(res,200,await getJob(url.searchParams.get('run')));return true;}
@@ -114,7 +114,7 @@ async function submitOnce(data,enqueueJob){
     snapshot={card:normalizeBrief({...original.card,...brief,prompt,lyric}),original_card:original.card,request:{prompt,lyric},parent_version:plan.run_id,feedback:plan.instruction,plan_id:plan.id};
     data={...data,request_id:plan.id,...plan.call.arguments};
   }else if(data.brief_id){
-    if(data.confirm_brief!==true)throw new Error('请确认信息卡');
+    if(data.confirm_brief!==true)throw new Error('请确认提示词与歌词');
     snapshot=await confirmedBrief(data.brief_id,data.brief_revision);data={...data,...snapshot.request};
   }
   validateCall({tool:'music_generate',arguments:{prompt:data.prompt,lyric:data.lyric||''}},1200);

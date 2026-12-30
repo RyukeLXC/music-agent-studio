@@ -1,3 +1,4 @@
+import { briefText } from './brief_contract.js';
 import { initEditor } from './edit.js';
 import { initBrief } from './brief.js';
 import { initConnections } from './connections.js';
@@ -137,7 +138,7 @@ async function loadProject(id) {
   if(generation!==requestGeneration)return;
   project=data;runId=id;dirty=false;
   selectionScope='all';selectionTrack='mix';scopeSelect.value='all';
-  document.querySelector('.intro .pill').textContent=project.model==='edited'?'音频编辑版本':project.model==='uploaded'?'上传音频':`音潮 ${project.model}`;
+  document.querySelector('.intro .pill').textContent=project.model==='edited'?'音频编辑版本':project.model==='uploaded'?'上传音频':'音乐生成版本';
   $('title').textContent=project.title;
   $('summary').textContent=`${clock(project.tracks[0].duration)} · 原曲 + 四条分离音轨 · 自动歌词待校正`;
   $('download').href=fileUrl(project.tracks.find(t=>t.id==='mix').file);$('range-label').textContent='未选时间窗';
@@ -160,8 +161,12 @@ async function loadProject(id) {
   if(!cardView){cardView=document.createElement('details');cardView.id='version-brief';cardView.className='panel';$('workspace-view').append(cardView);}
   const snapshot=await api(`/api/brief/version?run=${encodeURIComponent(id)}`).catch(()=>null);
   if(generation!==requestGeneration)return;
-  cardView.replaceChildren();const cardTitle=document.createElement('summary');cardTitle.textContent='当前版本的创作信息卡';cardView.append(cardTitle);
-  const content=document.createElement('pre');content.className='brief-snapshot';content.textContent=snapshot?Object.entries(snapshot.card).filter(([,v])=>v).map(([k,v])=>`${({purpose:'用途与受众',theme:'主题',style:'风格',mood:'情绪',instruments:'配器',vocal:'演唱',song_plan:'歌曲计划',preserve:'保留期望',avoid:'避免',prompt:'提示词',lyric:'歌词'})[k]||k}：${v}`).join('\n\n'):'此版本暂无信息卡';cardView.append(content);
+  cardView.replaceChildren();const cardTitle=document.createElement('summary');cardTitle.textContent='当前版本的提示词与歌词';cardView.append(cardTitle);
+  const text=snapshot?.request||briefText(snapshot?.card);
+  for(const [label,value] of [['提示词',text.prompt],['歌词',text.lyric]]){
+    const heading=document.createElement('h4');heading.textContent=label;
+    const content=document.createElement('pre');content.className='brief-snapshot';content.textContent=value||(label==='提示词'?'此版本暂无提示词':'未提供歌词');cardView.append(heading,content);
+  }
 }
 player.addEventListener('timeupdate',()=>{
   if(previewEnd!==null&&player.currentTime>=previewEnd){player.pause();previewEnd=null;}

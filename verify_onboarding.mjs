@@ -62,6 +62,23 @@ test('connection setup and progressive creation, without external calls',async t
       assert.match((await briefs.confirmedBrief(draft.id,draft.revision)).request.prompt,/合唱/);
       const restored=await store.readJSON(path.join(store.DATA,'creative-briefs',`${draft.id}.json`));assert.equal(restored.stage,'review');
     });
+    await t.test('prompt and lyrics iterate without field cards and preserve manual edits and legacy requirements',async()=>{
+      const {briefText}=await import('./web/brief_contract.js');
+      const legacy={style:'抒情流行',instruments:'钢琴',vocal:'待定',prompt:'温暖克制',lyric:'[主歌]\n旧歌词'};
+      let draft=await briefs.saveBrief({card:legacy});
+      const restored=briefText(draft.card);
+      draft=await briefs.saveBrief({id:draft.id,revision:draft.revision,card:{...restored,prompt:restored.prompt+'\n不要鼓组'}});
+      draft=await briefs.converseBrief({id:draft.id,revision:draft.revision,instruction:'歌词改为第二版'},async({context,tools,systemPrompt})=>{
+        assert.deepEqual(Object.keys(tools[0].parameters.properties),['prompt','lyric']);
+        assert.match(systemPrompt,/完整提示词/);assert.match(context.prompt,/钢琴/);assert.match(context.prompt,/不要鼓组/);
+        return {call:{tool:'music_brief',arguments:{prompt:context.prompt,lyric:'[主歌]\n第二版\n\n[副歌]\n继续'}},message:'已更新歌词'};
+      });
+      const confirmed=await briefs.confirmedBrief(draft.id,draft.revision);
+      assert.equal(confirmed.request.prompt,restored.prompt+'\n不要鼓组');
+      assert.equal(confirmed.request.lyric,'[主歌]\n第二版\n\n[副歌]\n继续');
+      assert.equal((confirmed.request.prompt.match(/风格：/g)||[]).length,1);
+      assert.doesNotMatch(confirmed.request.prompt,/待定/);
+    });
     await t.test('undecided fields are labelled pending, may be confirmed, and do not trigger forced completion',async()=>{
       let draft=await briefs.saveBrief({card:{theme:'青春成长',style:'待定',vocal:'男声，语言由Agent决定'}});let calls=0;
       draft=await briefs.converseBrief({id:draft.id,revision:draft.revision,instruction:'其他先待定'},async({systemPrompt,context})=>{

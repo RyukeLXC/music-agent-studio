@@ -35,4 +35,6 @@
 .brief-history{max-height:250px;overflow:auto;white-space:pre-wrap}
 .brief-snapshot{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
 .creative-brief h3{margin-top:20px}
+.brief-footer{align-items:center;justify-content:space-between}.brief-copy-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.generation-actions{align-items:center;justify-content:space-between;gap:12px}.generation-actions>.secondary{margin-left:auto}
 @media(max-width:650px){.brief-fields{grid-template-columns:1fr}}

@@ -33,7 +33,7 @@ test('creation cards and whole-song regeneration, without contacting a music ser
     let first;
     await t.test('confirmation, compiled request, snapshot and duplicate-click protection',async()=>{
       await assert.rejects(submitGeneration({...initial,confirm_cost:false},enqueue),/确认/);
-      await assert.rejects(submitGeneration({...initial,confirm_brief:false},enqueue),/确认信息卡/);
+      await assert.rejects(submitGeneration({...initial,confirm_brief:false},enqueue),/确认提示词与歌词/);
       const results=await Promise.all([submitGeneration(initial,enqueue),submitGeneration(initial,enqueue)]);first=results[0];
       assert.equal(results[1].run_id,first.run_id);assert.equal(submitted,1);
       const run=await store.runPath(first.run_id);const prompt=await readFile(path.join(run,'prompt.txt'),'utf8');
@@ -60,7 +60,8 @@ test('creation cards and whole-song regeneration, without contacting a music ser
       assert.match(await readFile(path.join(run,'prompt.txt'),'utf8'),/纯音乐/);
       const snapshot=await briefs.versionBrief(candidate.run_id);assert.equal(snapshot.parent_version,first.run_id);assert.equal(snapshot.card.lyric,'');assert.equal(snapshot.card.vocal,'纯音乐，无人声');assert.equal(snapshot.feedback,plan.instruction);
       const versions=(await store.library()).projects[0].versions;assert.equal(versions.length,2);assert.equal(versions[1].parent_version,first.run_id);
-      const chat=await readChat(run);assert.ok(chat.messages.some(m=>m.execution?.plan_id===plan.id));
+      const chat=await readChat(run);assert.deepEqual(chat.messages,[]);assert.notEqual(chat.session_id,plan.session_id);
+      const history=await readChat(run,plan.session_id);assert.ok(history.messages.some(m=>m.execution?.plan_id===plan.id));
       await submitGeneration(request,enqueue);assert.equal(submitted,2);
     });
   }finally{await rm(temporary,{recursive:true,force:true});}
